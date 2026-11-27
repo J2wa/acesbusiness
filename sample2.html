@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sample 2: Solis Pacific Supply — International Wholesale Website &amp; Sales CRM | ACES INTELLIGENCE FOR BUSINESS</title>
-  <meta name="description" content="Interactive Sample 2 demo by ACES INTELLIGENCE FOR BUSINESS: international wholesale product catalog, bulk-quote form, regional sales CRM pipeline, multi-currency quote template, and automated follow-up email.">
+  <title>Sample 2: Pickleball Booking System — Courtline Pickleball Club | ACES INTELLIGENCE FOR BUSINESS</title>
+  <meta name="description" content="Interactive Sample 2 demo by ACES INTELLIGENCE FOR BUSINESS: real-time pickleball court booking grid, paddle rentals, split player pricing, open play queue, and club front-desk check-in.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="css/sample2.css">
   <script src="assets/aces-logo.js" defer></script>
 </head>
-<body class="s2-body">
+<body class="pb-body">
 
   <!-- ACES Demo Switcher Bar -->
   <div class="aces-demo-bar">
@@ -21,278 +21,220 @@
       <a class="aces-demo-bar__brand" href="index.html">
         <aces-logo size="30" theme="dark" wordmark="hide" animate="none" label="Aces Intelligence"></aces-logo>
         <span>ACES BUSINESS</span>
-        <span class="aces-demo-bar__pill">Demo 2 of 3</span>
+        <span class="aces-demo-bar__pill">Sample 2 of 6</span>
       </a>
       <nav class="aces-demo-bar__nav" aria-label="Switch demo samples">
-        <a class="aces-demo-bar__link" href="index.html">← Main Site</a>
-        <a class="aces-demo-bar__link" href="sample1.html">Sample 1: Salon</a>
-        <a class="aces-demo-bar__link is-active" href="sample2.html">Sample 2: Wholesale CRM</a>
-        <a class="aces-demo-bar__link" href="sample3.html">Sample 3: Retail POS</a>
+        <a class="aces-demo-bar__link" href="index.html">← Home</a>
+        <a class="aces-demo-bar__link" href="sample1.html">1. AI Company</a>
+        <a class="aces-demo-bar__link is-active" href="sample2.html">2. Pickleball</a>
+        <a class="aces-demo-bar__link" href="sample3.html">3. Salon</a>
+        <a class="aces-demo-bar__link" href="sample4.html">4. Retail POS</a>
+        <a class="aces-demo-bar__link" href="sample5.html">5. Payroll</a>
+        <a class="aces-demo-bar__link" href="sample6.html">6. Wholesale</a>
       </nav>
-      <a class="aces-demo-bar__cta" href="index.html#contact">Build this for my business →</a>
+      <a class="aces-demo-bar__cta" href="index.html#contact">Discuss project →</a>
     </div>
   </div>
 
-  <!-- Fictional Wholesale Brand Header -->
-  <header class="s2-nav">
-    <div class="s2-wrap s2-nav__inner">
-      <div class="s2-brand">
-        <span class="s2-brand__mark">SP</span>
+  <!-- Fictional Club Header -->
+  <header class="pb-nav">
+    <div class="pb-wrap pb-nav__inner">
+      <div class="pb-brand">
+        <span class="pb-brand__mark">PB</span>
         <div>
-          <span class="s2-brand__name">Solis Pacific Supply</span>
-          <span class="s2-brand__sub">B2B Hospitality &amp; Cold-Chain Export · Shipping to 14 Markets</span>
+          <span class="pb-brand__name">Courtline Pickleball Club</span>
+          <span class="pb-brand__sub">6 Indoor &amp; Covered Courts · Open Daily 6:00 AM – 11:00 PM</span>
         </div>
       </div>
-      <nav class="s2-nav__links" aria-label="Sample 2 sections">
-        <a href="#catalog">1. Product Catalog</a>
-        <a href="#bulk-quote">2. Bulk-Quote Form</a>
-        <a href="#crm-pipeline">3. CRM Pipeline</a>
-        <a href="#quote-template">4. Currency Quote</a>
-        <a href="#follow-up">5. Follow-Up Email</a>
+      <nav class="pb-nav__links" aria-label="Sample 2 sections">
+        <a href="#court-grid">1. Live Court Grid</a>
+        <a href="#open-play">2. Open Play Queue</a>
+        <a href="#club-desk">3. Front-Desk Manager</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- Hero + Guided Tracker -->
-    <section class="s2-hero">
-      <div class="s2-wrap">
-        <div class="s2-hero__grid">
+    <!-- Hero -->
+    <section class="pb-hero">
+      <div class="pb-wrap">
+        <div class="pb-hero__grid">
           <div>
-            <span class="s2-eyebrow">Priority 2 Demo · Cross-Border Wholesale &amp; Sales CRM</span>
-            <h1>Turn overseas bulk inquiries into currency-ready quotes and timely follow-ups.</h1>
+            <span class="pb-eyebrow">Sample 2 Demo · Pickleball Booking System</span>
+            <h1>Live court reservations, paddle rentals, and instant club check-in.</h1>
             <p>
-              Follow a buyer requesting <strong>200 units for delivery to Singapore</strong>. Watch the regional sales rep receive the exact product, quantity, and destination in the CRM, issue a quote in <strong>SGD</strong> (or USD/AUD/EUR), and track the follow-up date.
+              Players tap an open court slot, add paddles or ball machines, see their per-player split, and receive a gate pass immediately—while the front desk tracks court occupancy, check-ins, and revenue in real time.
             </p>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <button type="button" class="s2-btn s2-btn--primary" id="presetSingaporeBtn">
-                Load Scenario: 200 Units → Singapore ↓
+              <button type="button" class="pb-btn pb-btn--primary" id="quickBookDemoBtn">
+                Quick Demo: Select Court 2 (6:00 PM) + 4 Paddles ↓
               </button>
-              <a class="s2-btn s2-btn--outline" href="#crm-pipeline">Jump to Regional CRM</a>
+              <a class="pb-btn pb-btn--outline" href="#club-desk">View Club Front Desk</a>
             </div>
           </div>
-          <div class="s2-hero__img">
-            <img src="assets/wholesale-packaging.jpg" alt="Solis Pacific insulated cold-chain crates and stainless steel thermal carafes">
-          </div>
-        </div>
-
-        <div class="s2-tracker" aria-label="Interactive wholesale demo steps">
-          <div class="s2-step is-current" id="s2Step1">
-            <span class="s2-step__num">1</span>
-            <span>Pick product in export catalog</span>
-          </div>
-          <div class="s2-step" id="s2Step2">
-            <span class="s2-step__num">2</span>
-            <span>Submit 200 units → Singapore</span>
-          </div>
-          <div class="s2-step" id="s2Step3">
-            <span class="s2-step__num">3</span>
-            <span>Rep sends quote in SGD</span>
-          </div>
-          <div class="s2-step" id="s2Step4">
-            <span class="s2-step__num">4</span>
-            <span>Track follow-up email &amp; date</span>
+          <div class="pb-hero__img">
+            <img src="assets/pickleball-court.jpg" alt="Sunlit modern indoor pickleball club with navy and green courts">
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Buyer View: Product Catalog + Bulk Quote Form -->
-    <section class="s2-section" id="catalog" aria-labelledby="catalog-heading">
-      <div class="s2-wrap">
-        <div class="s2-section-head">
+    <!-- Section 1: Live Court Booking Grid & Checkout -->
+    <section class="pb-section" id="court-grid" aria-labelledby="court-grid-heading">
+      <div class="pb-wrap">
+        <div class="pb-section-head">
           <div>
-            <span class="s2-eyebrow">Buyer View · Wholesale Website</span>
-            <h2 id="catalog-heading">Export product catalog &amp; bulk-quote request</h2>
-            <p>Select any catalog SKU to populate the bulk-quote form with tiered volume pricing and regional shipping terms.</p>
+            <span class="pb-eyebrow">1. Player Court Reservation</span>
+            <h2 id="court-grid-heading">Tap any open slot on the 6-court schedule</h2>
+            <p>Courts 1–4 are air-conditioned indoor courts (₱900/hr). Courts 5–6 are covered open-air courts (₱650/hr).</p>
           </div>
         </div>
 
-        <div class="s2-buyer-grid">
-          <!-- Piece 1: Product Catalog Page -->
-          <div class="catalog-grid" id="productCatalogGrid">
-            <!-- Populated by sample2.js -->
+        <div class="pb-booking-layout">
+          <div>
+            <div class="pb-toolbar">
+              <div class="pb-tabs" id="dayTabs" role="tablist">
+                <button type="button" class="pb-tab is-active" data-day="Today">Today (Fri)</button>
+                <button type="button" class="pb-tab" data-day="Tomorrow">Tomorrow (Sat)</button>
+                <button type="button" class="pb-tab" data-day="Sunday">Sunday</button>
+              </div>
+              <div class="pb-legend">
+                <span><i class="pb-dot" style="background:var(--pb-court-soft); border:1px solid var(--pb-court);"></i> Open</span>
+                <span><i class="pb-dot" style="background:var(--pb-navy);"></i> Selected</span>
+                <span><i class="pb-dot" style="background:var(--pb-lime-soft); border:1px solid #9ED17C;"></i> Your Booking</span>
+                <span><i class="pb-dot" style="background:var(--pb-bg); border:1px solid var(--pb-line);"></i> Booked</span>
+              </div>
+            </div>
+
+            <div class="court-grid-wrap">
+              <table class="court-table" aria-label="Pickleball court availability schedule">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Court 1 <small>Indoor · ₱900</small></th>
+                    <th>Court 2 <small>Indoor · ₱900</small></th>
+                    <th>Court 3 <small>Indoor · ₱900</small></th>
+                    <th>Court 4 <small>Indoor · ₱900</small></th>
+                    <th>Court 5 <small>Covered · ₱650</small></th>
+                    <th>Court 6 <small>Covered · ₱650</small></th>
+                  </tr>
+                </thead>
+                <tbody id="courtTableBody"></tbody>
+              </table>
+            </div>
           </div>
 
-          <!-- Piece 2: Bulk-Quote Form -->
-          <div class="s2-card" id="bulk-quote">
-            <h3>Request a bulk export quote</h3>
-            <p class="s2-card__sub">Routed directly to the regional sales desk with destination freight &amp; currency conversion.</p>
+          <!-- Booking Panel -->
+          <aside class="pb-card" id="bookingPanel">
+            <h3>Reserve Your Court</h3>
+            <p style="font-size:13px; color:var(--pb-muted); margin:0 0 14px;" id="selectedSlotBanner">
+              Selected: Court 2 (Indoor) · Today at 6:00 PM
+            </p>
 
-            <form id="bulkQuoteForm">
-              <div class="s2-form-grid">
-                <div class="s2-field s2-field--full">
-                  <label for="bqProduct">Selected product</label>
-                  <select id="bqProduct" class="s2-select">
-                    <!-- Populated by sample2.js -->
+            <form id="courtBookingForm">
+              <div class="pb-row-2">
+                <div class="pb-field">
+                  <label for="pbPlayerName">Player / Group Lead</label>
+                  <input id="pbPlayerName" type="text" class="pb-input" value="Miguel Santos" required>
+                </div>
+                <div class="pb-field">
+                  <label for="pbPlayers">Split among players</label>
+                  <select id="pbPlayers" class="pb-select">
+                    <option value="2">2 players (Singles)</option>
+                    <option value="4" selected>4 players (Doubles)</option>
+                    <option value="6">6 players (Rotation)</option>
                   </select>
-                </div>
-
-                <div class="s2-field">
-                  <label for="bqQuantity">Order quantity (units)</label>
-                  <input id="bqQuantity" type="number" min="20" step="10" value="200" class="s2-input" required>
-                </div>
-
-                <div class="s2-field">
-                  <label for="bqDestination">Delivery destination</label>
-                  <select id="bqDestination" class="s2-select">
-                    <option value="Singapore" selected>Singapore (Port of Singapore)</option>
-                    <option value="Australia">Australia (Sydney / Melbourne)</option>
-                    <option value="Japan">Japan (Tokyo / Yokohama)</option>
-                    <option value="UAE">UAE (Dubai / Jebel Ali)</option>
-                    <option value="United Kingdom">United Kingdom (London)</option>
-                    <option value="United States">United States (Los Angeles)</option>
-                  </select>
-                </div>
-
-                <div class="s2-field">
-                  <label for="bqCurrency">Agreed quote currency</label>
-                  <select id="bqCurrency" class="s2-select">
-                    <option value="SGD" selected>SGD — Singapore Dollar</option>
-                    <option value="USD">USD — US Dollar</option>
-                    <option value="AUD">AUD — Australian Dollar</option>
-                    <option value="JPY">JPY — Japanese Yen</option>
-                    <option value="EUR">EUR — Euro</option>
-                    <option value="AED">AED — UAE Dirham</option>
-                  </select>
-                </div>
-
-                <div class="s2-field">
-                  <label for="bqIncoterm">Delivery terms</label>
-                  <select id="bqIncoterm" class="s2-select">
-                    <option value="CIF">CIF (Cost, Insurance &amp; Freight)</option>
-                    <option value="FOB">FOB (Free on Board)</option>
-                    <option value="DDP">DDP (Delivered Duty Paid)</option>
-                  </select>
-                </div>
-
-                <div class="s2-field">
-                  <label for="bqBuyerName">Buyer contact name</label>
-                  <input id="bqBuyerName" type="text" value="Wei Ming Tan" class="s2-input" required>
-                </div>
-
-                <div class="s2-field">
-                  <label for="bqCompany">Company name</label>
-                  <input id="bqCompany" type="text" value="HarbourFresh Logistics Pte Ltd" class="s2-input" required>
-                </div>
-
-                <div class="s2-field s2-field--full">
-                  <label for="bqEmail">Buyer email</label>
-                  <input id="bqEmail" type="email" value="wm.tan@harbourfresh.sg" class="s2-input" required>
                 </div>
               </div>
 
-              <div class="s2-estimate-box" id="liveEstimateBox">
-                <span>Indicative total (200 units + CIF Singapore):</span>
-                <strong id="liveEstimateTotal">SGD 10,368</strong>
+              <div class="pb-field">
+                <label>Optional equipment rentals</label>
+                <div class="addons-box">
+                  <label class="addon-row">
+                    <span>Carbon Paddles (₱150 each)</span>
+                    <select id="paddleQty" class="pb-select" style="width:74px; padding:4px 8px;">
+                      <option value="0">0</option>
+                      <option value="2">2</option>
+                      <option value="4" selected>4</option>
+                    </select>
+                  </label>
+                  <label class="addon-row">
+                    <span><input type="checkbox" id="addBalls" checked> Tournament Ball Tube (+₱80)</span>
+                  </label>
+                  <label class="addon-row">
+                    <span><input type="checkbox" id="addMachine"> Ball Machine Rental (+₱400)</span>
+                  </label>
+                </div>
               </div>
 
-              <button type="submit" class="s2-btn s2-btn--primary" style="width:100%;">
-                Submit bulk-quote request to Regional Rep →
+              <div class="pb-total-box">
+                <div>
+                  <span style="font-size:12px; color:#A7C2DC;">Total reservation</span>
+                  <small id="splitPerPlayer">₱395 per player (÷ 4)</small>
+                </div>
+                <strong id="pbTotalPrice">₱1,580</strong>
+              </div>
+
+              <button type="submit" class="pb-btn pb-btn--primary" style="width:100%;" id="confirmCourtBtn">
+                Confirm Court &amp; Generate Pass →
               </button>
             </form>
 
-            <div class="s2-notice" id="bqNotice" aria-live="polite"></div>
-          </div>
+            <div class="court-pass" id="courtPassCard" aria-live="polite">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <strong style="font-size:13.5px; color:#2B6209;">✓ Court Pass Confirmed</strong>
+                <span class="court-pass__code" id="passCode">PB-8841</span>
+              </div>
+              <div id="passDetails" style="font-size:12.5px; color:var(--pb-ink);"></div>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- Sales Rep View: CRM Pipeline + Currency Quote Template + Follow-up Email -->
-    <section class="s2-section" id="crm-pipeline" aria-labelledby="crm-heading" style="border-bottom:0;">
-      <div class="s2-wrap">
-        <div class="s2-section-head">
+    <!-- Section 2: Open Play Queue -->
+    <section class="pb-section" id="open-play" aria-labelledby="open-play-heading">
+      <div class="pb-wrap">
+        <div class="pb-section-head">
           <div>
-            <span class="s2-eyebrow">Regional Sales Rep View · Sales CRM</span>
-            <h2 id="crm-heading">CRM pipeline, currency quote template &amp; follow-up email</h2>
-            <p>Click any inquiry card in the pipeline to inspect its product, quantity, destination, assigned rep, currency quote, and follow-up schedule.</p>
+            <span class="pb-eyebrow">2. Drop-In Social Sessions</span>
+            <h2 id="open-play-heading">Open Play Queue (Join Solo or with a Partner)</h2>
+            <p>Fill off-peak hours automatically by letting players book individual open-play slots by skill level.</p>
           </div>
         </div>
 
-        <div class="crm-metrics" id="crmMetrics">
-          <!-- Dynamically updated -->
+        <div class="open-play-grid" id="openPlayGrid"></div>
+      </div>
+    </section>
+
+    <!-- Section 3: Club Front-Desk Manager -->
+    <section class="pb-section" id="club-desk" aria-labelledby="club-desk-heading" style="border-bottom:0;">
+      <div class="pb-wrap">
+        <div class="pb-section-head">
+          <div>
+            <span class="pb-eyebrow">3. Club Staff &amp; Owner View</span>
+            <h2 id="club-desk-heading">Front-desk check-in &amp; live court revenue</h2>
+            <p>Every reservation from the grid appears immediately at the counter. Check players in on arrival or move courts in one click.</p>
+          </div>
         </div>
 
-        <!-- Piece 3: CRM Pipeline -->
-        <div class="pipeline-grid" id="crmPipelineGrid">
-          <!-- 3 columns: New Inquiry | Quote Sent | Follow-Up Scheduled -->
-        </div>
+        <div class="pb-kpis" id="pbKpis"></div>
 
-        <!-- Piece 4 & 5: Quote Template with Currency + Follow-Up Email -->
-        <div class="rep-workspace">
-          <!-- Piece 4: Quote Template with Currency -->
-          <div class="quote-sheet" id="quote-template" aria-label="Commercial quotation template">
-            <div class="quote-sheet__head">
-              <div>
-                <div class="quote-sheet__title">Commercial Quotation</div>
-                <div class="quote-sheet__id" id="qtNumber">QT-SG-2026-0148</div>
-              </div>
-              <div style="display:flex; align-items:center; gap:8px;">
-                <label for="qtCurrencySwitch" style="font-size:12px; font-weight:700; color:var(--s2-muted);">Currency:</label>
-                <select id="qtCurrencySwitch" class="s2-select" style="width:auto; padding:6px 10px; font-family:var(--s2-mono); font-size:12.5px;">
-                  <option value="SGD">SGD (S$)</option>
-                  <option value="USD">USD ($)</option>
-                  <option value="AUD">AUD (A$)</option>
-                  <option value="JPY">JPY (¥)</option>
-                  <option value="EUR">EUR (€)</option>
-                  <option value="AED">AED</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="quote-meta-grid" id="qtMetaGrid">
-              <!-- Populated dynamically -->
-            </div>
-
-            <table class="quote-table" aria-label="Quote line items">
-              <thead>
-                <tr>
-                  <th>SKU &amp; Item</th>
-                  <th class="num">Qty</th>
-                  <th class="num">Unit Price</th>
-                  <th class="num">Line Total</th>
-                </tr>
-              </thead>
-              <tbody id="qtLineItems"></tbody>
-            </table>
-
-            <div class="quote-totals" id="qtTotals"></div>
-
-            <div class="quote-controls">
-              <div style="display:flex; align-items:center; gap:8px;">
-                <label for="qtFollowUpDate" style="font-size:12px; font-weight:700; color:var(--s2-muted);">Follow-up date:</label>
-                <input id="qtFollowUpDate" type="date" class="s2-input" style="width:auto; padding:6px 10px; font-size:12.5px;">
-              </div>
-              <button type="button" class="s2-btn s2-btn--navy" id="sendQuoteBtn">
-                Send Quote &amp; Schedule Follow-Up →
-              </button>
-            </div>
-            <div class="s2-notice" id="qtSentNotice" aria-live="polite"></div>
-          </div>
-
-          <!-- Piece 5: Follow-Up Email -->
-          <div class="email-card" id="follow-up" aria-label="Generated quote and follow-up email">
-            <div class="email-card__bar">
-              <strong style="font-family:var(--s2-sans); font-size:14px;">Email Draft &amp; Follow-Up</strong>
-              <div class="email-tabs" role="tablist">
-                <button type="button" class="email-tab is-active" data-email-mode="quote">Quote Dispatch</button>
-                <button type="button" class="email-tab" data-email-mode="followup">Day-3 Follow-Up</button>
-              </div>
-            </div>
-
-            <div class="email-headers" id="emailHeaders"></div>
-            <div class="email-body" id="emailBody"></div>
-
-            <div class="email-foot">
-              <span id="emailFollowUpStatus" style="font-size:12px; font-weight:600; color:var(--s2-amber);">
-                Next reminder: due in 3 days
-              </span>
-              <div style="display:flex; gap:8px;">
-                <button type="button" class="s2-btn s2-btn--outline s2-btn--sm" id="copyEmailBtn">Copy email</button>
-                <button type="button" class="s2-btn s2-btn--primary s2-btn--sm" id="logFollowUpBtn">Schedule / Log Follow-Up ✓</button>
-              </div>
-            </div>
-          </div>
+        <div class="desk-table-wrap">
+          <table class="desk-table" aria-label="Club front desk booking list">
+            <thead>
+              <tr>
+                <th>Pass #</th>
+                <th>Player / Group</th>
+                <th>Day &amp; Time</th>
+                <th>Court</th>
+                <th>Rentals</th>
+                <th>Total</th>
+                <th>Desk Action</th>
+              </tr>
+            </thead>
+            <tbody id="deskBookingsBody"></tbody>
+          </table>
         </div>
       </div>
     </section>

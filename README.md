@@ -1,17 +1,18 @@
 # ACES INTELLIGENCE FOR BUSINESS
 
-Initial landing page and three interactive business sample demos for **ACES INTELLIGENCE FOR BUSINESS**.
+**AI-powered solutions for business. Aces Intelligence Powered.**
 
 ## Pages
 
-- [`index.html`](index.html) — Main landing page featuring the **ACES INTELLIGENCE | BUSINESS** lockup, interactive customer-to-receptionist hero booking preview, goal routes, solutions by business type, filterable 8-service catalog, 6-step process, Meet ACES + buying FAQ, and timezone-aware project inquiry form.
-- [`sample1.html`](sample1.html) — **Priority 1 Demo: Salon Marketing Website & Booking System** (*Atelier Maris Hair Studio*) — One-page brand guide, "Weekday haircut appointments" social promo post, mobile service menu with prices & durations, booking form, confirmation message, and receptionist staff calendar with live rescheduling.
-- [`sample2.html`](sample2.html) — **Priority 2 Demo: International Wholesale Website & Sales CRM** (*Solis Pacific Supply*) — Export product catalog, bulk-quote request form (200 units to Singapore), regional sales CRM pipeline, multi-currency commercial quote template, and automated follow-up email.
-- [`sample3.html`](sample3.html) — **Priority 3 Demo: Retail POS & Inventory System** (*Bayan Roast & Goods*) — Product catalog, cashier checkout screen, thermal sample receipt, live stock list (`8 → 6` live deduction), and traceable end-of-day sales summary.
+- [`index.html`](index.html) — Simplified landing page featuring the **ACES INTELLIGENCE | BUSINESS** lockup, clear positioning, 6 live sample demos, capabilities overview, and project inquiry form.
+- [`sample1.html`](sample1.html) — **Sample 1: Lead generator, company management with AI employees** (*Aces Ops Command*)
+- [`sample2.html`](sample2.html) — **Sample 2: Pickleball booking system** (*Courtline Pickleball Club*)
+- [`sample3.html`](sample3.html) — **Sample 3: Salon marketing website & booking system** (*Atelier Maris Hair Studio*)
+- [`sample4.html`](sample4.html) — **Sample 4: Retail shop & neighborhood café Retail POS & inventory system** (*Bayan Roast & Goods*)
+- [`sample5.html`](sample5.html) — **Sample 5: Payroll System** (*Meridian Payroll Desk*)
+- [`sample6.html`](sample6.html) — **Sample 6: Cross-border wholesale & B2B International wholesale website** (*Solis Pacific Supply*)
 
 ## Local Preview
-
-Serve the repository root with any static HTTP server:
 
 ```bash
 python3 -m http.server 8080

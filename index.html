@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ACES INTELLIGENCE FOR BUSINESS — Websites, Marketing, Bookings, POS &amp; CRM</title>
-  <meta name="description" content="Help customers find you, book with you, and buy from you. ACES INTELLIGENCE FOR BUSINESS builds websites, marketing campaigns, booking systems, POS, inventory, and sales CRM for local and global businesses.">
+  <title>ACES INTELLIGENCE FOR BUSINESS — AI-Powered Solutions for Business</title>
+  <meta name="description" content="AI-powered solutions for business, Aces Intelligence Powered. Explore interactive demos for AI employees, pickleball booking, salon booking, retail POS, payroll, and international wholesale.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <script src="assets/aces-logo.js" defer></script>
 </head>
@@ -39,10 +39,9 @@
 
       <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
         <ul class="site-nav__links">
-          <li><a href="#services">Services</a></li>
-          <li><a href="#solutions">Business solutions</a></li>
-          <li><a href="#demos">Demos &amp; work</a></li>
-          <li><a href="#about">About ACES</a></li>
+          <li><a href="#samples">Live Samples</a></li>
+          <li><a href="#capabilities">What We Build</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
         <a class="btn btn--primary btn--sm" href="#contact">Discuss my project</a>
       </nav>
@@ -50,570 +49,186 @@
   </header>
 
   <main>
-    <!-- Hero Section -->
+    <!-- Simplified Hero -->
     <section class="hero" aria-labelledby="hero-heading">
-      <div class="container hero__grid">
-        <div>
-          <p class="hero__brand-line">ACES INTELLIGENCE FOR BUSINESS</p>
-          <h1 id="hero-heading">Help customers find you, book with you, and buy from you.</h1>
-          <p class="hero__copy">
-            Whether your customers live around the corner or across the world, we help them find your business and take the next step. We build websites, run marketing campaigns and connect bookings, sales and follow-ups so your team can handle what comes next.
-          </p>
-          <div class="hero__actions">
-            <a class="btn btn--primary btn--lg" href="#contact">Discuss my project</a>
-            <a class="btn btn--secondary btn--lg" href="#solutions">Explore business solutions</a>
-          </div>
-          <div class="hero__meta">
-            <span><strong>For shops &amp; salons</strong> — bookings, POS, stock</span>
-            <span><strong>For global sellers</strong> — quotes, currencies, CRM</span>
-            <span><strong>Philippines-based</strong> — working across time zones</span>
-          </div>
+      <div class="container hero__inner">
+        <p class="hero__powered">Aces Intelligence Powered</p>
+        <h1 id="hero-heading">AI-powered solutions for business.</h1>
+        <p class="hero__sub">
+          Practical websites, AI employees, booking platforms, retail POS, payroll, and global B2B systems—built so customers can find you, book with you, and buy from you effortlessly.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary btn--lg" href="#samples">Explore 6 live samples ↓</a>
+          <a class="btn btn--secondary btn--lg" href="#contact">Discuss my project</a>
         </div>
 
-        <!-- Interactive Hero Visual: Customer Phone + Receptionist Calendar -->
-        <div class="hero-stage" aria-label="Interactive preview of a salon appointment syncing between a customer's phone and the receptionist's calendar">
-          <div class="hero-stage__header">
-            <div class="hero-stage__title">
-              <span>Live preview: Same appointment, two views</span>
-            </div>
-            <span class="hero-stage__sync" id="heroSyncStatus">Synced to Reception Desk</span>
+        <div class="hero__strip">
+          <div class="hero__strip-item">
+            <strong>AI Employees &amp; Lead Gen</strong>
+            <span>Automate prospecting, outreach, and daily ops.</span>
           </div>
-
-          <div class="hero-stage__views">
-            <!-- Left: Customer Mobile View -->
-            <div class="mock-phone">
-              <div class="mock-view-label">
-                <span>Customer on phone</span>
-                <span>Atelier Maris</span>
-              </div>
-              <div class="mock-phone__salon">
-                <div class="mock-phone__salon-name" id="heroServiceTitle">Weekday Haircut &amp; Blowout</div>
-                <div class="mock-phone__salon-sub" id="heroServiceMeta">45 min · ₱808 (Weekday Promo)</div>
-              </div>
-
-              <div>
-                <span class="mock-field-label">1. Choose stylist</span>
-                <div class="mock-pills" role="group" aria-label="Choose stylist">
-                  <button type="button" class="mock-pill is-active" data-hero-stylist="Maris">Maris S.</button>
-                  <button type="button" class="mock-pill" data-hero-stylist="Rico">Rico D.</button>
-                </div>
-              </div>
-
-              <div>
-                <span class="mock-field-label">2. Pick open time (Thu)</span>
-                <div class="mock-slots" role="group" aria-label="Choose time slot">
-                  <button type="button" class="mock-pill" data-hero-time="10:30 AM">10:30</button>
-                  <button type="button" class="mock-pill is-active" data-hero-time="1:00 PM">1:00</button>
-                  <button type="button" class="mock-pill" data-hero-time="3:30 PM">3:30</button>
-                </div>
-              </div>
-
-              <button type="button" class="mock-book-btn" id="heroBookBtn">
-                Confirm booking →
-              </button>
-            </div>
-
-            <!-- Right: Receptionist Calendar View -->
-            <div class="mock-desk">
-              <div class="mock-view-label">
-                <span>Receptionist calendar</span>
-                <span>Thu · Live Desk</span>
-              </div>
-              <div class="mock-cal-list" id="heroCalList">
-                <div class="mock-cal-row" data-slot="10:30 AM">
-                  <span class="mock-cal-time">10:30 AM</span>
-                  <div class="mock-cal-slot mock-cal-slot--open">Open slot — Maris / Rico</div>
-                </div>
-                <div class="mock-cal-row" data-slot="11:30 AM">
-                  <span class="mock-cal-time">11:30 AM</span>
-                  <div class="mock-cal-slot">
-                    <div class="mock-cal-top">
-                      <span class="mock-cal-name">Elena V. · Botanical Scalp Spa</span>
-                      <span class="mock-cal-tag mock-cal-tag--muted">Repeat</span>
-                    </div>
-                    <div class="mock-cal-meta">Stylist: Lea · 60 min · Confirmed</div>
-                  </div>
-                </div>
-                <div class="mock-cal-row" data-slot="1:00 PM">
-                  <span class="mock-cal-time">1:00 PM</span>
-                  <div class="mock-cal-slot mock-cal-slot--live">
-                    <div class="mock-cal-top">
-                      <span class="mock-cal-name">New Client · Weekday Haircut</span>
-                      <span class="mock-cal-tag">Promo</span>
-                    </div>
-                    <div class="mock-cal-meta">Stylist: Maris · 45 min · Confirmed</div>
-                  </div>
-                </div>
-                <div class="mock-cal-row" data-slot="3:30 PM">
-                  <span class="mock-cal-time">3:30 PM</span>
-                  <div class="mock-cal-slot mock-cal-slot--open">Open slot — Maris / Rico</div>
-                </div>
-              </div>
-            </div>
+          <div class="hero__strip-item">
+            <strong>Booking, POS &amp; Payroll</strong>
+            <span>Real-time calendars, stock control, and payslips.</span>
           </div>
-
-          <div class="hero-stage__footer">
-            <span>Tap a stylist or time on the phone to watch the desk update.</span>
-            <a href="sample1.html">Open full Salon Demo →</a>
+          <div class="hero__strip-item">
+            <strong>Local &amp; Cross-Border</strong>
+            <span>Philippines-based team serving businesses worldwide.</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 1: What would you like to improve? -->
-    <section class="section" aria-labelledby="improve-heading">
+    <!-- 6 Specific Interactive Business Samples -->
+    <section class="section" id="samples" aria-labelledby="samples-heading">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow">Start with your goal</span>
-          <h2 id="improve-heading">What would you like to improve?</h2>
-          <p>Choose the bottleneck your team feels most right now. Each path jumps directly to the services and working demos built for that job.</p>
+          <span class="eyebrow">Interactive Demos · Sample 1 to Sample 6</span>
+          <h2 id="samples-heading">Try our working business samples.</h2>
+          <p>Click any sample below to test both the customer view and the staff or manager dashboard live.</p>
         </div>
 
-        <div class="routes-grid">
-          <button type="button" class="route-card" data-jump-filter="attract">
-            <span class="route-card__num">01</span>
-            <h3>Attract customers</h3>
-            <p>Help nearby shoppers or international buyers recognize your brand, find your services, and know exactly how to take the next step.</p>
-            <div class="route-card__tags">
-              <span>Brand identity</span>
-              <span>Digital marketing</span>
-              <span>Website creation</span>
-            </div>
-            <span class="route-card__cta">See customer-growth services →</span>
-          </button>
-
-          <button type="button" class="route-card" data-jump-filter="operations">
-            <span class="route-card__num">02</span>
-            <h3>Manage daily operations</h3>
-            <p>Replace paper notebooks and double-bookings with connected appointment calendars, counter checkout, and real-time stock tracking.</p>
-            <div class="route-card__tags">
-              <span>Booking &amp; scheduling</span>
-              <span>POS &amp; inventory</span>
-              <span>Automations</span>
-            </div>
-            <span class="route-card__cta">See daily-operations services →</span>
-          </button>
-
-          <button type="button" class="route-card" data-jump-filter="inquiries">
-            <span class="route-card__num">03</span>
-            <h3>Keep up with inquiries</h3>
-            <p>Answer common questions quickly, route bulk quotes by region and currency, and remind your team before warm leads go quiet.</p>
-            <div class="route-card__tags">
-              <span>Sales CRM</span>
-              <span>Chatbots</span>
-              <span>Custom workflows</span>
-            </div>
-            <span class="route-card__cta">See inquiry &amp; sales services →</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 2: See how it works for a business like yours (Demos & Solutions) -->
-    <section class="section section--surface" id="demos" aria-labelledby="demos-heading">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Interactive business demos</span>
-          <h2 id="demos-heading">See how it works for a business like yours.</h2>
-          <p>Test both the customer experience and the staff view before we ever write a proposal. Each sample below uses fictional business records to show an end-to-end working flow.</p>
-        </div>
-
-        <div class="demos-grid">
+        <div class="samples-grid">
           <!-- Sample 1 -->
-          <article class="demo-card">
-            <div class="demo-card__media">
-              <img src="assets/salon-studio.jpg" alt="Atelier Maris Hair Studio interior with oak stations and brass mirrors" loading="lazy">
-              <span class="demo-card__badge">SAMPLE 01 · PRIORITY 1</span>
-            </div>
-            <div class="demo-card__body">
-              <span class="demo-card__eyebrow">Local salon &amp; service business</span>
-              <h3>Salon marketing website &amp; booking system</h3>
-              <p class="demo-card__desc">Follow a customer tapping a “Weekday haircut appointments” promotion, choosing a stylist and time, and receiving confirmation—while the receptionist reschedules on the staff calendar.</p>
-              <ul class="demo-card__views">
-                <li><strong>Customer view:</strong> Promo social post, mobile service menu, booking form, SMS/email confirmation.</li>
-                <li><strong>Staff &amp; owner view:</strong> Live stylist calendar, reschedule drawer, promo tracking, brand guide.</li>
-              </ul>
-              <div class="demo-card__actions">
-                <a class="btn btn--primary btn--sm" href="sample1.html">Launch Sample 1 →</a>
-                <a class="btn btn--ghost btn--sm" href="#contact" data-prefill-service="Booking and scheduling systems">Request similar</a>
+          <article class="sample-card">
+            <a href="sample1.html" class="sample-card__media">
+              <img src="assets/ai-company-ops.jpg" alt="Modern executive operations workspace for AI lead generation and company management" loading="lazy">
+              <span class="sample-card__num">SAMPLE 01</span>
+            </a>
+            <div class="sample-card__body">
+              <span class="sample-card__tag">AI Workforce &amp; Growth</span>
+              <h3>Lead generator, company management with AI employees</h3>
+              <p>Discover target prospects, draft personalized AI outreach, toggle active AI employees, and approve delegated company tasks.</p>
+              <div class="sample-card__foot">
+                <a class="sample-card__link" href="sample1.html">Open Sample 1 →</a>
               </div>
             </div>
           </article>
 
           <!-- Sample 2 -->
-          <article class="demo-card">
-            <div class="demo-card__media">
-              <img src="assets/wholesale-packaging.jpg" alt="Insulated cold-chain crates and stainless steel thermal carafes for wholesale export" loading="lazy">
-              <span class="demo-card__badge">SAMPLE 02 · PRIORITY 2</span>
-            </div>
-            <div class="demo-card__body">
-              <span class="demo-card__eyebrow">Cross-border wholesale &amp; B2B</span>
-              <h3>International wholesale website &amp; sales CRM</h3>
-              <p class="demo-card__desc">Follow a buyer requesting 200 units for delivery to Singapore. The regional sales rep receives the specs, generates a quote in SGD or USD, and tracks the follow-up date.</p>
-              <ul class="demo-card__views">
-                <li><strong>Buyer view:</strong> Export product catalog, tiered pricing, bulk-quote form with destination &amp; currency.</li>
-                <li><strong>Sales rep view:</strong> Regional CRM pipeline, currency quote template, automated follow-up email.</li>
-              </ul>
-              <div class="demo-card__actions">
-                <a class="btn btn--primary btn--sm" href="sample2.html">Launch Sample 2 →</a>
-                <a class="btn btn--ghost btn--sm" href="#contact" data-prefill-service="Customer relationship management (CRM)">Request similar</a>
+          <article class="sample-card">
+            <a href="sample2.html" class="sample-card__media">
+              <img src="assets/pickleball-court.jpg" alt="Modern indoor pickleball club with navy and green courts" loading="lazy">
+              <span class="sample-card__num">SAMPLE 02</span>
+            </a>
+            <div class="sample-card__body">
+              <span class="sample-card__tag">Sports &amp; Venue Booking</span>
+              <h3>Pickleball booking system</h3>
+              <p>Live 6-court availability grid, paddle and ball-machine rentals, per-player split pricing, open-play queue, and front-desk check-in.</p>
+              <div class="sample-card__foot">
+                <a class="sample-card__link" href="sample2.html">Open Sample 2 →</a>
               </div>
             </div>
           </article>
 
           <!-- Sample 3 -->
-          <article class="demo-card">
-            <div class="demo-card__media">
-              <img src="assets/retail-coffee-goods.jpg" alt="Neighborhood specialty coffee shop and retail pantry shelves with coffee bags and honey" loading="lazy">
-              <span class="demo-card__badge">SAMPLE 03 · PRIORITY 3</span>
+          <article class="sample-card">
+            <a href="sample3.html" class="sample-card__media">
+              <img src="assets/salon-studio.jpg" alt="Atelier Maris sunlit salon studio interior" loading="lazy">
+              <span class="sample-card__num">SAMPLE 03</span>
+            </a>
+            <div class="sample-card__body">
+              <span class="sample-card__tag">Beauty &amp; Local Services</span>
+              <h3>Salon marketing website &amp; booking system</h3>
+              <p>Weekday haircut social promo, mobile service menu, stylist booking form, confirmation message, receptionist reschedule calendar, and brand guide.</p>
+              <div class="sample-card__foot">
+                <a class="sample-card__link" href="sample3.html">Open Sample 3 →</a>
+              </div>
             </div>
-            <div class="demo-card__body">
-              <span class="demo-card__eyebrow">Retail shop &amp; neighborhood café</span>
-              <h3>Retail POS &amp; inventory system</h3>
-              <p class="demo-card__desc">Watch a cashier sell two units at the counter. The owner immediately sees remaining stock drop from eight to six and can trace the sale from the receipt straight to the daily report.</p>
-              <ul class="demo-card__views">
-                <li><strong>Cashier view:</strong> Tactile product catalog, fast checkout register, instant itemized receipt.</li>
-                <li><strong>Owner view:</strong> Live stock list with low-stock alerts, stock log, end-of-day sales summary.</li>
-              </ul>
-              <div class="demo-card__actions">
-                <a class="btn btn--primary btn--sm" href="sample3.html">Launch Sample 3 →</a>
-                <a class="btn btn--ghost btn--sm" href="#contact" data-prefill-service="Point-of-sale (POS) and inventory systems">Request similar</a>
+          </article>
+
+          <!-- Sample 4 -->
+          <article class="sample-card">
+            <a href="sample4.html" class="sample-card__media">
+              <img src="assets/retail-coffee-goods.jpg" alt="Neighborhood specialty coffee shop and retail pantry shelves" loading="lazy">
+              <span class="sample-card__num">SAMPLE 04</span>
+            </a>
+            <div class="sample-card__body">
+              <span class="sample-card__tag">Counter Sales &amp; Stock</span>
+              <h3>Retail shop &amp; neighborhood café Retail POS &amp; inventory system</h3>
+              <p>Fast cashier checkout, instant thermal receipt, live stock deduction (8 → 6), low-stock alerts, and traceable end-of-day sales report.</p>
+              <div class="sample-card__foot">
+                <a class="sample-card__link" href="sample4.html">Open Sample 4 →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Sample 5 -->
+          <article class="sample-card">
+            <a href="sample5.html" class="sample-card__media">
+              <img src="assets/payroll-office.jpg" alt="Clean HR and payroll workspace desk" loading="lazy">
+              <span class="sample-card__num">SAMPLE 05</span>
+            </a>
+            <div class="sample-card__body">
+              <span class="sample-card__tag">HR &amp; Finance Automation</span>
+              <h3>Payroll System</h3>
+              <p>Live overtime and bonus adjustments, automatic statutory deductions and withholding tax, batch disbursement, and printable employee payslips.</p>
+              <div class="sample-card__foot">
+                <a class="sample-card__link" href="sample5.html">Open Sample 5 →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Sample 6 -->
+          <article class="sample-card">
+            <a href="sample6.html" class="sample-card__media">
+              <img src="assets/wholesale-packaging.jpg" alt="Insulated cold-chain crates and brushed stainless thermal carafes for export" loading="lazy">
+              <span class="sample-card__num">SAMPLE 06</span>
+            </a>
+            <div class="sample-card__body">
+              <span class="sample-card__tag">Global B2B &amp; Export</span>
+              <h3>Cross-border wholesale &amp; B2B International wholesale website</h3>
+              <p>Export product catalog, bulk-quote requests (200 units to Singapore), regional sales CRM pipeline, multi-currency quotes, and follow-up emails.</p>
+              <div class="sample-card__foot">
+                <a class="sample-card__link" href="sample6.html">Open Sample 6 →</a>
               </div>
             </div>
           </article>
         </div>
-
-        <!-- Solutions by Business Type Table -->
-        <div class="solutions-panel" id="solutions">
-          <div class="solutions-panel__head">
-            <div>
-              <h3>Solutions by business type</h3>
-              <p>Every sample starts with practical workflows for owners, customers, and staff—using fictional records until client-approved case studies are published.</p>
-            </div>
-            <a class="btn btn--secondary btn--sm" href="#contact">Ask about your industry</a>
-          </div>
-          <div class="solutions-table-wrap">
-            <table class="solutions-table">
-              <thead>
-                <tr>
-                  <th>Business</th>
-                  <th>How the connected workflow runs</th>
-                  <th>What the owner can see</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>
-                    Local salon or barbershop
-                    <br>
-                    <a class="solutions-table__link" href="sample1.html">Try Sample 1 →</a>
-                  </td>
-                  <td>A nearby customer finds the shop, opens the service menu, picks a stylist and books. The receptionist sees the appointment and can move it if the client calls.</td>
-                  <td>Which slots are open and which bookings came from the promotion.</td>
-                </tr>
-                <tr>
-                  <td>
-                    Distributor serving several countries
-                    <br>
-                    <a class="solutions-table__link" href="sample2.html">Try Sample 2 →</a>
-                  </td>
-                  <td>A buyer selects a delivery country and requests a bulk quote. The regional sales rep receives the product list and quantities, confirms delivery terms and sends a quote in the agreed currency.</td>
-                  <td>Which markets generate inquiries and which quotes need follow-up.</td>
-                </tr>
-                <tr>
-                  <td>
-                    Retail shop or café
-                    <br>
-                    <a class="solutions-table__link" href="sample3.html">Try Sample 3 →</a>
-                  </td>
-                  <td>A cashier records a sale. The manager checks remaining stock, sees a low-stock item and reviews the daily sales total.</td>
-                  <td>What sold today and what needs reordering.</td>
-                </tr>
-                <tr>
-                  <td>
-                    Home-service company
-                    <br>
-                    <a class="solutions-table__link" href="#contact" data-prefill-service="Automations and custom systems">Scope this flow →</a>
-                  </td>
-                  <td>A customer requests a repair. The office prepares a quote, schedules a technician and tracks the job through completion.</td>
-                  <td>Which jobs need a quote, a visit or a customer update.</td>
-                </tr>
-                <tr>
-                  <td>
-                    International professional services firm
-                    <br>
-                    <a class="solutions-table__link" href="#contact" data-prefill-service="Customer relationship management (CRM)">Scope this flow →</a>
-                  </td>
-                  <td>A prospect requests a quote on the website. The CRM assigns the lead by region, offers meeting times in the prospect’s time zone and reminds the account owner to follow up.</td>
-                  <td>Who owns each inquiry and which prospects are waiting for a reply.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- Section 3: Explore our services -->
-    <section class="section" id="services" aria-labelledby="services-heading">
+    <!-- Simplified 3-Pillar Overview -->
+    <section class="section section--surface" id="capabilities" aria-labelledby="capabilities-heading">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow">Services</span>
-          <h2 id="services-heading">Explore our services.</h2>
-          <p>Every service is scoped around something your customer, staff member, or manager can actually do—never jargon for its own sake.</p>
+          <span class="eyebrow">Aces Intelligence Powered</span>
+          <h2 id="capabilities-heading">Built around how real teams work.</h2>
+          <p>We connect customer-facing websites with the internal tools your staff actually use—trained and handed over cleanly.</p>
         </div>
 
-        <div class="filter-bar" role="tablist" aria-label="Filter services by business goal">
-          <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">All services (8)</button>
-          <button type="button" class="filter-btn" data-filter="attract" role="tab" aria-selected="false">Attract customers</button>
-          <button type="button" class="filter-btn" data-filter="operations" role="tab" aria-selected="false">Manage daily operations</button>
-          <button type="button" class="filter-btn" data-filter="inquiries" role="tab" aria-selected="false">Keep up with inquiries</button>
-        </div>
-
-        <div class="services-grid" id="servicesGrid">
-          <article class="service-card" data-category="attract">
-            <div class="service-card__top">
-              <span class="service-card__want">Help people recognize the business</span>
-              <span class="service-card__cat">Attract</span>
-            </div>
-            <h3>Brand identity</h3>
-            <p>A logo system, color palette, typography rules, and reusable social or storefront templates applied consistently across every customer touchpoint.</p>
-            <div class="service-card__foot">
-              <a class="service-card__demo" href="sample1.html#brand-guide">See Brand Guide in Sample 1 →</a>
-              <a class="service-card__ask" href="#contact" data-prefill-service="Brand identity">Ask for a quote</a>
-            </div>
-          </article>
-
-          <article class="service-card" data-category="attract">
-            <div class="service-card__top">
-              <span class="service-card__want">Bring in more inquiries or orders</span>
-              <span class="service-card__cat">Attract</span>
-            </div>
-            <h3>Digital marketing</h3>
-            <p>Local search and social promotions for neighborhood businesses, plus market-specific landing pages for distributors—with every inquiry or booking traced back to its campaign.</p>
-            <div class="service-card__foot">
-              <a class="service-card__demo" href="sample1.html#promo-post">See Promo Attribution in Sample 1 →</a>
-              <a class="service-card__ask" href="#contact" data-prefill-service="Digital marketing">Ask for a quote</a>
-            </div>
-          </article>
-
-          <article class="service-card" data-category="attract">
-            <div class="service-card__top">
-              <span class="service-card__want">Give customers a reliable place to find and buy</span>
-              <span class="service-card__cat">Attract</span>
-            </div>
-            <h3>Website creation</h3>
-            <p>A fast, mobile-friendly business website with your service menu or product catalog, locations and hours or markets served, and a clear path to book, request a quote, or buy.</p>
-            <div class="service-card__foot">
-              <a class="service-card__demo" href="sample2.html#catalog">See Export Catalog in Sample 2 →</a>
-              <a class="service-card__ask" href="#contact" data-prefill-service="Website creation">Ask for a quote</a>
-            </div>
-          </article>
-
-          <article class="service-card" data-category="operations">
-            <div class="service-card__top">
-              <span class="service-card__want">Take appointments and organize staff time</span>
-              <span class="service-card__cat">Operations</span>
-            </div>
-            <h3>Booking and scheduling systems</h3>
-            <p>Customers pick an open slot on their phone while your team sees staff availability, automated confirmations, reminders, and reschedules in one shared calendar.</p>
-            <div class="service-card__foot">
-              <a class="service-card__demo" href="sample1.html#booking-desk">See Live Calendar in Sample 1 →</a>
-              <a class="service-card__ask" href="#contact" data-prefill-service="Booking and scheduling systems">Ask for a quote</a>
-            </div>
-          </article>
-
-          <article class="service-card" data-category="operations">
-            <div class="service-card__top">
-              <span class="service-card__want">Know what sold and what is left</span>
-              <span class="service-card__cat">Operations</span>
-            </div>
-            <h3>Point-of-sale (POS) and inventory systems</h3>
-            <p>A cashier records a sale, stock counts update immediately, and managers review end-of-day sales reports by location. Hardware and local payment integrations are confirmed during scoping.</p>
-            <div class="service-card__foot">
-              <a class="service-card__demo" href="sample3.html">See Counter POS in Sample 3 →</a>
-              <a class="service-card__ask" href="#contact" data-prefill-service="Point-of-sale (POS) and inventory systems">Ask for a quote</a>
-            </div>
-          </article>
-
-          <article class="service-card" data-category="inquiries">
-            <div class="service-card__top">
-              <span class="service-card__want">Keep track of customers and quotes</span>
-              <span class="service-card__cat">Inquiries</span>
-            </div>
-            <h3>Customer relationship management (CRM)</h3>
-            <p>Every website or email inquiry becomes a customer record with a regional contact owner, quote status, currency, next action, and scheduled follow-up date.</p>
-            <div class="service-card__foot">
-              <a class="service-card__demo" href="sample2.html#crm-pipeline">See Sales CRM in Sample 2 →</a>
-              <a class="service-card__ask" href="#contact" data-prefill-service="Customer relationship management (CRM)">Ask for a quote</a>
-            </div>
-          </article>
-
-          <article class="service-card" data-category="inquiries">
-            <div class="service-card__top">
-              <span class="service-card__want">Answer routine questions promptly</span>
-              <span class="service-card__cat">Inquiries</span>
-            </div>
-            <h3>Customer-service chatbots</h3>
-            <p>An assistant that answers from approved business hours, pricing, and policy information, shares a booking or quote link, and hands exceptions to a staff member with the full conversation attached.</p>
-            <div class="service-card__foot">
-              <a class="service-card__demo" href="#contact" data-prefill-service="Customer-service chatbots">See how we scope chatbots →</a>
-              <a class="service-card__ask" href="#contact" data-prefill-service="Customer-service chatbots">Ask for a quote</a>
-            </div>
-          </article>
-
-          <article class="service-card" data-category="operations inquiries">
-            <div class="service-card__top">
-              <span class="service-card__want">Reduce copying, chasing and repeated data entry</span>
-              <span class="service-card__cat">Operations &amp; Inquiries</span>
-            </div>
-            <h3>Automations and custom systems</h3>
-            <p>Connect web forms, staff calendars, sales tools, and email automatically—including quote approvals, order-status trackers, dispatch boards, or multi-branch reporting dashboards.</p>
-            <div class="service-card__foot">
-              <a class="service-card__demo" href="sample2.html#follow-up">See Quote Automation in Sample 2 →</a>
-              <a class="service-card__ask" href="#contact" data-prefill-service="Automations and custom systems">Ask for a quote</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 4: How we work with your team -->
-    <section class="section section--tint" aria-labelledby="process-heading">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">How we work with your team</span>
-          <h2 id="process-heading">Clear steps from first conversation to staff handover.</h2>
-          <p>No surprises, no black-box handoffs. You review working demos before launch and your staff knows how to run every tool on day one.</p>
-        </div>
-
-        <div class="process-grid">
-          <div class="process-step">
-            <span class="process-step__num">STEP 01</span>
-            <h3>Discovery</h3>
-            <p>We walk through how customers currently find you, what tools you already pay for, and where bookings, quotes, or stock tracking break down.</p>
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <span class="pillar-card__num">01 · GROW</span>
+            <h3>Websites, Marketing &amp; AI Leads</h3>
+            <p>Brand identity, conversion-focused websites, local promotions, and AI-assisted lead discovery that bring consistent inquiries to your inbox.</p>
           </div>
-          <div class="process-step">
-            <span class="process-step__num">STEP 02</span>
-            <h3>Scope &amp; quote</h3>
-            <p>You receive a plain-English scope covering deliverables, launch languages, currencies, payment integrations, timeline, and fixed versus recurring costs.</p>
+          <div class="pillar-card">
+            <span class="pillar-card__num">02 · OPERATE</span>
+            <h3>Bookings, POS &amp; Payroll</h3>
+            <p>Replace manual spreadsheets with live court/salon calendars, counter POS synced to inventory, and accurate semi-monthly payroll runs.</p>
           </div>
-          <div class="process-step">
-            <span class="process-step__num">STEP 03</span>
-            <h3>Build or campaign setup</h3>
-            <p>We craft your brand assets, website, booking/POS/CRM workflows, or ad campaigns in staging so you can review clickable progress on your schedule.</p>
-          </div>
-          <div class="process-step">
-            <span class="process-step__num">STEP 04</span>
-            <h3>Testing</h3>
-            <p>Together we test real scenarios—booking on a phone, rescheduling at the desk, sending a multi-currency quote, or checking out at the counter.</p>
-          </div>
-          <div class="process-step">
-            <span class="process-step__num">STEP 05</span>
-            <h3>Staff handover</h3>
-            <p>We train receptionists, cashiers, or sales reps with short walkthrough videos and quick-reference guides so your team owns day-to-day updates.</p>
-          </div>
-          <div class="process-step">
-            <span class="process-step__num">STEP 06</span>
-            <h3>Optional support</h3>
-            <p>Choose to run independently after handover or keep ACES on for ongoing campaign management, seasonal updates, and new branch rollouts.</p>
+          <div class="pillar-card">
+            <span class="pillar-card__num">03 · SCALE</span>
+            <h3>AI Employees &amp; Global B2B CRM</h3>
+            <p>Equip your company with 24/7 AI assistants, multi-currency wholesale quoting, regional lead routing, and human-approved automations.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 5: Meet ACES & Common Buying Questions -->
-    <section class="section section--surface" id="about" aria-labelledby="about-heading">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Meet ACES</span>
-          <h2 id="about-heading">Philippines-based team, built to work with businesses anywhere.</h2>
-          <p>Whether you run a single storefront in Metro Manila or distribute products across Singapore, Australia, Europe, or North America, our process is designed for smooth collaboration across time zones.</p>
-        </div>
-
-        <div class="about-grid">
-          <div class="about-card">
-            <h3>One accountable project lead. Working demos on your schedule.</h3>
-            <p>Working with a remote digital partner shouldn’t mean chasing status updates or waking up at midnight for calls. Here is how we run every engagement from the Philippines:</p>
-            <div class="about-pillars">
-              <div class="about-pillar">
-                <strong>Dedicated project lead</strong>
-                <span>One primary contact coordinates design, engineering, marketing, and testing so you never repeat yourself to three different departments.</span>
-              </div>
-              <div class="about-pillar">
-                <strong>Review working demos asynchronously</strong>
-                <span>At each milestone, we share a live preview link and a concise recorded walkthrough so you and your partners can review on your own time.</span>
-              </div>
-              <div class="about-pillar">
-                <strong>Agreed overlap hours &amp; clean handover</strong>
-                <span>We set predictable weekly check-ins in your local time zone and agree on full account ownership, staff training, and post-launch support upfront.</span>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <h3 style="font-family: var(--font-display); font-size: 20px; margin: 0 0 14px;">Common buying questions</h3>
-            <div class="faq-list">
-              <details class="faq-item" open>
-                <summary>Can we keep our existing POS, calendar, or CRM?</summary>
-                <div class="faq-item__body">
-                  Yes. During discovery we check what you already use (such as existing POS terminals, Google Calendar, HubSpot, or accounting tools). Whenever practical, we connect your new website and forms into your current stack instead of forcing an unnecessary migration.
-                </div>
-              </details>
-              <details class="faq-item">
-                <summary>Who updates the website and menus after launch?</summary>
-                <div class="faq-item__body">
-                  You own the domain, accounts, and content. We set up clean editing access and train your staff to update prices, services, hours, or products in minutes—or you can add an optional monthly support plan if you prefer our team to handle updates.
-                </div>
-              </details>
-              <details class="faq-item">
-                <summary>Can our front-desk, cashier, or sales staff be trained?</summary>
-                <div class="faq-item__body">
-                  Every project includes live or recorded staff handover tailored to each role—receptionists learning reschedules, cashiers running checkout and stock counts, or sales reps managing quotes and follow-ups.
-                </div>
-              </details>
-              <details class="faq-item">
-                <summary>Which costs are one-time vs. recurring?</summary>
-                <div class="faq-item__body">
-                  We itemize four clear buckets before you commit: (1) one-time design and build fee, (2) third-party recurring software or hosting fees paid directly to providers, (3) optional ad spend paid directly to ad platforms, and (4) optional ongoing ACES support.
-                </div>
-              </details>
-              <details class="faq-item">
-                <summary>How do you handle multiple markets, currencies, and time zones?</summary>
-                <div class="faq-item__body">
-                  Before quoting cross-border projects, we agree on launch languages, display/quote currencies, regional payment providers, shipping/Incoterm rules, and how inquiries route to each regional sales rep—plus overlapping meeting windows in your time zone.
-                </div>
-              </details>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 6: Tell us where work gets stuck (Project Inquiry Form) -->
+    <!-- Simplified Contact Section -->
     <section class="section" id="contact" aria-labelledby="contact-heading">
-      <div class="container contact-grid">
-        <div class="contact-aside">
-          <span class="eyebrow">Discuss my project</span>
-          <h2 id="contact-heading">Tell us where work gets stuck.</h2>
-          <p>Describe one problem in your own words—missed appointment messages, slow wholesale quotes, or stock counts that don’t match the register. No company email domain or technical spec required.</p>
-
-          <!-- Consultation Slot Picker in Visitor Time Zone -->
-          <div class="slot-box" aria-label="Optional consultation time picker">
-            <div class="slot-box__top">
-              <span class="slot-box__title">Optional: Reserve a 25-min call</span>
-            </div>
-            <label for="timezoneSelect" class="hint" style="display:block; margin-bottom:6px; font-size:12.5px; color:var(--muted);">
-              Showing slots in your time zone:
-            </label>
-            <select id="timezoneSelect" class="tz-select" aria-label="Select your time zone">
-              <!-- Populated dynamically with visitor local timezone + global hubs -->
-            </select>
-
-            <div class="slot-list" id="slotList" role="radiogroup" aria-label="Consultation time slots">
-              <!-- Populated dynamically in visitor's selected timezone -->
-            </div>
-          </div>
+      <div class="container contact-wrap">
+        <div class="contact-copy">
+          <span class="eyebrow">Start a Conversation</span>
+          <h2 id="contact-heading">Discuss my project.</h2>
+          <p>Tell us what you want to automate, launch, or simplify. Personal or business emails are both welcome—we reply within one business day.</p>
+          <ul class="contact-points">
+            <li><strong>Base:</strong> Philippines team (UTC+8) working smoothly across time zones.</li>
+            <li><strong>Ownership:</strong> You own your website, data, and tools with full staff handover.</li>
+            <li><strong>Clear pricing:</strong> Fixed build quote upfront—no surprise software lock-in.</li>
+          </ul>
         </div>
 
         <div class="inquiry-card">
@@ -623,99 +238,45 @@
                 <label for="inqName">Your name *</label>
                 <input id="inqName" name="name" type="text" class="form-input" placeholder="e.g. Carla Mendoza" required>
               </div>
-
               <div class="form-field">
                 <label for="inqBusiness">Business name *</label>
-                <input id="inqBusiness" name="business" type="text" class="form-input" placeholder="e.g. Maris Hair Studio" required>
+                <input id="inqBusiness" name="business" type="text" class="form-input" placeholder="Your company or shop" required>
               </div>
-
               <div class="form-field form-field--full">
-                <label for="inqEmail">
-                  Contact email *
-                  <span class="hint">— Personal or business email welcome (Gmail, Yahoo, or company domain)</span>
-                </label>
+                <label for="inqEmail">Contact email *</label>
                 <input id="inqEmail" name="email" type="email" class="form-input" placeholder="you@gmail.com or you@company.com" required>
               </div>
-
               <div class="form-field form-field--full">
-                <label for="inqService">What service are you considering?</label>
-                <select id="inqService" name="service" class="form-select">
+                <label for="inqSolution">Which solution are you interested in?</label>
+                <select id="inqSolution" name="solution" class="form-select">
                   <option value="I need help deciding">I need help deciding</option>
-                  <option value="Brand identity">Brand identity</option>
-                  <option value="Digital marketing">Digital marketing</option>
-                  <option value="Website creation">Website creation</option>
-                  <option value="Booking and scheduling systems">Booking and scheduling systems</option>
-                  <option value="Point-of-sale (POS) and inventory systems">Point-of-sale (POS) and inventory systems</option>
-                  <option value="Customer relationship management (CRM)">Customer relationship management (CRM)</option>
-                  <option value="Customer-service chatbots">Customer-service chatbots</option>
-                  <option value="Automations and custom systems">Automations and custom systems</option>
+                  <option value="Lead generator &amp; company management with AI employees">Sample 1: Lead generator &amp; company management with AI employees</option>
+                  <option value="Pickleball booking system">Sample 2: Pickleball booking system</option>
+                  <option value="Salon marketing website &amp; booking system">Sample 3: Salon marketing website &amp; booking system</option>
+                  <option value="Retail POS &amp; inventory system">Sample 4: Retail shop &amp; café POS &amp; inventory system</option>
+                  <option value="Payroll system">Sample 5: Payroll system</option>
+                  <option value="Cross-border wholesale &amp; B2B website">Sample 6: Cross-border wholesale &amp; B2B website</option>
+                  <option value="Custom AI-powered solution">Custom AI-powered solution</option>
                 </select>
               </div>
-
               <div class="form-field form-field--full">
                 <label for="inqProblem">What would you like customers or staff to do more easily? *</label>
-                <textarea id="inqProblem" name="problem" class="form-textarea" placeholder="Example: Customers message us on Instagram for haircuts and we double-book stylists—or buyers from Singapore wait 3 days for wholesale quotes." required></textarea>
+                <textarea id="inqProblem" name="problem" class="form-textarea" placeholder="Share a quick note about your business and goal..." required></textarea>
               </div>
 
-              <!-- Optional Structured Context -->
-              <details class="optional-details">
-                <summary>+ Add optional details (industry, markets served, tools, budget &amp; currency)</summary>
-                <div class="form-grid">
-                  <div class="form-field">
-                    <label for="inqIndustry">Industry</label>
-                    <input id="inqIndustry" name="industry" type="text" class="form-input" placeholder="Salon, wholesale, café, clinic...">
-                  </div>
-                  <div class="form-field">
-                    <label for="inqTeamLocation">Where is your team based?</label>
-                    <input id="inqTeamLocation" name="teamLocation" type="text" class="form-input" placeholder="e.g. Manila, Philippines">
-                  </div>
-                  <div class="form-field">
-                    <label for="inqMarkets">Markets / countries you serve</label>
-                    <input id="inqMarkets" name="markets" type="text" class="form-input" placeholder="e.g. Local Makati, or Singapore &amp; Australia">
-                  </div>
-                  <div class="form-field">
-                    <label for="inqTools">Existing tools (if any)</label>
-                    <input id="inqTools" name="tools" type="text" class="form-input" placeholder="e.g. Square POS, Excel, Instagram DMs">
-                  </div>
-                  <div class="form-field">
-                    <label for="inqBudget">Estimated budget &amp; currency</label>
-                    <div class="budget-row">
-                      <select id="inqCurrency" name="currency" class="form-select" aria-label="Budget currency">
-                        <option value="USD">USD</option>
-                        <option value="PHP">PHP</option>
-                        <option value="SGD">SGD</option>
-                        <option value="AUD">AUD</option>
-                        <option value="EUR">EUR</option>
-                        <option value="GBP">GBP</option>
-                        <option value="AED">AED</option>
-                      </select>
-                      <input id="inqBudget" name="budget" type="text" class="form-input" placeholder="Optional range">
-                    </div>
-                  </div>
-                  <div class="form-field">
-                    <label for="inqTargetDate">Target launch date</label>
-                    <input id="inqTargetDate" name="targetDate" type="date" class="form-input">
-                  </div>
-                </div>
-              </details>
-
-              <div class="form-submit-row">
-                <span class="form-submit-note" id="selectedSlotNote">No call slot selected (email reply within 1 business day).</span>
-                <button type="submit" class="btn btn--primary btn--lg">Send project inquiry →</button>
+              <div class="form-foot">
+                <span class="form-tz-note" id="visitorTzNote">Time zone: Detecting...</span>
+                <button type="submit" class="btn btn--primary btn--lg">Send inquiry →</button>
               </div>
             </div>
           </form>
 
-          <!-- Confirmation State -->
           <div class="inquiry-confirmation" id="inquiryConfirmation" aria-live="polite">
-            <span class="inquiry-confirmation__badge">✓ Inquiry received</span>
-            <h3>Thanks—we’ve logged your request.</h3>
-            <p style="margin:0; color:var(--ink-secondary); font-size:15px;">
-              A Philippines-based ACES project lead will review your notes and reply with practical options and a suggested demo walk-through within one business day.
-            </p>
+            <span class="inquiry-badge">✓ Inquiry received</span>
+            <h3 style="font-family:var(--font-display); margin:0;">We’ll be in touch within 1 business day.</h3>
             <div class="inquiry-summary" id="inquirySummary"></div>
             <div>
-              <button type="button" class="btn btn--secondary btn--sm" id="resetInquiryBtn">Submit another inquiry</button>
+              <button type="button" class="btn btn--secondary btn--sm" id="resetInquiryBtn">Send another inquiry</button>
             </div>
           </div>
         </div>
@@ -726,11 +287,11 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-grid">
+      <div class="footer-top">
         <div class="footer-brand">
           <a class="brand-lockup brand-lockup--dark" href="index.html" aria-label="ACES INTELLIGENCE FOR BUSINESS">
             <span class="brand-lockup__logo">
-              <aces-logo size="48" theme="dark" wordmark="show" animate="none" label="Aces Intelligence"></aces-logo>
+              <aces-logo size="46" theme="dark" wordmark="show" animate="none" label="Aces Intelligence"></aces-logo>
             </span>
             <span class="brand-lockup__text">
               <span class="brand-lockup__primary">ACES</span>
@@ -739,42 +300,22 @@
             <span class="brand-lockup__divider" aria-hidden="true"></span>
             <span class="brand-lockup__unit">BUSINESS</span>
           </a>
-          <p>Digital partner for traditional and growing businesses worldwide. Websites, marketing, bookings, POS, inventory, and sales CRM—built from the Philippines for teams everywhere.</p>
+          <p>AI-powered solutions for business. Aces Intelligence Powered.</p>
         </div>
 
-        <div class="footer-col">
-          <h4>Navigation</h4>
-          <ul>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#solutions">Business solutions</a></li>
-            <li><a href="#demos">Demos &amp; work</a></li>
-            <li><a href="#about">About ACES</a></li>
-            <li><a href="#contact">Discuss my project</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Live Sample Demos</h4>
-          <ul>
-            <li><a href="sample1.html">Sample 1: Salon &amp; Booking</a></li>
-            <li><a href="sample2.html">Sample 2: Wholesale &amp; CRM</a></li>
-            <li><a href="sample3.html">Sample 3: Retail POS &amp; Stock</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Working with ACES</h4>
-          <ul>
-            <li>Base: Metro Manila, Philippines (UTC+8)</li>
-            <li>Async demos &amp; overlapping calls worldwide</li>
-            <li><a href="#contact">Book a 25-min consultation →</a></li>
-          </ul>
-        </div>
+        <ul class="footer-samples">
+          <li><a href="sample1.html">Sample 1: AI Company &amp; Lead Gen</a></li>
+          <li><a href="sample2.html">Sample 2: Pickleball Booking</a></li>
+          <li><a href="sample3.html">Sample 3: Salon Marketing &amp; Booking</a></li>
+          <li><a href="sample4.html">Sample 4: Retail POS &amp; Inventory</a></li>
+          <li><a href="sample5.html">Sample 5: Payroll System</a></li>
+          <li><a href="sample6.html">Sample 6: International Wholesale</a></li>
+        </ul>
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 ACES INTELLIGENCE FOR BUSINESS. All rights reserved.</span>
-        <span>Demo pages use fictional business records for illustration.</span>
+        <span>© 2026 ACES INTELLIGENCE FOR BUSINESS.</span>
+        <span>Aces Intelligence Powered · Philippines-based, serving businesses worldwide.</span>
       </div>
     </div>
   </footer>

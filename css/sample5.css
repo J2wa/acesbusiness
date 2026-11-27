@@ -1,0 +1,621 @@
+/* ==========================================================================
+   SAMPLE 5 — Payroll System (Aces Payroll Desk Demo)
+   ========================================================================== */
+
+:root {
+  --pr-bg: #F5F7FA;
+  --pr-surface: #FFFFFF;
+  --pr-tint: #EBEEF5;
+  --pr-navy: #14243D;
+  --pr-indigo: #1D4486;
+  --pr-indigo-soft: #EBF1FC;
+  --pr-ink: #111B2B;
+  --pr-body: #425066;
+  --pr-muted: #6B798F;
+  --pr-line: #D9E0EC;
+  --pr-green: #0E7A56;
+  --pr-green-soft: #E6F6F0;
+  --pr-amber: #B45309;
+  --pr-amber-soft: #FEF3E2;
+  --pr-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --pr-body-font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --pr-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+body.pr-body {
+  margin: 0;
+  background: var(--pr-bg);
+  color: var(--pr-ink);
+  font-family: var(--pr-body-font);
+  line-height: 1.56;
+}
+
+.pr-wrap {
+  max-width: 1340px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 3.5vw, 34px);
+}
+
+/* Sub-header */
+.pr-nav {
+  background: var(--pr-surface);
+  border-bottom: 1px solid var(--pr-line);
+}
+
+.pr-nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 0;
+  flex-wrap: wrap;
+}
+
+.pr-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.pr-brand__mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--pr-navy);
+  color: #FFFFFF;
+  font-family: var(--pr-mono);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pr-brand__name {
+  font-family: var(--pr-sans);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--pr-navy);
+}
+
+.pr-brand__sub {
+  display: block;
+  font-size: 11px;
+  color: var(--pr-muted);
+}
+
+.pr-nav__links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--pr-body);
+}
+
+.pr-nav__links a:hover {
+  color: var(--pr-indigo);
+}
+
+/* Hero */
+.pr-hero {
+  background: linear-gradient(180deg, #FFFFFF 0%, #EEF2F8 100%);
+  border-bottom: 1px solid var(--pr-line);
+  padding: 34px 0 30px;
+}
+
+.pr-hero__grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.pr-eyebrow {
+  display: inline-block;
+  font-family: var(--pr-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--pr-indigo);
+  margin-bottom: 10px;
+}
+
+.pr-hero h1 {
+  font-family: var(--pr-sans);
+  font-size: clamp(28px, 3.6vw, 42px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin: 0 0 12px;
+  color: var(--pr-navy);
+}
+
+.pr-hero p {
+  font-size: 15.5px;
+  color: var(--pr-body);
+  margin: 0 0 20px;
+  max-width: 580px;
+}
+
+.pr-hero__img {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--pr-line);
+  box-shadow: 0 16px 36px rgba(20, 36, 61, 0.1);
+  aspect-ratio: 16 / 9;
+}
+
+.pr-hero__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Buttons */
+.pr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  font-family: var(--pr-sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.pr-btn--primary {
+  background: var(--pr-navy);
+  color: #FFFFFF;
+}
+
+.pr-btn--primary:hover {
+  background: var(--pr-indigo);
+}
+
+.pr-btn--green {
+  background: var(--pr-green);
+  color: #FFFFFF;
+}
+
+.pr-btn--green:hover {
+  background: #0A6244;
+}
+
+.pr-btn--outline {
+  background: var(--pr-surface);
+  border-color: var(--pr-line);
+  color: var(--pr-ink);
+}
+
+.pr-btn--outline:hover {
+  border-color: var(--pr-indigo);
+  color: var(--pr-indigo);
+}
+
+.pr-btn--sm {
+  padding: 6px 12px;
+  font-size: 12px;
+  border-radius: 7px;
+}
+
+/* KPI Strip */
+.pr-kpis {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.pr-kpi {
+  background: var(--pr-surface);
+  border: 1px solid var(--pr-line);
+  border-radius: 12px;
+  padding: 15px 18px;
+}
+
+.pr-kpi span {
+  display: block;
+  font-size: 12px;
+  color: var(--pr-muted);
+  font-weight: 600;
+}
+
+.pr-kpi strong {
+  display: block;
+  font-family: var(--pr-mono);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--pr-navy);
+  margin-top: 4px;
+}
+
+.pr-kpi small {
+  font-size: 11.5px;
+  color: var(--pr-green);
+  font-weight: 600;
+}
+
+/* Main Payroll Section */
+.pr-section {
+  padding: 40px 0;
+}
+
+.pr-toolbar {
+  background: var(--pr-surface);
+  border: 1px solid var(--pr-line);
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pr-select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--pr-line);
+  background: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--pr-ink);
+}
+
+.batch-badge {
+  font-family: var(--pr-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--pr-amber-soft);
+  color: var(--pr-amber);
+}
+
+.batch-badge--done {
+  background: var(--pr-green-soft);
+  color: var(--pr-green);
+}
+
+.pr-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) 390px;
+  gap: 20px;
+  align-items: start;
+}
+
+.pr-panel {
+  background: var(--pr-surface);
+  border: 1px solid var(--pr-line);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(20, 36, 61, 0.04);
+}
+
+.pr-panel__head {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--pr-line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.pr-panel__head h2 {
+  font-family: var(--pr-sans);
+  font-size: 16px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.pr-table-wrap {
+  overflow-x: auto;
+}
+
+.pr-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.pr-table th,
+.pr-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--pr-line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.pr-table th {
+  font-family: var(--pr-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  color: var(--pr-muted);
+  background: var(--pr-bg);
+}
+
+.pr-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.pr-table tr.is-selected {
+  background: var(--pr-indigo-soft);
+}
+
+.pr-num-input {
+  width: 68px;
+  padding: 5px 7px;
+  border-radius: 7px;
+  border: 1px solid var(--pr-line);
+  font-family: var(--pr-mono);
+  font-size: 12.5px;
+  text-align: right;
+  background: #FFFFFF;
+}
+
+.pr-num-input:focus {
+  outline: none;
+  border-color: var(--pr-indigo);
+}
+
+.pr-mono {
+  font-family: var(--pr-mono);
+}
+
+/* Bank Release Footer */
+.bank-summary {
+  padding: 14px 18px;
+  border-top: 1px solid var(--pr-line);
+  background: var(--pr-bg);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12.5px;
+}
+
+.bank-summary strong {
+  font-family: var(--pr-mono);
+  color: var(--pr-navy);
+}
+
+/* Employee Payslip Preview */
+.payslip {
+  background: var(--pr-surface);
+  border: 1px solid var(--pr-line);
+  border-top: 4px solid var(--pr-navy);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 10px 26px rgba(20, 36, 61, 0.06);
+  position: sticky;
+  top: 72px;
+}
+
+.payslip__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--pr-line);
+  margin-bottom: 14px;
+}
+
+.payslip__head h3 {
+  font-family: var(--pr-sans);
+  font-size: 17px;
+  font-weight: 800;
+  margin: 0;
+  color: var(--pr-navy);
+}
+
+.payslip__meta {
+  background: var(--pr-bg);
+  border-radius: 10px;
+  padding: 11px 13px;
+  font-size: 12.5px;
+  display: grid;
+  gap: 4px;
+  margin-bottom: 14px;
+}
+
+.payslip__section-title {
+  font-family: var(--pr-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--pr-muted);
+  margin: 12px 0 6px;
+}
+
+.payslip__rows {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.payslip__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.payslip__row strong {
+  font-family: var(--pr-mono);
+}
+
+.payslip__net {
+  margin-top: 14px;
+  padding: 13px 14px;
+  border-radius: 11px;
+  background: var(--pr-green-soft);
+  border: 1px solid #B2E0CC;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.payslip__net span {
+  font-family: var(--pr-sans);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--pr-green);
+}
+
+.payslip__net strong {
+  font-family: var(--pr-mono);
+  font-size: 19px;
+  color: var(--pr-green);
+}
+
+.pr-toast {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--pr-green-soft);
+  color: var(--pr-green);
+  font-size: 12.5px;
+  font-weight: 600;
+  display: none;
+}
+
+.pr-toast.is-visible {
+  display: block;
+}
+
+.pr-layout > * {
+  min-width: 0;
+}
+
+.pr-table-wrap {
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 1120px) {
+  .pr-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .payslip {
+    position: static;
+  }
+}
+
+@media (max-width: 780px) {
+  .pr-nav__inner {
+    padding: 12px 0;
+    gap: 10px;
+  }
+
+  .pr-nav__links {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 8px;
+    padding-bottom: 2px;
+  }
+
+  .pr-nav__links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pr-nav__links a {
+    flex-shrink: 0;
+    background: var(--pr-bg);
+    border: 1px solid var(--pr-line);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+  }
+
+  .pr-hero {
+    padding: 24px 0 24px;
+  }
+
+  .pr-section {
+    padding: 28px 0;
+  }
+
+  .pr-hero__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pr-kpis {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .pr-kpi {
+    padding: 13px 14px;
+  }
+
+  .pr-kpi strong {
+    font-size: 18px;
+  }
+
+  .pr-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pr-toolbar .pr-select,
+  .pr-toolbar .pr-btn {
+    width: 100%;
+  }
+
+  .pr-btn {
+    min-height: 44px;
+  }
+
+  .pr-hero .pr-btn {
+    width: 100%;
+  }
+
+  .pr-table {
+    min-width: 620px;
+  }
+
+  .pr-table th:first-child,
+  .pr-table td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--pr-surface);
+    box-shadow: 2px 0 6px rgba(20, 36, 61, 0.05);
+  }
+
+  .pr-table th:first-child {
+    background: var(--pr-bg);
+  }
+
+  .pr-table tr.is-selected td:first-child {
+    background: var(--pr-indigo-soft);
+  }
+
+  .pr-num-input {
+    width: 78px;
+    min-height: 38px;
+  }
+
+  .bank-summary {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 360px) {
+  .pr-kpis {
+    grid-template-columns: 1fr;
+  }
+}
+

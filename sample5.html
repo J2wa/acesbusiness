@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sample 5: Payroll System — Aces Payroll Desk | ACES INTELLIGENCE FOR BUSINESS</title>
+  <meta name="description" content="Interactive Sample 5 demo by ACES INTELLIGENCE FOR BUSINESS: automated payroll calculation, overtime and bonus adjustments, statutory deductions, batch disbursement, and instant employee payslips.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/sample5.css">
+  <script src="assets/aces-logo.js" defer></script>
+</head>
+<body class="pr-body">
+
+  <!-- ACES Demo Switcher Bar -->
+  <div class="aces-demo-bar">
+    <div class="aces-demo-bar__inner">
+      <a class="aces-demo-bar__brand" href="index.html">
+        <aces-logo size="30" theme="dark" wordmark="hide" animate="none" label="Aces Intelligence"></aces-logo>
+        <span>ACES BUSINESS</span>
+        <span class="aces-demo-bar__pill">Sample 5 of 6</span>
+      </a>
+      <nav class="aces-demo-bar__nav" aria-label="Switch demo samples">
+        <a class="aces-demo-bar__link" href="index.html">← Home</a>
+        <a class="aces-demo-bar__link" href="sample1.html">1. AI Company</a>
+        <a class="aces-demo-bar__link" href="sample2.html">2. Pickleball</a>
+        <a class="aces-demo-bar__link" href="sample3.html">3. Salon</a>
+        <a class="aces-demo-bar__link" href="sample4.html">4. Retail POS</a>
+        <a class="aces-demo-bar__link is-active" href="sample5.html">5. Payroll</a>
+        <a class="aces-demo-bar__link" href="sample6.html">6. Wholesale</a>
+      </nav>
+      <a class="aces-demo-bar__cta" href="index.html#contact">Discuss project →</a>
+    </div>
+  </div>
+
+  <!-- Brand Sub-header -->
+  <header class="pr-nav">
+    <div class="pr-wrap pr-nav__inner">
+      <div class="pr-brand">
+        <span class="pr-brand__mark">PR</span>
+        <div>
+          <span class="pr-brand__name">Meridian Payroll Desk</span>
+          <span class="pr-brand__sub">Automated Attendance, Statutory Deductions &amp; Payslips · Aces Intelligence Powered</span>
+        </div>
+      </div>
+      <nav class="pr-nav__links" aria-label="Sample 5 sections">
+        <a href="#payroll-run">1. Live Payroll Table</a>
+        <a href="#payslip-preview">2. Employee Payslip</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="pr-hero">
+      <div class="pr-wrap">
+        <div class="pr-hero__grid">
+          <div>
+            <span class="pr-eyebrow">Sample 5 Demo · Payroll System</span>
+            <h1>Run accurate payroll in minutes—with instant deductions and payslips.</h1>
+            <p>
+              Adjust overtime hours or bonuses in the table below and watch gross pay, statutory contributions, withholding tax, net pay, and each employee’s itemized payslip recalculate automatically before disbursement.
+            </p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="pr-btn pr-btn--primary" id="heroRunDemoBtn">
+                Try Adjusting OT &amp; Run Payroll ↓
+              </button>
+              <button type="button" class="pr-btn pr-btn--outline" id="resetPayrollBtn">Reset sample hours</button>
+            </div>
+          </div>
+          <div class="pr-hero__img">
+            <img src="assets/payroll-office.jpg" alt="Modern calm HR and payroll finance desk">
+          </div>
+        </div>
+
+        <div class="pr-kpis" id="payrollKpis"></div>
+      </div>
+    </section>
+
+    <!-- Main Payroll Workspace -->
+    <section class="pr-section" id="payroll-run" aria-label="Payroll calculation and payslip workspace">
+      <div class="pr-wrap">
+        <div class="pr-toolbar">
+          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <label for="payPeriodSelect" style="font-size:12.5px; font-weight:700; color:var(--pr-muted);">Pay period:</label>
+            <select id="payPeriodSelect" class="pr-select">
+              <option value="Nov 16 – Nov 30, 2026" selected>Nov 16 – Nov 30, 2026 (Semi-Monthly)</option>
+              <option value="Dec 01 – Dec 15, 2026">Dec 01 – Dec 15, 2026 (Semi-Monthly)</option>
+            </select>
+            <span class="batch-badge" id="batchStatusBadge">DRAFT · READY FOR APPROVAL</span>
+          </div>
+          <button type="button" class="pr-btn pr-btn--green" id="approveRunBtn">
+            Approve &amp; Disburse Payroll Batch →
+          </button>
+        </div>
+
+        <div class="pr-layout">
+          <!-- Live Editable Payroll Sheet -->
+          <div class="pr-panel">
+            <div class="pr-panel__head">
+              <h2>Employee Timesheet &amp; Pay Breakdown</h2>
+              <span style="font-size:12px; color:var(--pr-muted);">Edit OT hrs or bonus · Click a row to view payslip</span>
+            </div>
+            <div class="pr-table-wrap">
+              <table class="pr-table">
+                <thead>
+                  <tr>
+                    <th>Employee</th>
+                    <th>Base (15d)</th>
+                    <th>OT Hrs</th>
+                    <th>Bonus (₱)</th>
+                    <th>Deductions</th>
+                    <th>Net Pay</th>
+                  </tr>
+                </thead>
+                <tbody id="payrollTableBody"></tbody>
+              </table>
+            </div>
+            <div class="bank-summary" id="bankSummary"></div>
+          </div>
+
+          <!-- Official Employee Payslip Preview -->
+          <aside class="payslip" id="payslip-preview" aria-label="Employee payslip preview">
+            <div class="payslip__head">
+              <div>
+                <h3>Employee Payslip</h3>
+                <span style="font-size:11.5px; color:var(--pr-muted);" id="slipPeriod">Nov 16 – Nov 30, 2026</span>
+              </div>
+              <span class="batch-badge" id="slipStatus">DRAFT</span>
+            </div>
+
+            <div class="payslip__meta" id="slipMeta"></div>
+
+            <div class="payslip__section-title">Earnings</div>
+            <div class="payslip__rows" id="slipEarnings"></div>
+
+            <div class="payslip__section-title">Statutory &amp; Tax Deductions</div>
+            <div class="payslip__rows" id="slipDeductions"></div>
+
+            <div class="payslip__net">
+              <span>NET TAKE-HOME PAY</span>
+              <strong id="slipNetPay">₱0</strong>
+            </div>
+
+            <div style="margin-top:14px; display:flex; gap:8px;">
+              <button type="button" class="pr-btn pr-btn--primary pr-btn--sm" id="sendPayslipBtn" style="flex:1;">
+                Email Payslip to Employee
+              </button>
+              <button type="button" class="pr-btn pr-btn--outline pr-btn--sm" onclick="window.print()">
+                Print
+              </button>
+            </div>
+            <div class="pr-toast" id="payslipToast" aria-live="polite"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/sample5.js"></script>
+</body>
+</html>

@@ -1,459 +1,529 @@
 /* ==========================================================================
-   SAMPLE 3 — Bayan Roast & Goods Retail POS & Inventory Engine
+   SAMPLE 1 — Atelier Maris Salon Marketing & Booking Engine
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  const INITIAL_PRODUCTS = [
-    { sku: 'BRG-001', name: 'Single-Origin Benguet Whole Beans (250g)', price: 420, opening: 8, stock: 8, reorderAt: 4, featured: true },
-    { sku: 'BRG-002', name: 'Cold Brew Concentrate Bottle (500ml)', price: 340, opening: 12, stock: 11, reorderAt: 4, featured: false },
-    { sku: 'BRG-003', name: 'Matte Ceramic Pour-Over Dripper', price: 890, opening: 5, stock: 4, reorderAt: 4, featured: false },
-    { sku: 'BRG-004', name: 'Artisan Davao Cacao Tablea Pack', price: 280, opening: 8, stock: 8, reorderAt: 4, featured: false },
-    { sku: 'BRG-005', name: 'Barista Oat Milk Carton (1L)', price: 215, opening: 8, stock: 6, reorderAt: 4, featured: false },
-    { sku: 'BRG-006', name: 'House Espresso Blend Beans (250g)', price: 360, opening: 14, stock: 14, reorderAt: 4, featured: false },
-    { sku: 'BRG-007', name: 'Raw Cordillera Wildflower Honey (300g)', price: 390, opening: 10, stock: 9, reorderAt: 4, featured: false },
-    { sku: 'BRG-008', name: 'Heavyweight Canvas Market Tote', price: 450, opening: 4, stock: 3, reorderAt: 4, featured: false }
-  ];
-
-  const INITIAL_SALES = [
+  const SERVICES = [
     {
-      receiptId: 'RCP-1046',
-      time: '09:18 AM',
-      cashier: 'Mina D.',
-      method: 'Cash',
-      items: [
-        { sku: 'BRG-002', name: 'Cold Brew Concentrate Bottle (500ml)', qty: 1, price: 340 },
-        { sku: 'BRG-005', name: 'Barista Oat Milk Carton (1L)', qty: 2, price: 215 }
-      ],
-      total: 770
+      id: 'weekday-cut',
+      name: 'Weekday Haircut & Blowout',
+      desc: 'Wash, tailored precision cut & signature brush blowout',
+      duration: '45 min',
+      basePrice: 950,
+      promoPrice: 808,
+      promoEligible: true
     },
     {
-      receiptId: 'RCP-1047',
-      time: '10:42 AM',
-      cashier: 'Mina D.',
-      method: 'Card',
-      items: [
-        { sku: 'BRG-003', name: 'Matte Ceramic Pour-Over Dripper', qty: 1, price: 890 },
-        { sku: 'BRG-007', name: 'Raw Cordillera Wildflower Honey (300g)', qty: 1, price: 390 }
-      ],
-      total: 1280
+      id: 'signature-cut',
+      name: 'Precision Haircut & Style',
+      desc: 'Consultation, scalp wash, cut & thermal styling',
+      duration: '45 min',
+      basePrice: 950,
+      promoPrice: 950,
+      promoEligible: false
     },
     {
-      receiptId: 'RCP-1048',
-      time: '11:55 AM',
-      cashier: 'Mina D.',
-      method: 'QR / E-Wallet',
-      items: [
-        { sku: 'BRG-008', name: 'Heavyweight Canvas Market Tote', qty: 1, price: 450 }
-      ],
-      total: 450
+      id: 'scalp-spa',
+      name: 'Botanical Scalp Detox Spa',
+      desc: 'Essential oil steam, exfoliation & relaxing massage',
+      duration: '60 min',
+      basePrice: 1650,
+      promoPrice: 1650,
+      promoEligible: false
+    },
+    {
+      id: 'balayage',
+      name: 'Dimensional Balayage & Gloss',
+      desc: 'Hand-painted highlights, bond builder & toning gloss',
+      duration: '150 min',
+      basePrice: 4200,
+      promoPrice: 4200,
+      promoEligible: false
+    },
+    {
+      id: 'express-trim',
+      name: 'Express Fringe & Clean-Up Trim',
+      desc: 'Quick dry trim between full appointments',
+      duration: '30 min',
+      basePrice: 650,
+      promoPrice: 650,
+      promoEligible: false
     }
   ];
 
-  let products = clone(INITIAL_PRODUCTS);
-  let sales = clone(INITIAL_SALES);
-  let cart = [];
-  let payMethod = 'Cash';
-  let activeReceiptId = 'RCP-1048';
-  let tracedReceiptId = null;
-  let tracedSkus = [];
-  let receiptCounter = 1049;
-  const progress = { added: false, sold: false, traced: false };
+  const STYLISTS = [
+    { id: 'Maris', name: 'Maris', full: 'Maris Santos', role: 'Director' },
+    { id: 'Rico', name: 'Rico', full: 'Rico Dizon', role: 'Senior' },
+    { id: 'Lea', name: 'Lea', full: 'Lea Cruz', role: 'Color & Scalp' }
+  ];
 
-  // DOM refs
-  const posCatalogGrid = document.getElementById('posCatalogGrid');
-  const cartList = document.getElementById('cartList');
-  const subTotalVal = document.getElementById('subTotalVal');
-  const vatVal = document.getElementById('vatVal');
-  const grandTotalVal = document.getElementById('grandTotalVal');
-  const completeSaleBtn = document.getElementById('completeSaleBtn');
-  const clearCartBtn = document.getElementById('clearCartBtn');
-  const payMethodsEl = document.getElementById('payMethods');
+  const TIME_SLOTS = ['10:00 AM', '11:30 AM', '1:00 PM', '2:30 PM', '4:00 PM'];
 
-  const receiptMeta = document.getElementById('receiptMeta');
-  const receiptLines = document.getElementById('receiptLines');
-  const receiptTotal = document.getElementById('receiptTotal');
-  const traceReceiptBtn = document.getElementById('traceReceiptBtn');
+  // Fictional initial schedule records
+  let appointments = [
+    {
+      ref: 'AM-2401',
+      client: 'Sofia Lim',
+      phone: '+63 917 441 0201',
+      service: 'Botanical Scalp Detox Spa',
+      price: 1650,
+      duration: '60 min',
+      stylist: 'Lea',
+      day: 'Thu, Dec 3',
+      time: '11:30 AM',
+      source: 'Returning Client',
+      isPromo: false,
+      status: 'Confirmed'
+    },
+    {
+      ref: 'AM-2402',
+      client: 'Marco Tan',
+      phone: '+63 917 882 1190',
+      service: 'Precision Haircut & Style',
+      price: 950,
+      duration: '45 min',
+      stylist: 'Rico',
+      day: 'Thu, Dec 3',
+      time: '10:00 AM',
+      source: 'Google Search',
+      isPromo: false,
+      status: 'Confirmed'
+    },
+    {
+      ref: 'AM-2403',
+      client: 'Bianca Soriano',
+      phone: '+63 918 302 9921',
+      service: 'Weekday Haircut & Blowout',
+      price: 808,
+      duration: '45 min',
+      stylist: 'Maris',
+      day: 'Tue, Dec 1',
+      time: '1:00 PM',
+      source: 'Weekday Haircut Promo',
+      isPromo: true,
+      status: 'Confirmed'
+    },
+    {
+      ref: 'AM-2404',
+      client: 'Andrea Uy',
+      phone: '+63 917 610 4430',
+      service: 'Dimensional Balayage & Gloss',
+      price: 4200,
+      duration: '150 min',
+      stylist: 'Lea',
+      day: 'Wed, Dec 2',
+      time: '2:30 PM',
+      source: 'Instagram Bio',
+      isPromo: false,
+      status: 'Confirmed'
+    },
+    {
+      ref: 'AM-2405',
+      client: 'Patricia Gomez',
+      phone: '+63 917 702 3319',
+      service: 'Weekday Haircut & Blowout',
+      price: 808,
+      duration: '45 min',
+      stylist: 'Maris',
+      day: 'Thu, Dec 3',
+      time: '4:00 PM',
+      source: 'Weekday Haircut Promo',
+      isPromo: true,
+      status: 'Confirmed'
+    }
+  ];
 
-  const ownerKpis = document.getElementById('ownerKpis');
-  const stockTableBody = document.getElementById('stockTableBody');
-  const dailyLedgerBody = document.getElementById('dailyLedgerBody');
-  const payBreakdown = document.getElementById('payBreakdown');
-  const loadTwoUnitsBtn = document.getElementById('loadTwoUnitsBtn');
-  const resetDemoBtn = document.getElementById('resetDemoBtn');
+  // App state
+  let promoActive = false;
+  let selectedServiceId = 'weekday-cut';
+  let selectedStylist = 'Maris';
+  let selectedDay = 'Thu, Dec 3';
+  let selectedTime = '1:00 PM';
+  let deskDay = 'Thu, Dec 3';
+  let selectedApptRef = 'AM-2405';
+  let latestCustomerRef = null;
+  let refCounter = 2409;
 
-  function clone(obj) {
-    return JSON.parse(JSON.stringify(obj));
+  // Walkthrough tracker state
+  const progress = { promo: false, booked: false, rescheduled: false };
+
+  // DOM Elements
+  const serviceMenuList = document.getElementById('serviceMenuList');
+  const promoActiveBanner = document.getElementById('promoActiveBanner');
+  const bookingSelectedSummary = document.getElementById('bookingSelectedSummary');
+  const stylistPicker = document.getElementById('stylistPicker');
+  const bookDayEl = document.getElementById('bookDay');
+  const timeSlotPicker = document.getElementById('timeSlotPicker');
+  const salonBookingForm = document.getElementById('salonBookingForm');
+  const confirmationCard = document.getElementById('confirmationCard');
+  const confirmRefBadge = document.getElementById('confirmRefBadge');
+  const confirmMsgBody = document.getElementById('confirmMsgBody');
+  const deskMetrics = document.getElementById('deskMetrics');
+  const staffCalendarBody = document.getElementById('staffCalendarBody');
+  const deskDayTabs = document.getElementById('deskDayTabs');
+  const reschedClientBox = document.getElementById('reschedClientBox');
+  const reschedStylist = document.getElementById('reschedStylist');
+  const reschedDay = document.getElementById('reschedDay');
+  const reschedTime = document.getElementById('reschedTime');
+  const reschedStatus = document.getElementById('reschedStatus');
+  const rescheduleForm = document.getElementById('rescheduleForm');
+  const reschedAlert = document.getElementById('reschedAlert');
+
+  function getService(id) {
+    return SERVICES.find((s) => s.id === id) || SERVICES[0];
   }
 
-  function getProduct(sku) {
-    return products.find((p) => p.sku === sku);
+  function getPrice(service) {
+    return promoActive && service.promoEligible ? service.promoPrice : service.basePrice;
   }
 
-  function getCartQty(sku) {
-    const entry = cart.find((c) => c.sku === sku);
-    return entry ? entry.qty : 0;
+  function isSlotTaken(day, time, stylist, ignoreRef) {
+    return appointments.some(
+      (a) => a.day === day && a.time === time && a.stylist === stylist && a.ref !== ignoreRef
+    );
   }
 
   function updateTracker() {
-    const s1 = document.getElementById('s3Step1');
-    const s2 = document.getElementById('s3Step2');
-    const s3 = document.getElementById('s3Step3');
-    const s4 = document.getElementById('s3Step4');
+    const s1 = document.getElementById('trackerStep1');
+    const s2 = document.getElementById('trackerStep2');
+    const s3 = document.getElementById('trackerStep3');
+    const s4 = document.getElementById('trackerStep4');
+    if (!s1) return;
+
     [s1, s2, s3, s4].forEach((el) => el.classList.remove('is-done', 'is-current'));
 
-    if (progress.added || progress.sold) s1.classList.add('is-done');
+    if (progress.promo) s1.classList.add('is-done');
     else s1.classList.add('is-current');
 
-    if (progress.sold) {
+    if (progress.booked) {
       s2.classList.add('is-done');
       s3.classList.add('is-done');
-    } else if (progress.added) {
+    } else if (progress.promo) {
       s2.classList.add('is-current');
     }
 
-    if (progress.traced) {
+    if (progress.rescheduled) {
       s4.classList.add('is-done');
-    } else if (progress.sold) {
+    } else if (progress.booked) {
       s4.classList.add('is-current');
     }
   }
 
-  /* ---------- Render POS Catalog ---------- */
-  function renderCatalog() {
-    posCatalogGrid.innerHTML = products.map((p) => {
-      const inCart = getCartQty(p.sku);
-      const avail = p.stock - inCart;
-      let pillClass = 'stock-pill';
-      let pillText = `${p.stock} in stock`;
-      if (p.stock === 0) {
-        pillClass += ' stock-pill--out';
-        pillText = 'Out of stock';
-      } else if (p.stock <= p.reorderAt) {
-        pillClass += ' stock-pill--low';
-        pillText = `${p.stock} left · Low`;
-      }
+  function renderServiceMenu() {
+    if (!serviceMenuList) return;
+    promoActiveBanner.classList.toggle('is-active', promoActive);
+
+    serviceMenuList.innerHTML = SERVICES.map((s) => {
+      const price = getPrice(s);
+      const isSelected = s.id === selectedServiceId;
+      const showPromoTag = promoActive && s.promoEligible;
       return `
-        <button type="button" class="pos-item ${p.featured ? 'is-featured' : ''}" data-add-sku="${p.sku}" ${avail <= 0 ? 'disabled' : ''}>
-          <div class="pos-item__top">
-            <span class="pos-sku">${p.sku}${p.featured ? ' · DEMO ITEM' : ''}</span>
-            <span class="${pillClass}">${pillText}</span>
-          </div>
-          <div class="pos-item__name">${p.name}</div>
-          <div class="pos-item__foot">
-            <span class="pos-price">₱${p.price.toLocaleString()}</span>
-            <span class="pos-add-label">${inCart > 0 ? `+ Add (${inCart} in cart)` : '+ Add to cart'}</span>
-          </div>
+        <button type="button" class="menu-item ${isSelected ? 'is-selected' : ''}" data-service-id="${s.id}">
+          <span>
+            <span class="menu-item__name">${s.name}</span>
+            <span class="menu-item__desc">${s.desc}</span>
+            ${showPromoTag ? '<span class="menu-item__promo-tag">15% Off · Weekday Promo</span>' : ''}
+          </span>
+          <span class="menu-item__right">
+            <span class="menu-item__price">₱${price.toLocaleString()}</span>
+            <span class="menu-item__dur">${s.duration}</span>
+          </span>
         </button>
       `;
     }).join('');
 
-    posCatalogGrid.querySelectorAll('[data-add-sku]').forEach((btn) => {
+    serviceMenuList.querySelectorAll('[data-service-id]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        addToCart(btn.getAttribute('data-add-sku'), 1);
+        selectedServiceId = btn.getAttribute('data-service-id');
+        renderServiceMenu();
+        renderBookingSummary();
+      });
+    });
+
+    renderBookingSummary();
+  }
+
+  function renderBookingSummary() {
+    const svc = getService(selectedServiceId);
+    const price = getPrice(svc);
+    const promoText = promoActive && svc.promoEligible ? ' · Weekday Promo applied' : '';
+    bookingSelectedSummary.textContent = `Selected: ${svc.name} · ${svc.duration} · ₱${price.toLocaleString()}${promoText}`;
+  }
+
+  function renderStylistPicker() {
+    stylistPicker.innerHTML = STYLISTS.map((st) => `
+      <button type="button" class="choice-chip ${selectedStylist === st.id ? 'is-active' : ''}" data-stylist="${st.id}">
+        <strong>${st.name}</strong>
+        <span>${st.role}</span>
+      </button>
+    `).join('');
+
+    stylistPicker.querySelectorAll('[data-stylist]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedStylist = btn.getAttribute('data-stylist');
+        renderStylistPicker();
+        renderTimeSlots();
       });
     });
   }
 
-  function addToCart(sku, qtyToAdd) {
-    const prod = getProduct(sku);
-    if (!prod) return;
-    const current = getCartQty(sku);
-    const maxAdd = Math.min(qtyToAdd, prod.stock - current);
-    if (maxAdd <= 0) return;
-
-    const existing = cart.find((c) => c.sku === sku);
-    if (existing) existing.qty += maxAdd;
-    else cart.push({ sku: prod.sku, name: prod.name, price: prod.price, qty: maxAdd });
-
-    progress.added = true;
-    updateTracker();
-    renderCatalog();
-    renderCart();
-  }
-
-  function adjustCart(sku, delta) {
-    const prod = getProduct(sku);
-    const entry = cart.find((c) => c.sku === sku);
-    if (!entry || !prod) return;
-
-    const nextQty = entry.qty + delta;
-    if (nextQty <= 0) {
-      cart = cart.filter((c) => c.sku !== sku);
-    } else if (nextQty <= prod.stock) {
-      entry.qty = nextQty;
-    }
-    renderCatalog();
-    renderCart();
-  }
-
-  /* ---------- Render Checkout Screen ---------- */
-  function renderCart() {
-    if (cart.length === 0) {
-      cartList.innerHTML = `<div class="cart-empty">Tap items from the product catalog to ring up a sale.</div>`;
-      subTotalVal.textContent = '₱0';
-      vatVal.textContent = '₱0';
-      grandTotalVal.textContent = '₱0';
-      completeSaleBtn.disabled = true;
-      return;
+  function renderTimeSlots() {
+    // Ensure selectedTime is valid; if taken, auto-pick first available
+    if (isSlotTaken(selectedDay, selectedTime, selectedStylist)) {
+      const firstOpen = TIME_SLOTS.find((t) => !isSlotTaken(selectedDay, t, selectedStylist));
+      selectedTime = firstOpen || '';
     }
 
-    cartList.innerHTML = cart.map((item) => `
-      <div class="cart-row">
-        <div class="cart-row__info">
-          <strong>${escapeHtml(item.name)}</strong>
-          <span>₱${item.price.toLocaleString()} × ${item.qty} = ₱${(item.price * item.qty).toLocaleString()}</span>
-        </div>
-        <div class="qty-ctrl">
-          <button type="button" class="qty-btn" data-dec="${item.sku}" aria-label="Decrease quantity">−</button>
-          <span class="qty-val">${item.qty}</span>
-          <button type="button" class="qty-btn" data-inc="${item.sku}" aria-label="Increase quantity">+</button>
-        </div>
-      </div>
-    `).join('');
-
-    cartList.querySelectorAll('[data-dec]').forEach((b) => {
-      b.addEventListener('click', () => adjustCart(b.getAttribute('data-dec'), -1));
-    });
-    cartList.querySelectorAll('[data-inc]').forEach((b) => {
-      b.addEventListener('click', () => adjustCart(b.getAttribute('data-inc'), 1));
-    });
-
-    const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-    const vat = Math.round(total - total / 1.12);
-
-    subTotalVal.textContent = `₱${total.toLocaleString()}`;
-    vatVal.textContent = `₱${vat.toLocaleString()}`;
-    grandTotalVal.textContent = `₱${total.toLocaleString()}`;
-    completeSaleBtn.disabled = false;
-  }
-
-  /* ---------- Render Sample Receipt ---------- */
-  function renderReceipt() {
-    const sale = sales.find((s) => s.receiptId === activeReceiptId) || sales[sales.length - 1];
-    if (!sale) return;
-
-    receiptMeta.innerHTML = `
-      <div><strong>Receipt #:</strong> ${sale.receiptId}</div>
-      <div><strong>Time:</strong> Today · ${sale.time}</div>
-      <div><strong>Cashier:</strong> ${escapeHtml(sale.cashier)} · <strong>Paid:</strong> ${escapeHtml(sale.method)}</div>
-    `;
-
-    receiptLines.innerHTML = sale.items.map((item) => `
-      <div class="receipt-line">
-        <span>${item.qty}x ${escapeHtml(item.name)}</span>
-        <span>₱${(item.qty * item.price).toLocaleString()}</span>
-      </div>
-    `).join('');
-
-    receiptTotal.innerHTML = `
-      <span>TOTAL PAID</span>
-      <span>₱${sale.total.toLocaleString()}</span>
-    `;
-  }
-
-  /* ---------- Render Owner Stock List & End-of-Day Summary ---------- */
-  function renderOwnerViews() {
-    const grossSales = sales.reduce((sum, s) => sum + s.total, 0);
-    const totalUnitsSold = sales.reduce((sum, s) => sum + s.items.reduce((a, i) => a + i.qty, 0), 0);
-    const lowStockItems = products.filter((p) => p.stock <= p.reorderAt).length;
-
-    ownerKpis.innerHTML = `
-      <div class="owner-kpi">
-        <span>Gross sales today</span>
-        <strong>₱${grossSales.toLocaleString()}</strong>
-        <small>${sales.length} completed receipts</small>
-      </div>
-      <div class="owner-kpi">
-        <span>Units sold today</span>
-        <strong>${totalUnitsSold}</strong>
-        <small>Deducted live from stock</small>
-      </div>
-      <div class="owner-kpi">
-        <span>Low-stock alerts</span>
-        <strong style="color:${lowStockItems > 0 ? 'var(--s3-amber)' : 'var(--s3-forest)'};">${lowStockItems}</strong>
-        <small>Items at or below 4 units</small>
-      </div>
-      <div class="owner-kpi">
-        <span>Active receipt trace</span>
-        <strong>${activeReceiptId}</strong>
-        <small>Linked to stock &amp; report</small>
-      </div>
-    `;
-
-    // Stock list table
-    stockTableBody.innerHTML = products.map((p) => {
-      const soldToday = Math.max(0, p.opening - p.stock);
-      const isTraced = tracedSkus.includes(p.sku);
-      let statusBadge = '<span class="stock-pill">In stock</span>';
-      if (p.stock === 0) statusBadge = '<span class="stock-pill stock-pill--out">Out of stock</span>';
-      else if (p.stock <= p.reorderAt) statusBadge = '<span class="stock-pill stock-pill--low">Reorder</span>';
-
-      const dropBadge = soldToday > 0 ? `<span class="stock-delta">${p.opening} → ${p.stock}</span>` : '';
-
+    timeSlotPicker.innerHTML = TIME_SLOTS.map((slot) => {
+      const taken = isSlotTaken(selectedDay, slot, selectedStylist);
+      const active = !taken && selectedTime === slot;
       return `
-        <tr class="${isTraced ? 'is-traced' : ''}">
-          <td><strong>${p.sku}</strong><br><span style="font-size:12px; color:var(--s3-body);">${escapeHtml(p.name)}</span></td>
-          <td class="mono">${p.opening}</td>
-          <td class="mono">${soldToday > 0 ? `-${soldToday}` : '0'}</td>
-          <td class="mono"><strong>${p.stock}</strong> ${dropBadge}</td>
+        <button type="button" class="time-chip ${active ? 'is-active' : ''}" data-slot="${slot}" ${taken ? 'disabled title="Booked on staff calendar"' : ''}>
+          ${slot}
+        </button>
+      `;
+    }).join('');
+
+    timeSlotPicker.querySelectorAll('[data-slot]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedTime = btn.getAttribute('data-slot');
+        renderTimeSlots();
+      });
+    });
+  }
+
+  function renderConfirmation(appt, wasRescheduled) {
+    if (!appt) return;
+    confirmationCard.classList.add('is-visible');
+    confirmRefBadge.textContent = `REF #${appt.ref}`;
+    const stylistObj = STYLISTS.find((s) => s.id === appt.stylist);
+    const headerNote = wasRescheduled
+      ? `<p style="color:var(--s1-terracotta); font-weight:700;">↻ Updated by Reception Desk — Reschedule Confirmed</p>`
+      : `<p style="color:var(--s1-sage); font-weight:700;">✓ Confirmed — See you at Atelier Maris!</p>`;
+
+    confirmMsgBody.innerHTML = `
+      ${headerNote}
+      <p>Hi <strong>${escapeHtml(appt.client)}</strong>, your appointment for <strong>${escapeHtml(appt.service)}</strong> (₱${appt.price.toLocaleString()} · ${appt.duration}) is set with <strong>${stylistObj ? stylistObj.full : appt.stylist}</strong> on <strong>${appt.day} at ${appt.time}</strong>.</p>
+      <p style="font-size:12px; color:var(--s1-muted);">Source: ${escapeHtml(appt.source)} · Reply to ${escapeHtml(appt.phone)} or tap here if you need to adjust your time.</p>
+    `;
+  }
+
+  function renderDeskMetrics() {
+    const dayAppts = appointments.filter((a) => a.day === deskDay);
+    const totalSlots = TIME_SLOTS.length * STYLISTS.length;
+    const openSlots = Math.max(0, totalSlots - dayAppts.length);
+    const promoCount = appointments.filter((a) => a.isPromo).length;
+    const totalRevenue = appointments.reduce((sum, a) => sum + a.price, 0);
+
+    deskMetrics.innerHTML = `
+      <div class="desk-kpi">
+        <span>Bookings on ${deskDay}</span>
+        <strong>${dayAppts.length}</strong>
+        <small>${openSlots} open chair slots left</small>
+      </div>
+      <div class="desk-kpi">
+        <span>From “Weekday haircut” promo</span>
+        <strong>${promoCount}</strong>
+        <small>Attributed automatically</small>
+      </div>
+      <div class="desk-kpi">
+        <span>Total week bookings</span>
+        <strong>${appointments.length}</strong>
+        <small>Across 3 stylists</small>
+      </div>
+      <div class="desk-kpi">
+        <span>Scheduled service value</span>
+        <strong>₱${totalRevenue.toLocaleString()}</strong>
+        <small>Tue – Thu pipeline</small>
+      </div>
+    `;
+  }
+
+  function renderStaffCalendar() {
+    deskDayTabs.querySelectorAll('.day-tab').forEach((tab) => {
+      tab.classList.toggle('is-active', tab.getAttribute('data-day') === deskDay);
+    });
+
+    staffCalendarBody.innerHTML = TIME_SLOTS.map((slot) => {
+      const cells = STYLISTS.map((st) => {
+        const appt = appointments.find((a) => a.day === deskDay && a.time === slot && a.stylist === st.id);
+        if (!appt) {
+          return `<td><div class="cal-open">Open slot</div></td>`;
+        }
+        const badgeClass =
+          appt.status === 'Rescheduled'
+            ? 'appt-pill__badge appt-pill__badge--moved'
+            : appt.isPromo
+            ? 'appt-pill__badge'
+            : 'appt-pill__badge appt-pill__badge--std';
+        const badgeText =
+          appt.status === 'Rescheduled'
+            ? 'Moved'
+            : appt.isPromo
+            ? 'Promo'
+            : appt.status;
+        return `
           <td>
-            ${statusBadge}
-            ${p.stock <= p.reorderAt ? `<button type="button" class="s3-btn s3-btn--outline s3-btn--sm" style="margin-left:6px;" data-restock="${p.sku}">+5</button>` : ''}
+            <button type="button" class="appt-pill ${appt.isPromo ? 'is-promo' : ''} ${selectedApptRef === appt.ref ? 'is-selected' : ''}" data-appt-ref="${appt.ref}">
+              <div class="appt-pill__top">
+                <span class="appt-pill__client">${escapeHtml(appt.client)}</span>
+                <span class="${badgeClass}">${badgeText}</span>
+              </div>
+              <div class="appt-pill__service">${escapeHtml(appt.service)}</div>
+              <div class="appt-pill__ref">#${appt.ref} · ₱${appt.price.toLocaleString()}</div>
+            </button>
           </td>
-        </tr>
-      `;
+        `;
+      }).join('');
+      return `<tr><td>${slot}</td>${cells}</tr>`;
     }).join('');
 
-    stockTableBody.querySelectorAll('[data-restock]').forEach((btn) => {
+    staffCalendarBody.querySelectorAll('[data-appt-ref]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const prod = getProduct(btn.getAttribute('data-restock'));
-        if (!prod) return;
-        prod.stock += 5;
-        prod.opening += 5;
-        renderCatalog();
-        renderOwnerViews();
+        selectedApptRef = btn.getAttribute('data-appt-ref');
+        loadRescheduleDrawer();
+        renderStaffCalendar();
       });
     });
 
-    // End-of-day sales ledger (newest first)
-    const reversedSales = [...sales].reverse();
-    dailyLedgerBody.innerHTML = reversedSales.map((s) => {
-      const itemsText = s.items.map((i) => `${i.qty}x ${i.sku}`).join(', ');
-      const isTraced = tracedReceiptId === s.receiptId;
-      return `
-        <tr class="ledger-row ${isTraced ? 'is-traced' : ''}" data-open-receipt="${s.receiptId}">
-          <td class="mono"><strong>${s.receiptId}</strong></td>
-          <td class="mono">${s.time}</td>
-          <td>${escapeHtml(itemsText)}</td>
-          <td>${escapeHtml(s.method)}</td>
-          <td class="mono"><strong>₱${s.total.toLocaleString()}</strong></td>
-        </tr>
-      `;
-    }).join('');
+    renderDeskMetrics();
+  }
 
-    dailyLedgerBody.querySelectorAll('[data-open-receipt]').forEach((row) => {
-      row.addEventListener('click', () => {
-        const id = row.getAttribute('data-open-receipt');
-        const sale = sales.find((s) => s.receiptId === id);
-        if (!sale) return;
-        activeReceiptId = sale.receiptId;
-        tracedReceiptId = sale.receiptId;
-        tracedSkus = sale.items.map((i) => i.sku);
-        progress.traced = true;
-        updateTracker();
-        renderReceipt();
-        renderOwnerViews();
-      });
-    });
-
-    // Payment method totals
-    const totalsByMethod = { Cash: 0, Card: 0, 'QR / E-Wallet': 0 };
-    sales.forEach((s) => {
-      totalsByMethod[s.method] = (totalsByMethod[s.method] || 0) + s.total;
-    });
-    payBreakdown.innerHTML = `
-      <span>Cash: <strong>₱${totalsByMethod.Cash.toLocaleString()}</strong></span>
-      <span>Card: <strong>₱${totalsByMethod.Card.toLocaleString()}</strong></span>
-      <span>QR / E-Wallet: <strong>₱${totalsByMethod['QR / E-Wallet'].toLocaleString()}</strong></span>
+  function loadRescheduleDrawer() {
+    const appt = appointments.find((a) => a.ref === selectedApptRef);
+    if (!appt) return;
+    reschedClientBox.innerHTML = `
+      <strong>${escapeHtml(appt.client)}</strong> <span style="font-family:var(--s1-mono); font-size:11.5px; color:var(--s1-muted);">#${appt.ref}</span><br>
+      <span>${escapeHtml(appt.service)} (${appt.duration})</span><br>
+      <span style="font-size:12px; color:var(--s1-terracotta); font-weight:600;">Source: ${escapeHtml(appt.source)}</span>
     `;
+    reschedStylist.value = appt.stylist;
+    reschedDay.value = appt.day;
+    reschedTime.value = appt.time;
+    reschedStatus.value = appt.status;
   }
 
   /* ---------- Event Listeners ---------- */
-  payMethodsEl.querySelectorAll('[data-pay]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      payMethodsEl.querySelectorAll('[data-pay]').forEach((b) => b.classList.remove('is-active'));
-      btn.classList.add('is-active');
-      payMethod = btn.getAttribute('data-pay');
+  function activateWeekdayPromo() {
+    promoActive = true;
+    selectedServiceId = 'weekday-cut';
+    progress.promo = true;
+    updateTracker();
+    renderServiceMenu();
+    document.getElementById('mobile-services').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  const tapPromoBtn = document.getElementById('tapPromoBtn');
+  const heroStartPromoBtn = document.getElementById('heroStartPromoBtn');
+  const clearPromoBtn = document.getElementById('clearPromoBtn');
+
+  if (tapPromoBtn) tapPromoBtn.addEventListener('click', activateWeekdayPromo);
+  if (heroStartPromoBtn) heroStartPromoBtn.addEventListener('click', activateWeekdayPromo);
+  if (clearPromoBtn) {
+    clearPromoBtn.addEventListener('click', () => {
+      promoActive = false;
+      renderServiceMenu();
     });
-  });
+  }
 
-  clearCartBtn.addEventListener('click', () => {
-    cart = [];
-    renderCatalog();
-    renderCart();
-  });
-
-  // 1-click Demo Scenario: Add 2x Benguet Whole Beans (8 -> 6)
-  loadTwoUnitsBtn.addEventListener('click', () => {
-    const beans = getProduct('BRG-001');
-    if (beans && beans.stock < 2) {
-      // Reset beans to 8 so the exact 8 -> 6 demo can be re-run cleanly
-      beans.opening = 8;
-      beans.stock = 8;
-    }
-    cart = [];
-    addToCart('BRG-001', 2);
-    document.getElementById('pos-checkout').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  });
-
-  // Complete Sale
-  completeSaleBtn.addEventListener('click', () => {
-    if (cart.length === 0) return;
-
-    // Deduct stock immediately
-    cart.forEach((item) => {
-      const prod = getProduct(item.sku);
-      if (prod) prod.stock = Math.max(0, prod.stock - item.qty);
+  if (bookDayEl) {
+    bookDayEl.addEventListener('change', () => {
+      selectedDay = bookDayEl.value;
+      renderTimeSlots();
     });
+  }
 
-    const now = new Date();
-    const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
-    const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-    const newReceipt = {
-      receiptId: `RCP-${receiptCounter++}`,
-      time: timeStr,
-      cashier: 'Mina D.',
-      method: payMethod,
-      items: clone(cart),
-      total
-    };
+  if (salonBookingForm) {
+    salonBookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!selectedTime) {
+        alert('All slots for this stylist on that day are booked. Please choose another stylist or day.');
+        return;
+      }
+      const client = document.getElementById('clientName').value.trim() || 'Guest Client';
+      const phone = document.getElementById('clientPhone').value.trim() || '+63 917 555 0100';
+      const svc = getService(selectedServiceId);
+      const price = getPrice(svc);
+      const isPromoBooking = promoActive && svc.promoEligible;
 
-    sales.push(newReceipt);
-    activeReceiptId = newReceipt.receiptId;
-    tracedReceiptId = newReceipt.receiptId;
-    tracedSkus = newReceipt.items.map((i) => i.sku);
-    cart = [];
-    progress.sold = true;
+      const newAppt = {
+        ref: `AM-${refCounter++}`,
+        client,
+        phone,
+        service: svc.name,
+        price,
+        duration: svc.duration,
+        stylist: selectedStylist,
+        day: selectedDay,
+        time: selectedTime,
+        source: isPromoBooking ? 'Weekday Haircut Promo' : 'Direct Website Menu',
+        isPromo: isPromoBooking,
+        status: 'Confirmed'
+      };
 
-    updateTracker();
-    renderCatalog();
-    renderCart();
-    renderReceipt();
-    renderOwnerViews();
-  });
+      appointments.push(newAppt);
+      latestCustomerRef = newAppt.ref;
+      selectedApptRef = newAppt.ref;
+      deskDay = newAppt.day;
+      progress.booked = true;
 
-  // Trace Receipt to Daily Report & Stock Row
-  traceReceiptBtn.addEventListener('click', () => {
-    const sale = sales.find((s) => s.receiptId === activeReceiptId);
-    if (!sale) return;
-    tracedReceiptId = sale.receiptId;
-    tracedSkus = sale.items.map((i) => i.sku);
-    progress.traced = true;
-    updateTracker();
-    renderOwnerViews();
-    document.getElementById('stock-list').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
+      updateTracker();
+      renderConfirmation(newAppt, false);
+      renderTimeSlots();
+      renderStaffCalendar();
+      loadRescheduleDrawer();
+    });
+  }
 
-  // Reset Demo
-  resetDemoBtn.addEventListener('click', () => {
-    products = clone(INITIAL_PRODUCTS);
-    sales = clone(INITIAL_SALES);
-    cart = [];
-    activeReceiptId = 'RCP-1048';
-    tracedReceiptId = null;
-    tracedSkus = [];
-    receiptCounter = 1049;
-    progress.added = false;
-    progress.sold = false;
-    progress.traced = false;
-    updateTracker();
-    renderCatalog();
-    renderCart();
-    renderReceipt();
-    renderOwnerViews();
-  });
+  if (deskDayTabs) {
+    deskDayTabs.querySelectorAll('.day-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        deskDay = tab.getAttribute('data-day');
+        renderStaffCalendar();
+      });
+    });
+  }
+
+  if (rescheduleForm) {
+    rescheduleForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const appt = appointments.find((a) => a.ref === selectedApptRef);
+      if (!appt) return;
+
+      const nextStylist = reschedStylist.value;
+      const nextDay = reschedDay.value;
+      const nextTime = reschedTime.value;
+      const nextStatus = reschedStatus.value;
+
+      if (isSlotTaken(nextDay, nextTime, nextStylist, appt.ref)) {
+        reschedAlert.className = 'resched-alert is-err';
+        reschedAlert.textContent = `Conflict: ${nextStylist} already has a booking on ${nextDay} at ${nextTime}. Pick another slot.`;
+        return;
+      }
+
+      const moved = appt.day !== nextDay || appt.time !== nextTime || appt.stylist !== nextStylist;
+      appt.stylist = nextStylist;
+      appt.day = nextDay;
+      appt.time = nextTime;
+      appt.status = moved ? 'Rescheduled' : nextStatus;
+      deskDay = appt.day;
+
+      progress.rescheduled = true;
+      updateTracker();
+      renderTimeSlots();
+      renderStaffCalendar();
+      loadRescheduleDrawer();
+
+      if (latestCustomerRef === appt.ref) {
+        renderConfirmation(appt, true);
+      }
+
+      reschedAlert.className = 'resched-alert is-ok';
+      reschedAlert.textContent = `✓ Saved #${appt.ref}: ${appt.client} moved to ${appt.stylist} on ${appt.day} at ${appt.time}. Updated confirmation sent.`;
+    });
+  }
 
   function escapeHtml(str) {
     return String(str)
@@ -466,8 +536,9 @@
 
   // Initial render
   updateTracker();
-  renderCatalog();
-  renderCart();
-  renderReceipt();
-  renderOwnerViews();
+  renderServiceMenu();
+  renderStylistPicker();
+  renderTimeSlots();
+  renderStaffCalendar();
+  loadRescheduleDrawer();
 })();
