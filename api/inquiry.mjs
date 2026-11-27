@@ -54,7 +54,7 @@ export async function POST(request) {
   }
 
   const apiKey = process.env.RESEND_API_KEY?.trim() || process.env.connect_RESEND_API_KEY?.trim();
-  const domain = process.env.connect_RESEND_EMAIL_DOMAIN?.trim();
+  const domain = process.env.RESEND_EMAIL_DOMAIN?.trim() || process.env.connect_RESEND_EMAIL_DOMAIN?.trim();
   const from = process.env.RESEND_FROM_EMAIL?.trim() || (domain && `ACES Intelligence for Business <inquiries@${domain}>`);
   if (!apiKey || !from) {
     console.error('Inquiry email configuration is incomplete.');
