@@ -1,11 +1,16 @@
 /* ==========================================================================
-   ACES INTELLIGENCE FOR BUSINESS — Simplified Landing Page Interactions
+   ACES INTELLIGENCE FOR BUSINESS — Landing Page Interactive Motion Engine
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  /* Mobile nav toggle */
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer =
+    window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* ---------- 1. Mobile Navigation ---------- */
   const navToggle = document.getElementById('navToggle');
   const siteNav = document.getElementById('siteNav');
   if (navToggle && siteNav) {
@@ -21,7 +26,315 @@
     });
   }
 
-  /* Detect visitor time zone */
+  /* ---------- 2. Scroll Progress Hairline ---------- */
+  const scrollProgress = document.getElementById('scrollProgress');
+  if (scrollProgress) {
+    let ticking = false;
+    const updateProgress = () => {
+      ticking = false;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+      scrollProgress.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateProgress);
+        }
+      },
+      { passive: true }
+    );
+    updateProgress();
+  }
+
+  /* ---------- 3. Hero Cursor-Reactive Light Field ---------- */
+  const heroSection = document.getElementById('heroSection');
+  if (heroSection && finePointer && !prefersReducedMotion) {
+    let rafGlow = 0;
+    let gx = 50;
+    let gy = 24;
+    heroSection.addEventListener(
+      'pointermove',
+      (e) => {
+        const rect = heroSection.getBoundingClientRect();
+        gx = ((e.clientX - rect.left) / rect.width) * 100;
+        gy = ((e.clientY - rect.top) / rect.height) * 100;
+        if (!rafGlow) {
+          rafGlow = requestAnimationFrame(() => {
+            rafGlow = 0;
+            heroSection.style.setProperty('--mx', `${gx.toFixed(1)}%`);
+            heroSection.style.setProperty('--my', `${gy.toFixed(1)}%`);
+          });
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  /* ---------- 4. Interactive Hero Workflow Motion Switcher ---------- */
+  const WORKFLOWS = [
+    {
+      s1Label: 'Trigger',
+      s1Text: 'Target industry & region selected',
+      s2Label: 'Aces Intelligence',
+      s2Text: 'AI Scout scores leads & drafts outreach',
+      s3Label: 'Outcome',
+      s3Text: 'Discovery call booked & task queued',
+      href: 'sample1.html',
+      cta: 'Open Sample 1 →'
+    },
+    {
+      s1Label: 'Player Action',
+      s1Text: 'Taps Court 2 (6 PM) + 4 carbon paddles',
+      s2Label: 'Aces Intelligence',
+      s2Text: 'Splits fee ÷ 4 & locks court schedule',
+      s3Label: 'Outcome',
+      s3Text: 'Instant QR court pass live at front desk',
+      href: 'sample2.html',
+      cta: 'Open Sample 2 →'
+    },
+    {
+      s1Label: 'Promo Click',
+      s1Text: 'Taps “Weekday haircut” social offer',
+      s2Label: 'Aces Intelligence',
+      s2Text: 'Checks stylist calendar & sends SMS',
+      s3Label: 'Outcome',
+      s3Text: 'Receptionist sees promo booking & reschedules',
+      href: 'sample3.html',
+      cta: 'Open Sample 3 →'
+    },
+    {
+      s1Label: 'Counter Sale',
+      s1Text: 'Cashier rings 2x Benguet coffee bags',
+      s2Label: 'Aces Intelligence',
+      s2Text: 'Issues receipt #RCP-1049 & deducts stock',
+      s3Label: 'Outcome',
+      s3Text: 'Owner sees stock drop 8 → 6 in daily report',
+      href: 'sample4.html',
+      cta: 'Open Sample 4 →'
+    },
+    {
+      s1Label: 'Cutoff Input',
+      s1Text: 'Manager updates overtime & bonus hours',
+      s2Label: 'Aces Intelligence',
+      s2Text: 'Computes SSS, PhilHealth, Pag-IBIG & tax',
+      s3Label: 'Outcome',
+      s3Text: 'Batch disbursed & payslips emailed instantly',
+      href: 'sample5.html',
+      cta: 'Open Sample 5 →'
+    },
+    {
+      s1Label: 'Export Inquiry',
+      s1Text: 'Buyer requests 200 units to Singapore',
+      s2Label: 'Aces Intelligence',
+      s2Text: 'Routes to SEA rep & builds SGD quote',
+      s3Label: 'Outcome',
+      s3Text: 'Quote dispatched with Day-3 follow-up set',
+      href: 'sample6.html',
+      cta: 'Open Sample 6 →'
+    }
+  ];
+
+  const heroMotion = document.getElementById('heroMotion');
+  const heroMotionStage = document.getElementById('heroMotionStage');
+  const hmTabs = document.querySelectorAll('[data-hm-idx]');
+  const hmProgressBar = document.getElementById('hmProgressBar');
+  const hmTogglePlay = document.getElementById('hmTogglePlay');
+  const hmLaunchLink = document.getElementById('hmLaunchLink');
+
+  if (heroMotion && heroMotionStage && hmTabs.length) {
+    let activeIdx = 0;
+    let isPlaying = !prefersReducedMotion;
+    let isHovering = false;
+    let elapsed = 0;
+    const DURATION = 4200;
+    let lastTick = performance.now();
+
+    function applyWorkflow(idx, animate) {
+      activeIdx = (idx + WORKFLOWS.length) % WORKFLOWS.length;
+      const wf = WORKFLOWS[activeIdx];
+      elapsed = 0;
+
+      hmTabs.forEach((tab) => {
+        const match = Number(tab.getAttribute('data-hm-idx')) === activeIdx;
+        tab.classList.toggle('is-active', match);
+        tab.setAttribute('aria-selected', String(match));
+      });
+
+      const updateContent = () => {
+        document.getElementById('hmStep1Label').textContent = wf.s1Label;
+        document.getElementById('hmStep1Text').textContent = wf.s1Text;
+        document.getElementById('hmStep2Label').textContent = wf.s2Label;
+        document.getElementById('hmStep2Text').textContent = wf.s2Text;
+        document.getElementById('hmStep3Label').textContent = wf.s3Label;
+        document.getElementById('hmStep3Text').textContent = wf.s3Text;
+        hmLaunchLink.href = wf.href;
+        hmLaunchLink.textContent = wf.cta;
+      };
+
+      if (animate && !prefersReducedMotion) {
+        heroMotionStage.classList.add('is-switching');
+        setTimeout(() => {
+          updateContent();
+          heroMotionStage.classList.remove('is-switching');
+        }, 160);
+      } else {
+        updateContent();
+      }
+    }
+
+    hmTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        applyWorkflow(Number(tab.getAttribute('data-hm-idx')), true);
+      });
+    });
+
+    heroMotion.addEventListener('pointerenter', () => { isHovering = true; });
+    heroMotion.addEventListener('pointerleave', () => { isHovering = false; });
+
+    if (hmTogglePlay) {
+      hmTogglePlay.textContent = isPlaying ? 'Pause' : 'Play';
+      hmTogglePlay.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        hmTogglePlay.textContent = isPlaying ? 'Pause' : 'Play';
+        hmTogglePlay.setAttribute('aria-label', isPlaying ? 'Pause auto-cycle' : 'Play auto-cycle');
+        lastTick = performance.now();
+      });
+    }
+
+    // Clicking the header <aces-logo> advances the workflow with a lively sync!
+    const headerLogo = document.getElementById('headerLogo');
+    if (headerLogo) {
+      headerLogo.addEventListener('aces-logo-activate', () => {
+        applyWorkflow(activeIdx + 1, true);
+      });
+    }
+
+    function stepLoop(now) {
+      const dt = Math.min(100, now - lastTick);
+      lastTick = now;
+      if (isPlaying && !isHovering && !document.hidden) {
+        elapsed += dt;
+        if (elapsed >= DURATION) {
+          applyWorkflow(activeIdx + 1, true);
+        }
+      }
+      if (hmProgressBar) {
+        const pct = isPlaying ? Math.min(100, (elapsed / DURATION) * 100) : 0;
+        hmProgressBar.style.width = `${pct.toFixed(1)}%`;
+      }
+      requestAnimationFrame(stepLoop);
+    }
+
+    applyWorkflow(0, false);
+    if (!prefersReducedMotion) {
+      requestAnimationFrame(stepLoop);
+    }
+  }
+
+  /* ---------- 5. Sliding Pill Sample Filters ---------- */
+  const filterWrap = document.getElementById('sampleFilters');
+  const filterSlider = document.getElementById('filterSlider');
+  const filterBtns = document.querySelectorAll('.sf-btn');
+  const sampleCards = document.querySelectorAll('#samplesGrid .sample-card');
+
+  function positionSlider(btn) {
+    if (!filterSlider || !btn || !filterWrap) return;
+    filterSlider.style.width = `${btn.offsetWidth}px`;
+    filterSlider.style.transform = `translateX(${btn.offsetLeft}px)`;
+  }
+
+  if (filterWrap && filterBtns.length) {
+    const initialActive = filterWrap.querySelector('.sf-btn.is-active') || filterBtns[0];
+    requestAnimationFrame(() => positionSlider(initialActive));
+    window.addEventListener('resize', () => {
+      const current = filterWrap.querySelector('.sf-btn.is-active');
+      if (current) positionSlider(current);
+    });
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.getAttribute('data-sf');
+        filterBtns.forEach((b) => {
+          const match = b === btn;
+          b.classList.toggle('is-active', match);
+          b.setAttribute('aria-selected', String(match));
+        });
+        positionSlider(btn);
+
+        sampleCards.forEach((card, i) => {
+          const cats = (card.getAttribute('data-sf-cat') || '').split(' ');
+          const show = cat === 'all' || cats.includes(cat);
+          card.classList.toggle('is-filtered-out', !show);
+          if (show && !prefersReducedMotion) {
+            card.classList.remove('is-filtering-in');
+            void card.offsetWidth;
+            card.style.animationDelay = `${i * 40}ms`;
+            card.classList.add('is-filtering-in');
+          }
+        });
+      });
+    });
+  }
+
+  /* ---------- 6. Scroll-Triggered Staggered Reveals ---------- */
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  if (revealEls.length && !prefersReducedMotion && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-motion');
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            const delay = el.getAttribute('data-delay') || '0';
+            el.style.transitionDelay = `${delay}ms`;
+            el.classList.add('is-revealed');
+            io.unobserve(el);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+    );
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('is-revealed'));
+  }
+
+  /* ---------- 7. Desktop 3D Micro-Tilt & Specular Sheen on Sample Cards ---------- */
+  if (finePointer && !prefersReducedMotion) {
+    document.querySelectorAll('[data-tilt]').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width;
+        const y = (e.clientY - r.top) / r.height;
+        const rx = (0.5 - y) * 5.5;
+        const ry = (x - 0.5) * 6.5;
+        card.style.setProperty('--cx', `${(x * 100).toFixed(1)}%`);
+        card.style.setProperty('--cy', `${(y * 100).toFixed(1)}%`);
+        card.style.transform = `perspective(900px) translateY(-4px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    /* Subtle magnetic pull on primary buttons */
+    document.querySelectorAll('[data-magnetic]').forEach((btn) => {
+      btn.addEventListener('pointermove', (e) => {
+        const r = btn.getBoundingClientRect();
+        const dx = ((e.clientX - (r.left + r.width / 2)) / (r.width / 2)) * 4;
+        const dy = ((e.clientY - (r.top + r.height / 2)) / (r.height / 2)) * 3;
+        btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+      });
+      btn.addEventListener('pointerleave', () => {
+        btn.style.transform = '';
+      });
+    });
+  }
+
+  /* ---------- 8. Visitor Time Zone Detection & Inquiry Form ---------- */
   const visitorTz = (() => {
     try {
       return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Manila';
@@ -35,7 +348,6 @@
     tzNote.textContent = `Scheduling & replies matched to your time zone (${visitorTz}).`;
   }
 
-  /* Inquiry form submission */
   const form = document.getElementById('projectInquiryForm');
   const confirmation = document.getElementById('inquiryConfirmation');
   const summaryEl = document.getElementById('inquirySummary');
