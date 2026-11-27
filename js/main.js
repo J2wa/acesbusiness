@@ -76,24 +76,15 @@
   /* ---------- 4. Interactive Hero Workflow Motion Switcher ---------- */
   const WORKFLOWS = [
     {
-      s1Label: 'Trigger',
-      s1Text: 'Target industry & region selected',
-      s2Label: 'Aces Intelligence',
-      s2Text: 'AI Scout scores leads & drafts outreach',
-      s3Label: 'Outcome',
-      s3Text: 'Discovery call booked & task queued',
-      href: 'sample1.html',
-      cta: 'Open Sample 1 →'
-    },
-    {
       s1Label: 'Player Action',
-      s1Text: 'Taps Court 2 (6 PM) + 4 carbon paddles',
+      s1Text: 'Books Court 2 (6 PM) + 4 paddles',
       s2Label: 'Aces Intelligence',
       s2Text: 'Splits fee ÷ 4 & locks court schedule',
       s3Label: 'Outcome',
-      s3Text: 'Instant QR court pass live at front desk',
+      s3Text: 'Instant court pass synced to front desk',
       href: 'sample2.html',
-      cta: 'Open Sample 2 →'
+      cta: 'Open Sports Booking System →',
+      external: false
     },
     {
       s1Label: 'Promo Click',
@@ -103,7 +94,8 @@
       s3Label: 'Outcome',
       s3Text: 'Receptionist sees promo booking & reschedules',
       href: 'sample3.html',
-      cta: 'Open Sample 3 →'
+      cta: 'Open Salon Booking System →',
+      external: false
     },
     {
       s1Label: 'Counter Sale',
@@ -113,7 +105,8 @@
       s3Label: 'Outcome',
       s3Text: 'Owner sees stock drop 8 → 6 in daily report',
       href: 'sample4.html',
-      cta: 'Open Sample 4 →'
+      cta: 'Open Retail POS & Inventory →',
+      external: false
     },
     {
       s1Label: 'Cutoff Input',
@@ -123,7 +116,8 @@
       s3Label: 'Outcome',
       s3Text: 'Batch disbursed & payslips emailed instantly',
       href: 'sample5.html',
-      cta: 'Open Sample 5 →'
+      cta: 'Open Payroll System →',
+      external: false
     },
     {
       s1Label: 'Export Inquiry',
@@ -133,7 +127,19 @@
       s3Label: 'Outcome',
       s3Text: 'Quote dispatched with Day-3 follow-up set',
       href: 'sample6.html',
-      cta: 'Open Sample 6 →'
+      cta: 'Open Wholesale & B2B Website →',
+      external: false
+    },
+    {
+      s1Label: 'Select AI Provider',
+      s1Text: 'Choose OpenAI, Claude, Gemini, or Custom API',
+      s2Label: 'Aces Intelligence Agents',
+      s2Text: 'Tailored AI employees handle sales, support & ops',
+      s3Label: 'Outcome',
+      s3Text: '6 dedicated company agent demos ready live',
+      href: 'https://agents.acesintelligence.xyz',
+      cta: 'Explore Hire Your AI Employees ↗',
+      external: true
     }
   ];
 
@@ -172,6 +178,13 @@
         document.getElementById('hmStep3Text').textContent = wf.s3Text;
         hmLaunchLink.href = wf.href;
         hmLaunchLink.textContent = wf.cta;
+        if (wf.external) {
+          hmLaunchLink.setAttribute('target', '_blank');
+          hmLaunchLink.setAttribute('rel', 'noopener');
+        } else {
+          hmLaunchLink.removeAttribute('target');
+          hmLaunchLink.removeAttribute('rel');
+        }
       };
 
       if (animate && !prefersReducedMotion) {

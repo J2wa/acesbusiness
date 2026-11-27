@@ -789,6 +789,33 @@ button, input, select, textarea {
   flex: 1;
 }
 
+.sample-card--agents {
+  border-color: #9BB7EE;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F2F6FE 100%);
+}
+
+.sample-card__num--agents {
+  background: var(--aces-blue);
+}
+
+.sample-card__providers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.sample-card__providers span {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: #FFFFFF;
+  border: 1px solid var(--line-strong);
+  color: var(--ink-secondary);
+}
+
 .sample-card__foot {
   padding-top: 14px;
   margin-top: 4px;
