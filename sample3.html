@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sample 3: Bayan Roast &amp; Goods — Retail POS &amp; Inventory System | ACES INTELLIGENCE FOR BUSINESS</title>
+  <meta name="description" content="Interactive Sample 3 demo by ACES INTELLIGENCE FOR BUSINESS: retail product catalog, cashier checkout screen, thermal sample receipt, live stock list, and traceable end-of-day sales summary.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/sample3.css">
+  <script src="assets/aces-logo.js" defer></script>
+</head>
+<body class="s3-body">
+
+  <!-- ACES Demo Switcher Bar -->
+  <div class="aces-demo-bar">
+    <div class="aces-demo-bar__inner">
+      <a class="aces-demo-bar__brand" href="index.html">
+        <aces-logo size="30" theme="dark" wordmark="hide" animate="none" label="Aces Intelligence"></aces-logo>
+        <span>ACES BUSINESS</span>
+        <span class="aces-demo-bar__pill">Demo 3 of 3</span>
+      </a>
+      <nav class="aces-demo-bar__nav" aria-label="Switch demo samples">
+        <a class="aces-demo-bar__link" href="index.html">← Main Site</a>
+        <a class="aces-demo-bar__link" href="sample1.html">Sample 1: Salon</a>
+        <a class="aces-demo-bar__link" href="sample2.html">Sample 2: Wholesale CRM</a>
+        <a class="aces-demo-bar__link is-active" href="sample3.html">Sample 3: Retail POS</a>
+      </nav>
+      <a class="aces-demo-bar__cta" href="index.html#contact">Build this for my business →</a>
+    </div>
+  </div>
+
+  <!-- Fictional Retail Shop Header -->
+  <header class="s3-nav">
+    <div class="s3-wrap s3-nav__inner">
+      <div class="s3-brand">
+        <span class="s3-brand__dot">BR</span>
+        <div>
+          <span class="s3-brand__name">Bayan Roast &amp; Goods</span>
+          <span class="s3-brand__sub">Neighborhood Coffee &amp; Pantry Market · Register #01</span>
+        </div>
+      </div>
+      <nav class="s3-nav__links" aria-label="Sample 3 sections">
+        <a href="#pos-catalog">1. Product Catalog</a>
+        <a href="#pos-checkout">2. Checkout Screen</a>
+        <a href="#sample-receipt">3. Sample Receipt</a>
+        <a href="#stock-list">4. Stock List</a>
+        <a href="#daily-report">5. End-of-Day Summary</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero + Guided Demo Tracker -->
+    <section class="s3-hero">
+      <div class="s3-wrap">
+        <div class="s3-hero__grid">
+          <div>
+            <span class="s3-eyebrow">Priority 3 Demo · Retail POS &amp; Live Inventory</span>
+            <h1>Every counter sale updates stock immediately and ties straight to the daily report.</h1>
+            <p>
+              Try the counter flow: a cashier sells <strong>two units of Single-Origin Benguet Whole Beans</strong>. Immediately watch the owner’s stock list drop from <strong>8 to 6</strong> and trace the exact receipt number into the end-of-day sales summary.
+            </p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="s3-btn s3-btn--primary" id="loadTwoUnitsBtn">
+                Load Scenario: Add 2x Benguet Beans (8 → 6) ↓
+              </button>
+              <a class="s3-btn s3-btn--outline" href="#stock-list">Jump to Owner Stock &amp; Report</a>
+            </div>
+          </div>
+          <div class="s3-hero__img">
+            <img src="assets/retail-coffee-goods.jpg" alt="Bayan Roast and Goods coffee shop and retail pantry counter">
+          </div>
+        </div>
+
+        <div class="s3-tracker" aria-label="Interactive retail POS walkthrough steps">
+          <div class="s3-step is-current" id="s3Step1">
+            <span class="s3-step__num">1</span>
+            <span>Add 2 units to POS cart</span>
+          </div>
+          <div class="s3-step" id="s3Step2">
+            <span class="s3-step__num">2</span>
+            <span>Complete checkout &amp; print receipt</span>
+          </div>
+          <div class="s3-step" id="s3Step3">
+            <span class="s3-step__num">3</span>
+            <span>Verify stock drops 8 → 6</span>
+          </div>
+          <div class="s3-step" id="s3Step4">
+            <span class="s3-step__num">4</span>
+            <span>Trace receipt to Daily Report</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cashier View: Small Product Catalog + Checkout Screen + Sample Receipt -->
+    <section class="s3-section" id="pos-catalog" aria-labelledby="cashier-heading">
+      <div class="s3-wrap">
+        <div class="s3-section-head">
+          <div>
+            <span class="s3-eyebrow">Cashier View · Counter POS</span>
+            <h2 id="cashier-heading">Product catalog, checkout screen &amp; sample receipt</h2>
+            <p>Tap any item to ring it up. Stock counts on each product card update in real time as sales are completed.</p>
+          </div>
+        </div>
+
+        <div class="pos-grid">
+          <!-- Piece 1: Small Product Catalog -->
+          <div class="pos-catalog" id="posCatalogGrid" aria-label="POS product catalog">
+            <!-- Populated by sample3.js -->
+          </div>
+
+          <!-- Piece 2: Checkout Screen -->
+          <div class="checkout-card" id="pos-checkout" aria-label="Cashier checkout screen">
+            <div class="checkout-card__head">
+              <h3>Counter Checkout</h3>
+              <button type="button" class="s3-btn s3-btn--outline s3-btn--sm" id="clearCartBtn">Clear</button>
+            </div>
+
+            <div class="cart-list" id="cartList">
+              <!-- Populated by sample3.js -->
+            </div>
+
+            <div style="font-size:11.5px; font-weight:700; color:var(--s3-muted); margin-bottom:6px; text-transform:uppercase; letter-spacing:0.06em;">
+              Payment method
+            </div>
+            <div class="pay-methods" id="payMethods" role="radiogroup" aria-label="Payment method">
+              <button type="button" class="pay-pill is-active" data-pay="Cash">Cash</button>
+              <button type="button" class="pay-pill" data-pay="Card">Card</button>
+              <button type="button" class="pay-pill" data-pay="QR / E-Wallet">QR / Wallet</button>
+            </div>
+
+            <div class="checkout-totals" id="checkoutTotals">
+              <div><span>Items subtotal</span><strong id="subTotalVal">₱0</strong></div>
+              <div><span>VAT (12% incl.)</span><span id="vatVal" style="font-family:var(--s3-mono);">₱0</span></div>
+              <div class="checkout-totals__grand"><span>Total Due</span><span id="grandTotalVal" style="font-family:var(--s3-mono);">₱0</span></div>
+            </div>
+
+            <button type="button" class="s3-btn s3-btn--primary" id="completeSaleBtn" style="width:100%;" disabled>
+              Complete Sale &amp; Issue Receipt →
+            </button>
+          </div>
+
+          <!-- Piece 3: Sample Receipt -->
+          <aside class="receipt-paper" id="sample-receipt" aria-label="Sample sales receipt">
+            <div class="receipt-paper__head">
+              <strong>BAYAN ROAST &amp; GOODS</strong>
+              <span>Salcedo St., Makati · Reg #01</span>
+            </div>
+            <div class="receipt-meta" id="receiptMeta"></div>
+            <div class="receipt-lines" id="receiptLines"></div>
+            <div class="receipt-total" id="receiptTotal"></div>
+            <div style="text-align:center; font-size:10.5px; color:var(--s3-muted);">
+              Thank you for supporting local roasters!
+            </div>
+            <div class="receipt-trace-bar">
+              <button type="button" class="s3-btn s3-btn--outline s3-btn--sm" id="traceReceiptBtn" style="width:100%;">
+                Trace this receipt in Daily Report ↓
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Owner View: Live Stock List + End-of-Day Sales Summary -->
+    <section class="s3-section" id="stock-list" aria-labelledby="owner-heading" style="border-bottom:0;">
+      <div class="s3-wrap">
+        <div class="s3-section-head">
+          <div>
+            <span class="s3-eyebrow">Owner View · Inventory &amp; Daily Accounting</span>
+            <h2 id="owner-heading">Live stock list &amp; end-of-day sales summary</h2>
+            <p>See opening versus remaining inventory, spot low-stock items to reorder, and click any sale in the daily report to inspect its receipt.</p>
+          </div>
+          <button type="button" class="s3-btn s3-btn--outline s3-btn--sm" id="resetDemoBtn">Reset demo stock to opening counts</button>
+        </div>
+
+        <div class="owner-kpis" id="ownerKpis">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="owner-grid">
+          <!-- Piece 4: Stock List -->
+          <div class="s3-panel" aria-label="Live inventory stock list">
+            <div class="s3-panel__head">
+              <h3>Live Stock List</h3>
+              <span style="font-size:12px; color:var(--s3-muted);">Reorder alert threshold: ≤ 4 units</span>
+            </div>
+            <div class="s3-table-wrap">
+              <table class="s3-table">
+                <thead>
+                  <tr>
+                    <th>SKU &amp; Product</th>
+                    <th>Opening</th>
+                    <th>Sold</th>
+                    <th>Remaining</th>
+                    <th>Status / Action</th>
+                  </tr>
+                </thead>
+                <tbody id="stockTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Piece 5: End-of-Day Sales Summary -->
+          <div class="s3-panel" id="daily-report" aria-label="End-of-day sales summary">
+            <div class="s3-panel__head">
+              <h3>End-of-Day Sales Summary</h3>
+              <span style="font-size:12px; color:var(--s3-muted);">Click any receipt row to open</span>
+            </div>
+            <div class="s3-table-wrap">
+              <table class="s3-table">
+                <thead>
+                  <tr>
+                    <th>Receipt #</th>
+                    <th>Time</th>
+                    <th>Items Sold</th>
+                    <th>Method</th>
+                    <th>Total</th>
+                  </tr>
+                </thead>
+                <tbody id="dailyLedgerBody"></tbody>
+              </table>
+            </div>
+            <div class="pay-breakdown" id="payBreakdown"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/sample3.js"></script>
+</body>
+</html>

@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sample 1: Atelier Maris — Salon Marketing Website &amp; Booking System | ACES INTELLIGENCE FOR BUSINESS</title>
+  <meta name="description" content="Interactive Sample 1 demo by ACES INTELLIGENCE FOR BUSINESS: salon brand guide, weekday haircut social promotion, mobile service menu, booking form, confirmation message, and receptionist staff calendar with rescheduling.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/sample1.css">
+  <script src="assets/aces-logo.js" defer></script>
+</head>
+<body class="s1-body">
+
+  <!-- ACES Demo Switcher Bar -->
+  <div class="aces-demo-bar">
+    <div class="aces-demo-bar__inner">
+      <a class="aces-demo-bar__brand" href="index.html">
+        <aces-logo size="30" theme="dark" wordmark="hide" animate="none" label="Aces Intelligence"></aces-logo>
+        <span>ACES BUSINESS</span>
+        <span class="aces-demo-bar__pill">Demo 1 of 3</span>
+      </a>
+      <nav class="aces-demo-bar__nav" aria-label="Switch demo samples">
+        <a class="aces-demo-bar__link" href="index.html">← Main Site</a>
+        <a class="aces-demo-bar__link is-active" href="sample1.html">Sample 1: Salon</a>
+        <a class="aces-demo-bar__link" href="sample2.html">Sample 2: Wholesale CRM</a>
+        <a class="aces-demo-bar__link" href="sample3.html">Sample 3: Retail POS</a>
+      </nav>
+      <a class="aces-demo-bar__cta" href="index.html#contact">Build this for my business →</a>
+    </div>
+  </div>
+
+  <!-- Fictional Salon Header -->
+  <header class="s1-nav">
+    <div class="s1-wrap s1-nav__inner">
+      <div class="s1-brand">
+        <span class="s1-brand__name">Atelier Maris</span>
+        <span class="s1-brand__loc">Hair &amp; Scalp Studio · Makati</span>
+      </div>
+      <nav class="s1-nav__links" aria-label="Sample 1 sections">
+        <a href="#promo-post">1. Social Promo</a>
+        <a href="#mobile-services">2. Mobile Services &amp; Booking</a>
+        <a href="#booking-desk">3. Receptionist Calendar</a>
+        <a href="#brand-guide">4. Brand Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero + Guided Demo Tracker -->
+    <section class="s1-hero">
+      <div class="s1-wrap">
+        <div class="s1-hero__grid">
+          <div>
+            <span class="s1-eyebrow">Priority 1 Demo · Fictional Salon Business</span>
+            <h1>From social promotion to confirmed chair—without DM back-and-forth.</h1>
+            <p>
+              Experience how a neighborhood salon attracts weekday bookings and keeps its front desk organized. Tap the <strong>“Weekday haircut appointments”</strong> promo post below, choose a stylist and time, receive confirmation, and reschedule the exact same booking on the receptionist calendar.
+            </p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="s1-btn s1-btn--terra" id="heroStartPromoBtn">Tap “Weekday haircut” promo ↓</button>
+              <a class="s1-btn s1-btn--outline" href="#booking-desk">Jump to Staff Calendar</a>
+            </div>
+          </div>
+          <div class="s1-hero__img">
+            <img src="assets/salon-studio.jpg" alt="Atelier Maris sunlit salon styling stations and arched mirrors">
+          </div>
+        </div>
+
+        <!-- 4-Step Interactive Walkthrough Tracker -->
+        <div class="s1-tracker" aria-label="Interactive demo walkthrough progress">
+          <div class="s1-step is-current" id="trackerStep1">
+            <span class="s1-step__dot">1</span>
+            <span>Tap “Weekday haircut” promo post</span>
+          </div>
+          <div class="s1-step" id="trackerStep2">
+            <span class="s1-step__dot">2</span>
+            <span>Pick stylist &amp; time on mobile form</span>
+          </div>
+          <div class="s1-step" id="trackerStep3">
+            <span class="s1-step__dot">3</span>
+            <span>Receive confirmation message</span>
+          </div>
+          <div class="s1-step" id="trackerStep4">
+            <span class="s1-step__dot">4</span>
+            <span>Reschedule on Receptionist Calendar</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Experience: Promo Post -> Mobile Menu -> Booking Form & Confirmation -->
+    <section class="s1-section" id="promo-post" aria-labelledby="customer-flow-heading">
+      <div class="s1-wrap">
+        <div class="s1-section-head">
+          <div>
+            <span class="s1-eyebrow">Customer View</span>
+            <h2 id="customer-flow-heading">Social promo, mobile service page, booking form &amp; confirmation</h2>
+            <p>Click the promotional social post to carry the campaign tag straight into the mobile service menu and booking form.</p>
+          </div>
+        </div>
+
+        <div class="s1-journey-grid">
+          <!-- Piece 1: Promotional Social Post -->
+          <article class="social-post" aria-label="Promotional social media post">
+            <div class="social-post__head">
+              <div class="social-post__profile">
+                <span class="social-post__avatar">AM</span>
+                <div>
+                  <div class="social-post__handle">@ateliermaris.ph</div>
+                  <div class="social-post__sub">Legazpi Village, Makati</div>
+                </div>
+              </div>
+              <span class="social-post__sponsored">Local Promo</span>
+            </div>
+            <div class="social-post__visual">
+              <img src="assets/salon-studio.jpg" alt="Atelier Maris weekday haircut offer banner">
+              <div class="social-post__overlay">
+                <small>Tue – Thu · 10 AM to 4 PM</small>
+                <strong>Weekday haircut appointments</strong>
+              </div>
+            </div>
+            <div class="social-post__body">
+              <p>
+                <strong>Skip the weekend rush.</strong> Enjoy 15% off our Signature Haircut &amp; Blowout every Tuesday to Thursday (₱808 instead of ₱950). Pick your stylist and lock your slot in under a minute.
+              </p>
+              <button type="button" class="s1-btn s1-btn--terra social-post__cta" id="tapPromoBtn">
+                Book Weekday Haircut (15% Off) →
+              </button>
+              <div class="social-post__meta">
+                <span>Campaign: WEEKDAY-CUT</span>
+                <span>Tracked to desk</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Piece 2: Mobile Service Page with Prices & Durations -->
+          <div class="mobile-frame" id="mobile-services" aria-label="Mobile service page with prices and durations">
+            <div class="mobile-frame__notch" aria-hidden="true"></div>
+            <div class="mobile-frame__top">
+              <strong>Atelier Maris Menu</strong>
+              <span class="mobile-frame__hours">Open Tue–Sun</span>
+            </div>
+
+            <div class="promo-banner" id="promoActiveBanner">
+              <span><strong>Promo active:</strong> Weekday haircut (15% off)</span>
+              <button type="button" id="clearPromoBtn" style="border:0; background:none; color:inherit; font-weight:700; cursor:pointer; text-decoration:underline; font-size:11.5px;">Clear</button>
+            </div>
+
+            <div class="service-menu-list" id="serviceMenuList">
+              <!-- Populated by sample1.js -->
+            </div>
+          </div>
+
+          <!-- Piece 3 & 4: Booking Form + Live Confirmation Message -->
+          <div class="s1-card" id="booking-form">
+            <h3>Book your appointment</h3>
+            <p class="s1-card__sub" id="bookingSelectedSummary">Selected: Weekday Haircut &amp; Blowout · 45 min · ₱808</p>
+
+            <form id="salonBookingForm">
+              <div class="s1-field">
+                <label>1. Choose stylist</label>
+                <div class="stylist-grid" id="stylistPicker" role="radiogroup" aria-label="Choose stylist">
+                  <!-- Populated by sample1.js -->
+                </div>
+              </div>
+
+              <div class="s1-field">
+                <label for="bookDay">2. Choose weekday</label>
+                <select id="bookDay" class="s1-select">
+                  <option value="Tue, Dec 1">Tuesday, Dec 1 (Weekday Promo eligible)</option>
+                  <option value="Wed, Dec 2">Wednesday, Dec 2 (Weekday Promo eligible)</option>
+                  <option value="Thu, Dec 3" selected>Thursday, Dec 3 (Weekday Promo eligible)</option>
+                </select>
+              </div>
+
+              <div class="s1-field">
+                <label>3. Pick an available time slot</label>
+                <div class="slot-grid" id="timeSlotPicker" role="radiogroup" aria-label="Available time slots">
+                  <!-- Dynamically checks conflicts against Staff Calendar -->
+                </div>
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <div class="s1-field">
+                  <label for="clientName">Your name</label>
+                  <input id="clientName" type="text" class="s1-input" value="Camille Reyes" required>
+                </div>
+                <div class="s1-field">
+                  <label for="clientPhone">Mobile / WhatsApp</label>
+                  <input id="clientPhone" type="tel" class="s1-input" value="+63 917 555 0184" required>
+                </div>
+              </div>
+
+              <button type="submit" class="s1-btn s1-btn--primary" style="width:100%;" id="confirmBookingBtn">
+                Confirm appointment →
+              </button>
+            </form>
+
+            <!-- Confirmation Message -->
+            <div class="confirm-card" id="confirmationCard" aria-live="polite">
+              <div class="confirm-card__head">
+                <strong style="font-size:13.5px; color:var(--s1-sage);">SMS &amp; Email Confirmation Sent</strong>
+                <span class="confirm-card__badge" id="confirmRefBadge">REF #AM-2409</span>
+              </div>
+              <div class="confirm-msg-bubble" id="confirmMsgBody">
+                <!-- Populated on booking & live-updated on reschedule -->
+              </div>
+              <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span style="font-size:12px; color:var(--s1-sage);">Live-synced to Receptionist Calendar below</span>
+                <a href="#booking-desk" class="s1-btn s1-btn--outline s1-btn--sm">Inspect &amp; reschedule at desk ↓</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Piece 5: Receptionist Staff Calendar & Reschedule Workspace -->
+    <section class="s1-section" id="booking-desk" aria-labelledby="desk-heading">
+      <div class="s1-wrap">
+        <div class="s1-section-head">
+          <div>
+            <span class="s1-eyebrow">Staff &amp; Owner View</span>
+            <h2 id="desk-heading">Receptionist staff calendar &amp; live rescheduling</h2>
+            <p>Every booking made above appears immediately on the team schedule with its campaign tag. Click any appointment card to reschedule stylist, day, or time—and watch the customer confirmation update.</p>
+          </div>
+        </div>
+
+        <div class="desk-metrics" id="deskMetrics">
+          <!-- Dynamically updated KPIs -->
+        </div>
+
+        <div class="desk-layout">
+          <div>
+            <div class="cal-toolbar">
+              <div class="day-tabs" id="deskDayTabs" role="tablist" aria-label="Select schedule day">
+                <button type="button" class="day-tab" data-day="Tue, Dec 1">Tue, Dec 1</button>
+                <button type="button" class="day-tab" data-day="Wed, Dec 2">Wed, Dec 2</button>
+                <button type="button" class="day-tab is-active" data-day="Thu, Dec 3">Thu, Dec 3</button>
+              </div>
+              <span style="font-size:12.5px; color:var(--s1-muted);">Click any booking to edit or move its slot</span>
+            </div>
+
+            <div class="cal-table-wrap">
+              <table class="cal-table" aria-label="Stylist staff calendar">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Maris Santos <small>Creative Director</small></th>
+                    <th>Rico Dizon <small>Senior Stylist</small></th>
+                    <th>Lea Cruz <small>Color &amp; Scalp</small></th>
+                  </tr>
+                </thead>
+                <tbody id="staffCalendarBody">
+                  <!-- Rendered dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Reschedule Drawer -->
+          <aside class="resched-panel" aria-label="Receptionist reschedule controls">
+            <h3>Receptionist Actions</h3>
+            <p class="s1-card__sub" id="reschedSubtitle">Select any appointment on the calendar to reschedule or check in.</p>
+
+            <form id="rescheduleForm">
+              <div class="s1-field">
+                <label>Selected booking</label>
+                <div id="reschedClientBox" style="padding:10px 12px; border-radius:10px; background:var(--s1-bg); border:1px solid var(--s1-line); font-size:13px;">
+                  Click an appointment pill to load details.
+                </div>
+              </div>
+
+              <div class="s1-field">
+                <label for="reschedStylist">Reassign stylist</label>
+                <select id="reschedStylist" class="s1-select">
+                  <option value="Maris">Maris Santos (Creative Director)</option>
+                  <option value="Rico">Rico Dizon (Senior Stylist)</option>
+                  <option value="Lea">Lea Cruz (Color &amp; Scalp)</option>
+                </select>
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <div class="s1-field">
+                  <label for="reschedDay">Move day</label>
+                  <select id="reschedDay" class="s1-select">
+                    <option value="Tue, Dec 1">Tue, Dec 1</option>
+                    <option value="Wed, Dec 2">Wed, Dec 2</option>
+                    <option value="Thu, Dec 3">Thu, Dec 3</option>
+                  </select>
+                </div>
+                <div class="s1-field">
+                  <label for="reschedTime">Move time</label>
+                  <select id="reschedTime" class="s1-select">
+                    <option value="10:00 AM">10:00 AM</option>
+                    <option value="11:30 AM">11:30 AM</option>
+                    <option value="1:00 PM">1:00 PM</option>
+                    <option value="2:30 PM">2:30 PM</option>
+                    <option value="4:00 PM">4:00 PM</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="s1-field">
+                <label for="reschedStatus">Desk status</label>
+                <select id="reschedStatus" class="s1-select">
+                  <option value="Confirmed">Confirmed</option>
+                  <option value="Rescheduled">Rescheduled</option>
+                  <option value="Checked In">Checked In</option>
+                </select>
+              </div>
+
+              <button type="submit" class="s1-btn s1-btn--primary" style="width:100%;">
+                Save reschedule &amp; notify client
+              </button>
+            </form>
+
+            <div class="resched-alert" id="reschedAlert" aria-live="polite"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Piece 6: One-Page Brand Guide -->
+    <section class="s1-section" id="brand-guide" aria-labelledby="brand-guide-heading" style="border-bottom:0;">
+      <div class="s1-wrap">
+        <div class="s1-section-head">
+          <div>
+            <span class="s1-eyebrow">One-Page Brand Guide</span>
+            <h2 id="brand-guide-heading">Atelier Maris — Visual &amp; Messaging System</h2>
+            <p>Delivered alongside the website and booking system so every social post, storefront decal, and reminder message looks unmistakably consistent.</p>
+          </div>
+        </div>
+
+        <div class="brand-guide-grid">
+          <!-- Logos -->
+          <div class="bg-card">
+            <h3>01 · Logo Lockups &amp; Monogram</h3>
+            <div class="logo-specimens">
+              <div class="logo-box logo-box--light">
+                <div>
+                  <div class="logo-box__mark">Atelier Maris</div>
+                  <div style="font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:var(--s1-muted);">Hair &amp; Scalp Studio</div>
+                </div>
+                <span class="logo-box__mono">AM</span>
+              </div>
+              <div class="logo-box logo-box--dark">
+                <div>
+                  <div class="logo-box__mark">Atelier Maris</div>
+                  <div style="font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:#B7A89C;">Hair &amp; Scalp Studio</div>
+                </div>
+                <span class="logo-box__mono">AM</span>
+              </div>
+            </div>
+            <p style="font-size:13px; color:var(--s1-body); margin:14px 0 0;">
+              Use the circular <strong>AM</strong> monogram for Instagram avatars, appointment cards, and glass storefront decals.
+            </p>
+          </div>
+
+          <!-- Color Palette -->
+          <div class="bg-card">
+            <h3>02 · Color Palette</h3>
+            <div class="swatch-grid">
+              <div class="swatch">
+                <div class="swatch__color" style="background:#FAF6F0;"></div>
+                <div class="swatch__meta"><strong>Warm Linen</strong><code>#FAF6F0 · Base</code></div>
+              </div>
+              <div class="swatch">
+                <div class="swatch__color" style="background:#1D1714;"></div>
+                <div class="swatch__meta"><strong>Deep Espresso</strong><code>#1D1714 · Primary</code></div>
+              </div>
+              <div class="swatch">
+                <div class="swatch__color" style="background:#B86544;"></div>
+                <div class="swatch__meta"><strong>Terracotta</strong><code>#B86544 · Action</code></div>
+              </div>
+              <div class="swatch">
+                <div class="swatch__color" style="background:#3F6353;"></div>
+                <div class="swatch__meta"><strong>Botanical Sage</strong><code>#3F6353 · Confirm</code></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Typography & Storefront Collateral -->
+          <div class="bg-card">
+            <h3>03 · Typography &amp; Reusable Collateral</h3>
+            <p class="type-sample__serif">Playfair Display</p>
+            <p class="type-sample__sans"><strong>Plus Jakarta Sans</strong> for service menus, prices, durations, and mobile buttons. Warm, calm, never pushy.</p>
+            <div class="collateral-card">
+              <small>Counter QR Card · Storefront Ready</small>
+              <p>Loved your cut? Rebook in 30 seconds.</p>
+              <span>Scan to pick your stylist &amp; see weekday offers · ateliermaris.ph</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/sample1.js"></script>
+</body>
+</html>
