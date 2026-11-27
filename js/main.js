@@ -42,26 +42,61 @@
   const resetBtn = document.getElementById('resetInquiryBtn');
 
   if (form && confirmation && summaryEl) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = form.name.value.trim();
-      const business = form.business.value.trim();
-      const email = form.email.value.trim();
-      const problem = form.problem.value.trim();
+    const sendButton = form.querySelector('button[type="submit"]');
+    const buttonLabel = sendButton.textContent;
+    const errorBox = document.getElementById('inquiryError');
+    const errorMessage = document.getElementById('inquiryErrorMessage');
+    let lastRequestBody;
+    let submissionId;
 
-      if (!name || !business || !email || !problem) {
-        const firstEmpty = [form.name, form.business, form.email, form.problem].find((el) => !el.value.trim());
-        if (firstEmpty) {
-          firstEmpty.focus();
-          firstEmpty.reportValidity();
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (sendButton.disabled) return;
+      errorBox.hidden = true;
+
+      for (const field of form.querySelectorAll('[required]')) {
+        field.value = field.value.trim();
+      }
+      if (!form.reportValidity()) return;
+
+      const fields = Object.fromEntries(new FormData(form));
+      const { name, business, email, solution, problem } = fields;
+      const body = JSON.stringify({ ...fields, timeZone: visitorTz });
+      if (body !== lastRequestBody) {
+        submissionId = crypto.randomUUID();
+        lastRequestBody = body;
+      }
+
+      sendButton.disabled = true;
+      sendButton.textContent = 'Sending…';
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Idempotency-Key': submissionId
+          },
+          body
+        });
+        const result = await response.json();
+        if (!response.ok || result.ok !== true) {
+          errorMessage.textContent = result.error || 'We couldn’t send your inquiry. Please try again.';
+          errorBox.hidden = false;
+          return;
         }
+      } catch {
+        errorMessage.textContent = 'We couldn’t send your inquiry. Please try again.';
+        errorBox.hidden = false;
         return;
+      } finally {
+        sendButton.disabled = false;
+        sendButton.textContent = buttonLabel;
       }
 
       const rows = [
         ['Contact', `${name} · ${business}`],
         ['Email', email],
-        ['Interest', form.solution.value],
+        ['Interest', solution],
         ['Time zone', visitorTz],
         ['Notes', problem]
       ];
@@ -72,13 +107,17 @@
 
       form.style.display = 'none';
       confirmation.classList.add('is-visible');
+      confirmation.focus();
     });
 
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
         form.reset();
+        lastRequestBody = undefined;
+        errorBox.hidden = true;
         confirmation.classList.remove('is-visible');
         form.style.display = '';
+        form.elements.namedItem('name').focus();
       });
     }
   }

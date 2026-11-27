@@ -232,19 +232,19 @@
         </div>
 
         <div class="inquiry-card">
-          <form id="projectInquiryForm" novalidate>
+          <form id="projectInquiryForm" action="/api/inquiry" method="post">
             <div class="form-grid">
               <div class="form-field">
                 <label for="inqName">Your name *</label>
-                <input id="inqName" name="name" type="text" class="form-input" placeholder="e.g. Carla Mendoza" required>
+                <input id="inqName" name="name" type="text" class="form-input" placeholder="e.g. Carla Mendoza" maxlength="120" required>
               </div>
               <div class="form-field">
                 <label for="inqBusiness">Business name *</label>
-                <input id="inqBusiness" name="business" type="text" class="form-input" placeholder="Your company or shop" required>
+                <input id="inqBusiness" name="business" type="text" class="form-input" placeholder="Your company or shop" maxlength="160" required>
               </div>
               <div class="form-field form-field--full">
                 <label for="inqEmail">Contact email *</label>
-                <input id="inqEmail" name="email" type="email" class="form-input" placeholder="you@gmail.com or you@company.com" required>
+                <input id="inqEmail" name="email" type="email" class="form-input" placeholder="you@gmail.com or you@company.com" maxlength="254" required>
               </div>
               <div class="form-field form-field--full">
                 <label for="inqSolution">Which solution are you interested in?</label>
@@ -261,7 +261,7 @@
               </div>
               <div class="form-field form-field--full">
                 <label for="inqProblem">What would you like customers or staff to do more easily? *</label>
-                <textarea id="inqProblem" name="problem" class="form-textarea" placeholder="Share a quick note about your business and goal..." required></textarea>
+                <textarea id="inqProblem" name="problem" class="form-textarea" placeholder="Share a quick note about your business and goal..." maxlength="4000" required></textarea>
               </div>
 
               <div class="form-foot">
@@ -269,9 +269,17 @@
                 <button type="submit" class="btn btn--primary btn--lg">Send inquiry →</button>
               </div>
             </div>
+            <div hidden>
+              <label for="inqWebsite">Leave this field blank</label>
+              <input id="inqWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <div id="inquiryError" class="form-field" role="alert" hidden>
+              <p><span id="inquiryErrorMessage"></span> You can also <a href="mailto:acesintelligenceph@gmail.com">email us directly</a>.</p>
+            </div>
           </form>
+          <noscript><p><a href="mailto:acesintelligenceph@gmail.com">Email us directly to send your inquiry.</a></p></noscript>
 
-          <div class="inquiry-confirmation" id="inquiryConfirmation" aria-live="polite">
+          <div class="inquiry-confirmation" id="inquiryConfirmation" tabindex="-1">
             <span class="inquiry-badge">✓ Inquiry received</span>
             <h3 style="font-family:var(--font-display); margin:0;">We’ll be in touch within 1 business day.</h3>
             <div class="inquiry-summary" id="inquirySummary"></div>
