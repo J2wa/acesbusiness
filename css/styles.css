@@ -225,68 +225,305 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
-   Buttons
+   Elevated Tactile Buttons
    ========================================================================== */
 
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 9px;
   padding: 12px 22px;
-  border-radius: 10px;
+  border-radius: 12px;
   font-family: var(--font-display);
   font-size: 14.5px;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   line-height: 1.2;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: transform 0.16s var(--ease), background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+  transition: transform 0.2s var(--ease), background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
   white-space: nowrap;
 }
 
+.btn:active {
+  transform: translateY(0) scale(0.985) !important;
+}
+
 .btn--primary {
-  background: var(--aces-blue);
+  background: linear-gradient(180deg, #164EC4 0%, #0A3594 100%);
   color: #FFFFFF;
-  box-shadow: 0 4px 12px rgba(10, 53, 148, 0.22);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 6px 18px rgba(10, 53, 148, 0.28),
+    0 2px 5px rgba(10, 53, 148, 0.18);
 }
 
 .btn--primary:hover {
-  background: var(--aces-blue-dark);
-  transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(10, 53, 148, 0.26);
+  background: linear-gradient(180deg, #1D5AD6 0%, #0B3CA8 100%);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 12px 26px rgba(10, 53, 148, 0.34),
+    0 4px 8px rgba(10, 53, 148, 0.2);
 }
 
 .btn--secondary {
-  background: var(--surface);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F7F9FD 100%);
   color: var(--ink);
   border-color: var(--line-strong);
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 2px 8px rgba(11, 19, 36, 0.06);
 }
 
 .btn--secondary:hover {
   border-color: var(--aces-blue);
   color: var(--aces-blue);
-  background: var(--aces-blue-soft);
+  background: linear-gradient(180deg, #FFFFFF 0%, #EBF2FE 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(10, 53, 148, 0.12);
+}
+
+.btn--light {
+  background: #FFFFFF;
+  color: var(--navy-deep);
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.26),
+    inset 0 1px 0 #FFFFFF;
+}
+
+.btn--light:hover {
+  background: #EEF4FF;
+  color: var(--aces-blue);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(47, 123, 255, 0.32);
+}
+
+.btn--dark-outline {
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.26);
+  backdrop-filter: blur(6px);
+}
+
+.btn--dark-outline:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.55);
+  transform: translateY(-2px);
 }
 
 .btn--sm {
-  padding: 9px 15px;
+  padding: 9px 16px;
   font-size: 13.5px;
-  border-radius: 8px;
+  border-radius: 10px;
 }
 
 .btn--lg {
-  padding: 14px 26px;
+  padding: 15px 28px;
   font-size: 15.5px;
+  border-radius: 13px;
 }
 
-.btn__arrow {
+.btn__arrow,
+.btn__arrow-right {
   display: inline-block;
   transition: transform 0.22s var(--ease);
 }
 
 .btn:hover .btn__arrow {
   transform: translateY(2px);
+}
+
+.btn:hover .btn__arrow-right {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   Dedicated Flagship AI Agents Employees Hero Card
+   ========================================================================== */
+
+.agents-hero-section {
+  padding: clamp(36px, 5vw, 60px) 0 10px;
+}
+
+.agents-hero-card {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(24px, 4vw, 44px);
+  align-items: center;
+  background: linear-gradient(135deg, #091326 0%, #0E2349 58%, #0A3594 100%);
+  color: #FFFFFF;
+  border-radius: 26px;
+  padding: clamp(26px, 4.2vw, 48px);
+  box-shadow: 0 24px 56px rgba(9, 19, 38, 0.22);
+  border: 1px solid rgba(125, 176, 255, 0.22);
+  position: relative;
+  overflow: hidden;
+}
+
+.agents-hero-card__eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8FC0FF;
+  margin-bottom: 12px;
+}
+
+.agents-hero-card h2 {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.8vw, 46px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+  margin: 0 0 14px;
+}
+
+.agents-hero-card__lead {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #C7D7F2;
+  margin: 0 0 20px;
+  max-width: 560px;
+}
+
+.agents-hero-card__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.agents-hero-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 9px;
+  padding: 8px 11px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  color: #EAF2FF;
+}
+
+.agents-hero-card__providers {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 24px;
+}
+
+.agents-hero-card__prov-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8EA8D1;
+}
+
+.agents-hero-card__prov-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.agents-hero-card__prov-list span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: rgba(10, 22, 40, 0.55);
+  border: 1px solid rgba(143, 192, 255, 0.24);
+  color: #D9E8FF;
+}
+
+.agents-hero-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.agents-hero-card__media {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.34);
+  aspect-ratio: 4 / 3;
+}
+
+.agents-hero-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.agents-hero-card__float {
+  position: absolute;
+  inset: auto 12px 12px 12px;
+  background: rgba(9, 19, 38, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.agents-hero-card__float-tag {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #8FC0FF;
+  margin-bottom: 3px;
+}
+
+.agents-hero-card__float strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: #FFFFFF;
+}
+
+.agents-hero-card__float small {
+  display: block;
+  font-size: 12px;
+  color: #BACCE8;
+  margin-top: 2px;
+}
+
+/* Eye-appealing pill CTA inside sample cards */
+.sample-card__cta {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 16px;
+  border-radius: 11px;
+  background: var(--aces-blue-soft);
+  border: 1px solid #C6D8FA;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--aces-blue);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease), box-shadow 0.2s ease;
+}
+
+.sample-card__cta:hover,
+.sample-card:hover .sample-card__cta {
+  background: linear-gradient(180deg, #164EC4 0%, #0A3594 100%);
+  border-color: var(--aces-blue);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(10, 53, 148, 0.24);
 }
 
 /* Scroll Progress Hairline */
@@ -1237,6 +1474,10 @@ button, input, select, textarea {
    ========================================================================== */
 
 @media (max-width: 1020px) {
+  .agents-hero-card {
+    grid-template-columns: 1fr;
+  }
+
   .samples-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -1408,6 +1649,27 @@ button, input, select, textarea {
   }
 
   .sample-filters {
+    width: 100%;
+  }
+
+  .agents-hero-section {
+    padding: 26px 0 6px;
+  }
+
+  .agents-hero-card {
+    padding: 22px 18px;
+    border-radius: 20px;
+  }
+
+  .agents-hero-card__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .agents-hero-card__actions {
+    flex-direction: column;
+  }
+
+  .agents-hero-card__actions .btn {
     width: 100%;
   }
 
