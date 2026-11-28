@@ -24,7 +24,7 @@
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --max-w: 1180px;
+  --max-w: 1240px;
   --radius-md: 12px;
   --radius-lg: 18px;
   --radius-xl: 22px;
@@ -82,7 +82,7 @@ button, input, select, textarea {
   width: 100%;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 0 clamp(18px, 4vw, 36px);
+  padding: 0 clamp(20px, 4vw, 40px);
 }
 
 /* ==========================================================================
@@ -163,7 +163,7 @@ button, input, select, textarea {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 38px;
+  min-height: 40px;
   padding-top: 4px;
   padding-bottom: 4px;
 }
@@ -174,45 +174,29 @@ button, input, select, textarea {
 }
 
 .aces-eco-bar--sample .aces-eco-bar__inner {
-  max-width: 1360px;
+  max-width: var(--max-w);
   width: 100%;
   margin: 0 auto;
-  padding: 4px clamp(14px, 3vw, 26px);
+  padding: 4px clamp(20px, 4vw, 40px);
 }
 
 .aces-eco-bar__brand {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  color: #E2ECFF;
-  text-decoration: none;
-  white-space: nowrap;
-  padding: 3px 6px 3px 2px;
-  border-radius: 8px;
-  transition: color 0.16s ease, opacity 0.16s ease;
-}
-
-.aces-eco-bar__brand:hover {
-  color: #FFFFFF;
-}
-
-.aces-eco-bar__logo {
-  display: inline-block;
-  flex-shrink: 0;
-  --aces-size: 24px;
-}
-
-.aces-eco-bar__brand-name {
   font-family: var(--font-mono);
   font-size: 10.5px;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #9BB0D4;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 3px 6px 3px 0;
+  border-radius: 6px;
   transition: color 0.16s ease;
 }
 
-.aces-eco-bar__brand:hover .aces-eco-bar__brand-name {
+.aces-eco-bar__brand:hover {
   color: #FFFFFF;
 }
 
@@ -299,26 +283,6 @@ button, input, select, textarea {
 
 .site-nav__links a:hover {
   color: var(--aces-blue);
-}
-
-.site-nav__links a.nav-home-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  background: var(--bg);
-  color: var(--aces-blue);
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 700;
-  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
-}
-
-.site-nav__links a.nav-home-link:hover {
-  background: var(--aces-blue-soft);
-  border-color: var(--aces-blue);
 }
 
 .nav-toggle {
@@ -1502,9 +1466,9 @@ button, input, select, textarea {
 }
 
 .aces-demo-bar__inner {
-  max-width: 1360px;
+  max-width: var(--max-w);
   margin: 0 auto;
-  padding: 8px clamp(14px, 3vw, 26px);
+  padding: 8px clamp(20px, 4vw, 40px);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1787,16 +1751,15 @@ button, input, select, textarea {
     grid-template-columns: 1fr;
   }
 
-  .aces-eco-bar__brand-name {
-    display: none;
-  }
-
   .aces-eco-bar__inner {
     justify-content: space-between;
+    flex-wrap: wrap;
+    row-gap: 6px;
+    padding-block: 6px;
   }
 
   .aces-eco-bar__tabs {
-    justify-content: flex-end;
+    justify-content: flex-start;
   }
 
   .aces-eco-tab {
