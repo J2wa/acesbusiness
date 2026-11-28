@@ -69,6 +69,10 @@ button, input, select, textarea {
   font-family: inherit;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 :focus-visible {
   outline: 2px solid var(--aces-accent);
   outline-offset: 2px;
@@ -144,8 +148,76 @@ button, input, select, textarea {
 .brand-lockup--dark .brand-lockup__unit { color: #7DB0FF; }
 
 /* ==========================================================================
-   Header
+   ACES Intelligence Ecosystem Strip + Header
    ========================================================================== */
+
+.aces-eco-bar {
+  background: var(--navy-deep);
+  color: #C7D4EA;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 12px;
+}
+
+.aces-eco-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 38px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.aces-eco-bar__label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8EA4C8;
+  white-space: nowrap;
+}
+
+.aces-eco-bar__tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.aces-eco-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #BDD0EE;
+  border: 1px solid transparent;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  white-space: nowrap;
+}
+
+.aces-eco-tab:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: #FFFFFF;
+}
+
+.aces-eco-tab.is-current {
+  background: rgba(47, 123, 255, 0.22);
+  border-color: rgba(125, 176, 255, 0.45);
+  color: #FFFFFF;
+}
+
+.aces-eco-tab__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #60A5FA;
+  flex-shrink: 0;
+}
 
 .site-header {
   position: sticky;
@@ -1671,8 +1743,23 @@ button, input, select, textarea {
   .samples-grid,
   .pillars-grid,
   .form-grid,
+  .footer-cols,
+  .footer-col-list--two,
   .footer-samples {
     grid-template-columns: 1fr;
+  }
+
+  .aces-eco-bar__label {
+    display: none;
+  }
+
+  .aces-eco-bar__inner {
+    justify-content: center;
+  }
+
+  .aces-eco-tab {
+    padding: 4px 10px;
+    font-size: 11px;
   }
 
   /* Prevent iOS Safari input auto-zoom */
@@ -1713,9 +1800,60 @@ button, input, select, textarea {
   }
 }
 
+.footer-cols {
+  display: grid;
+  grid-template-columns: minmax(190px, 1.3fr) minmax(170px, 1fr);
+  gap: 24px 36px;
+}
+
+.footer-col-title {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7DB0FF;
+  margin: 0 0 11px;
+}
+
+.footer-col-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 13.5px;
+}
+
+.footer-col-list--two {
+  grid-template-columns: repeat(2, minmax(170px, 1fr));
+  gap: 8px 22px;
+}
+
+.footer-col-list a {
+  color: #B4C6E6;
+  transition: color 0.15s ease;
+}
+
+.footer-col-list a:hover {
+  color: #FFFFFF;
+}
+
+@media (max-width: 760px) {
+  .footer-cols,
+  .footer-col-list--two {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 400px) {
   .aces-demo-bar__pill {
     display: none;
+  }
+
+  .aces-eco-tab {
+    padding: 3px 8px;
+    font-size: 10.5px;
   }
 
   .brand-lockup aces-logo {
