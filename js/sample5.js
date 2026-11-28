@@ -219,7 +219,7 @@
     disbursed = !disbursed;
     batchStatusBadge.textContent = disbursed ? 'DISBURSED · SENT TO BANK & WALLETS' : 'DRAFT · READY FOR APPROVAL';
     batchStatusBadge.className = 'batch-badge' + (disbursed ? ' batch-badge--done' : '');
-    approveRunBtn.textContent = disbursed ? 'Re-open Draft for Edits' : 'Approve & Disburse Payroll Batch →';
+    approveRunBtn.textContent = disbursed ? 'Re-open Draft for Edits' : 'Approve & Disburse Payroll Batch';
     renderKpis();
     renderTable();
     renderPayslip();
@@ -249,7 +249,7 @@
     disbursed = false;
     batchStatusBadge.textContent = 'DRAFT · READY FOR APPROVAL';
     batchStatusBadge.className = 'batch-badge';
-    approveRunBtn.textContent = 'Approve & Disburse Payroll Batch →';
+    approveRunBtn.textContent = 'Approve & Disburse Payroll Batch';
     payslipToast.classList.remove('is-visible');
     renderKpis();
     renderTable();

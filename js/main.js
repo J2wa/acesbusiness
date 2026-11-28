@@ -83,7 +83,7 @@
       s3Label: 'Outcome',
       s3Text: 'Instant court pass synced to front desk',
       href: 'sample2.html',
-      cta: 'Open Sports Booking System →',
+      cta: 'Open Sports Booking System',
       external: false
     },
     {
@@ -94,7 +94,7 @@
       s3Label: 'Outcome',
       s3Text: 'Receptionist sees promo booking & reschedules',
       href: 'sample3.html',
-      cta: 'Open Salon Booking System →',
+      cta: 'Open Salon Booking System',
       external: false
     },
     {
@@ -103,9 +103,9 @@
       s2Label: 'Aces Intelligence',
       s2Text: 'Issues receipt #RCP-1049 & deducts stock',
       s3Label: 'Outcome',
-      s3Text: 'Owner sees stock drop 8 → 6 in daily report',
+      s3Text: 'Owner sees stock drop from 8 to 6 in daily report',
       href: 'sample4.html',
-      cta: 'Open Retail POS & Inventory →',
+      cta: 'Open Retail POS & Inventory',
       external: false
     },
     {
@@ -116,7 +116,7 @@
       s3Label: 'Outcome',
       s3Text: 'Batch disbursed & payslips emailed instantly',
       href: 'sample5.html',
-      cta: 'Open Payroll System →',
+      cta: 'Open Payroll System',
       external: false
     },
     {
@@ -127,18 +127,18 @@
       s3Label: 'Outcome',
       s3Text: 'Quote dispatched with Day-3 follow-up set',
       href: 'sample6.html',
-      cta: 'Open Wholesale & B2B Website →',
+      cta: 'Open Wholesale & B2B Website',
       external: false
     },
     {
       s1Label: 'Select AI Provider',
-      s1Text: 'Choose OpenAI, Claude, Gemini, or Custom API',
+      s1Text: 'Choose GPT-6.2, Claude 5.5, Gemini 4, or Custom API',
       s2Label: 'Aces Intelligence Agents',
-      s2Text: 'Tailored AI employees handle sales, support & ops',
+      s2Text: 'Booking, quotes, returns, reorders, shifts & campaigns',
       s3Label: 'Outcome',
-      s3Text: '6 dedicated company agent demos ready live',
+      s3Text: '6 dedicated interactive AI agent demos live',
       href: 'https://agents.acesintelligence.xyz',
-      cta: 'Explore Hire Your AI Employees ↗',
+      cta: 'Explore Hire Your AI Employees',
       external: true
     }
   ];

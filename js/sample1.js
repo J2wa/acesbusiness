@@ -203,7 +203,7 @@ Open to a quick 15-minute walkthrough this week?
 Best,
 Ken · AI Sales Desk on behalf of your team</div>
       <button type="button" class="ai-btn ai-btn--primary ai-btn--sm" id="sendDraftBtn" ${lead.status === 'Meeting Booked' ? 'disabled' : ''}>
-        ${lead.status === 'New' ? 'Approve & Send Outreach →' : lead.status === 'Outreach Sent' ? 'Simulate Prospect Reply & Book Call ✓' : '✓ Discovery Call Confirmed'}
+        ${lead.status === 'New' ? 'Approve & Send Outreach' : lead.status === 'Outreach Sent' ? 'Simulate Prospect Reply & Book Call ✓' : '✓ Discovery Call Confirmed'}
       </button>
     `;
 

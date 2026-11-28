@@ -124,7 +124,7 @@
           <div style="font-size:13px; color:var(--pb-body);">${s.time} · ${s.court}</div>
           <div style="font-size:12.5px; color:var(--pb-muted);">${s.joined} / ${s.capacity} players booked (${spotsLeft} spots left)</div>
           <button type="button" class="pb-btn ${s.userJoined ? 'pb-btn--outline' : 'pb-btn--navy'} pb-btn--sm" data-join-op="${s.id}" ${!s.userJoined && spotsLeft === 0 ? 'disabled' : ''}>
-            ${s.userJoined ? '✓ Spot Reserved (Leave)' : 'Reserve 1 Open Play Spot →'}
+            ${s.userJoined ? '✓ Spot Reserved (Leave)' : 'Reserve 1 Open Play Spot'}
           </button>
         </article>
       `;

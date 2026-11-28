@@ -505,7 +505,7 @@ button, input, select, textarea {
   width: 100%;
   display: inline-flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 8px;
   padding: 11px 16px;
   border-radius: 11px;
@@ -566,7 +566,7 @@ button, input, select, textarea {
 .hero__inner {
   position: relative;
   z-index: 1;
-  max-width: 900px;
+  max-width: 1040px;
   margin: 0 auto;
   text-align: center;
   display: flex;
@@ -613,40 +613,35 @@ button, input, select, textarea {
 /* Interactive Motion Workflow Widget */
 .hero-motion {
   width: 100%;
-  max-width: 860px;
+  max-width: 1020px;
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--line);
   border-radius: var(--radius-xl);
-  padding: 16px 18px 14px;
+  padding: 16px 20px 14px;
   box-shadow: var(--shadow-md);
   text-align: left;
 }
 
 .hero-motion__tabs {
   display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
   padding-bottom: 12px;
   margin-bottom: 14px;
   border-bottom: 1px solid var(--line);
 }
 
-.hero-motion__tabs::-webkit-scrollbar {
-  display: none;
-}
-
 .hm-tab {
   flex-shrink: 0;
-  padding: 7px 12px;
+  padding: 7px 11px;
   border-radius: 8px;
   border: 1px solid transparent;
   background: transparent;
   font-family: var(--font-display);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--muted);
   cursor: pointer;
