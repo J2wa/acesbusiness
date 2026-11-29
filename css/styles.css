@@ -1870,3 +1870,19 @@ button, input, select, textarea {
   }
 }
 
+
+/* Keep the ACES bar above the individual business demos on the public-site scale. */
+.aces-demo-bar__inner {
+  max-width: var(--aces-frame-width);
+  min-height: var(--aces-header-height);
+  padding-inline: var(--aces-gutter);
+}
+.aces-demo-bar__brand aces-logo { width: var(--aces-header-logo); }
+.aces-demo-bar__brand { font-size: var(--aces-brand-type); }
+.aces-demo-bar__link, .aces-demo-bar__cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--aces-control-height);
+  font: 600 var(--aces-nav-type)/1.4 var(--aces-ui-font);
+}
+.aces-demo-bar__cta { padding-inline: 18px; border-radius: 999px; }
