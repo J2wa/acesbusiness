@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ACES Business — Payroll System</title>
   <meta name="description" content="Interactive Sample 5 demo by ACES INTELLIGENCE FOR BUSINESS: automated payroll calculation, overtime and bonus adjustments, statutory deductions, batch disbursement, and instant employee payslips.">
-  <link rel="canonical" href="https://business.acesintelligence.xyz/sample5.html">
+  <link rel="canonical" href="https://business.acesintelligence.xyz/payroll-system">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ACES Business">
-  <meta property="og:url" content="https://business.acesintelligence.xyz/sample5.html">
+  <meta property="og:url" content="https://business.acesintelligence.xyz/payroll-system">
   <meta property="og:title" content="ACES Business — Payroll System">
   <meta property="og:description" content="Interactive Sample 5 demo by ACES INTELLIGENCE FOR BUSINESS: automated payroll calculation, overtime and bonus adjustments, statutory deductions, batch disbursement, and instant employee payslips.">
   <meta property="og:image" content="https://business.acesintelligence.xyz/og-image.png">
@@ -52,13 +52,27 @@
       </a>
       <nav class="aces-demo-bar__nav" aria-label="Switch business solution demos">
         <a class="aces-demo-bar__link" href="index.html">Home</a>
-        <a class="aces-demo-bar__link" href="sample2.html">Sports Booking System</a>
-        <a class="aces-demo-bar__link" href="sample3.html">Salon Booking System</a>
-        <a class="aces-demo-bar__link" href="sample4.html">Retail POS &amp; Inventory</a>
-        <a class="aces-demo-bar__link is-active" href="sample5.html">Payroll System</a>
-        <a class="aces-demo-bar__link" href="sample6.html">Wholesale &amp; B2B</a>
+        <a class="aces-demo-bar__link" href="/sports-booking">Sports Booking System</a>
+        <a class="aces-demo-bar__link" href="/salon-booking">Salon Booking System</a>
+        <a class="aces-demo-bar__link" href="/retail-pos">Retail POS &amp; Inventory</a>
+        <a class="aces-demo-bar__link is-active" href="/payroll-system">Payroll System</a>
+        <a class="aces-demo-bar__link" href="/wholesale-b2b">Wholesale &amp; B2B</a>
         <a class="aces-demo-bar__link" href="https://agents.acesintelligence.xyz" target="_blank" rel="noopener">Hire AI Employees</a>
       </nav>
+      <details class="aces-demo-bar__mobile">
+        <summary>Switch Demo ▾</summary>
+        <div class="aces-demo-bar__dropdown">
+          <a href="/">Home</a>
+          <a href="/sports-booking">Sports Booking System</a>
+          <a href="/salon-booking">Salon Booking System</a>
+          <a href="/retail-pos">Retail POS &amp; Inventory</a>
+          <a class="is-active" href="/payroll-system">Payroll System</a>
+          <a href="/wholesale-b2b">Wholesale &amp; B2B</a>
+          <a href="/ai-operations">AI Operations Desk</a>
+          <a href="https://agents.acesintelligence.xyz" target="_blank" rel="noopener">Hire AI Employees</a>
+          <a href="/#contact">Discuss project</a>
+        </div>
+      </details>
       <a class="aces-demo-bar__cta" href="index.html#contact">Discuss project</a>
     </div>
   </div>
@@ -99,7 +113,7 @@
             </div>
           </div>
           <div class="pr-hero__img">
-            <img src="assets/payroll-office.jpg" alt="Modern calm HR and payroll finance desk">
+            <img src="assets/payroll-office.webp" alt="Modern calm HR and payroll finance desk">
           </div>
         </div>
 
@@ -114,8 +128,8 @@
           <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
             <label for="payPeriodSelect" style="font-size:12.5px; font-weight:700; color:var(--pr-muted);">Pay period:</label>
             <select id="payPeriodSelect" class="pr-select">
-              <option value="Nov 16 – Nov 30, 2026" selected>Nov 16 – Nov 30, 2026 (Semi-Monthly)</option>
-              <option value="Dec 01 – Dec 15, 2026">Dec 01 – Dec 15, 2026 (Semi-Monthly)</option>
+              <option value="Nov 16 – Nov 30, 2026" selected>Nov 16–30, 2026 (Semi-Monthly)</option>
+              <option value="Dec 01 – Dec 15, 2026">Dec 1–15, 2026 (Semi-Monthly)</option>
             </select>
             <span class="batch-badge" id="batchStatusBadge">DRAFT · READY FOR APPROVAL</span>
           </div>
@@ -131,6 +145,7 @@
               <h2>Employee Timesheet &amp; Pay Breakdown</h2>
               <span style="font-size:12px; color:var(--pr-muted);">Edit OT hrs or bonus · Click a row to view payslip</span>
             </div>
+            <div class="aces-scroll-hint" aria-hidden="true"><span>← Swipe to view all columns →</span></div>
             <div class="pr-table-wrap">
               <table class="pr-table">
                 <thead>

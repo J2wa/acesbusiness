@@ -82,7 +82,7 @@
       s2Text: 'Splits fee ÷ 4 & locks court schedule',
       s3Label: 'Outcome',
       s3Text: 'Instant court pass synced to front desk',
-      href: 'sample2.html',
+      href: '/sports-booking',
       cta: 'Open Sports Booking System',
       external: false
     },
@@ -93,7 +93,7 @@
       s2Text: 'Checks stylist calendar & sends SMS',
       s3Label: 'Outcome',
       s3Text: 'Receptionist sees promo booking & reschedules',
-      href: 'sample3.html',
+      href: '/salon-booking',
       cta: 'Open Salon Booking System',
       external: false
     },
@@ -104,7 +104,7 @@
       s2Text: 'Issues receipt #RCP-1049 & deducts stock',
       s3Label: 'Outcome',
       s3Text: 'Owner sees stock drop from 8 to 6 in daily report',
-      href: 'sample4.html',
+      href: '/retail-pos',
       cta: 'Open Retail POS & Inventory',
       external: false
     },
@@ -115,7 +115,7 @@
       s2Text: 'Computes SSS, PhilHealth, Pag-IBIG & tax',
       s3Label: 'Outcome',
       s3Text: 'Batch disbursed & payslips emailed instantly',
-      href: 'sample5.html',
+      href: '/payroll-system',
       cta: 'Open Payroll System',
       external: false
     },
@@ -126,13 +126,13 @@
       s2Text: 'Routes to SEA rep & builds SGD quote',
       s3Label: 'Outcome',
       s3Text: 'Quote dispatched with Day-3 follow-up set',
-      href: 'sample6.html',
+      href: '/wholesale-b2b',
       cta: 'Open Wholesale & B2B Website',
       external: false
     },
     {
       s1Label: 'Select AI Provider',
-      s1Text: 'Choose GPT-6.2, Claude 5.5, Gemini 4, or Custom API',
+      s1Text: 'Choose OpenAI, Claude, Gemini, DeepSeek, or Custom API',
       s2Label: 'Aces Intelligence Agents',
       s2Text: 'Booking, quotes, returns, reorders, shifts & campaigns',
       s3Label: 'Outcome',
