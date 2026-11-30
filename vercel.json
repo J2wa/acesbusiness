@@ -21,14 +21,6 @@
     { "source": "/sample6.html", "destination": "/wholesale-b2b", "permanent": true },
     { "source": "/sample6", "destination": "/wholesale-b2b", "permanent": true }
   ],
-  "rewrites": [
-    { "source": "/ai-operations", "destination": "/sample1.html" },
-    { "source": "/sports-booking", "destination": "/sample2.html" },
-    { "source": "/salon-booking", "destination": "/sample3.html" },
-    { "source": "/retail-pos", "destination": "/sample4.html" },
-    { "source": "/payroll-system", "destination": "/sample5.html" },
-    { "source": "/wholesale-b2b", "destination": "/sample6.html" }
-  ],
   "headers": [
     {
       "source": "/(.*)",
