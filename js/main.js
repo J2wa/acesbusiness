@@ -371,27 +371,117 @@
     const buttonLabel = sendButton.textContent;
     const errorBox = document.getElementById('inquiryError');
     const errorMessage = document.getElementById('inquiryErrorMessage');
+    const solutionSelect = document.getElementById('inqSolution');
+    const extraFieldsBox = document.getElementById('automationExtraFields');
+    const industryInput = document.getElementById('inqIndustry');
     let lastRequestBody;
     let submissionId;
+    let isSubmitting = false;
+
+    const isAutomationSolution = () => solutionSelect && /social media|lead automation/i.test(solutionSelect.value);
+
+    function syncAutomationFields() {
+      if (!extraFieldsBox) return;
+      const show = isAutomationSolution();
+      extraFieldsBox.hidden = !show;
+      if (industryInput) industryInput.required = show;
+    }
+
+    // Preselect from ?solution=social-media-automation
+    const urlSolution = (new URLSearchParams(window.location.search).get('solution') || '').toLowerCase();
+    if (solutionSelect && (urlSolution === 'social-media-automation' || urlSolution === 'social')) {
+      solutionSelect.value = 'Social Media & Lead Automation';
+    }
+    syncAutomationFields();
+    if (solutionSelect) {
+      solutionSelect.addEventListener('change', syncAutomationFields);
+    }
+
+    function clearFieldErrors() {
+      form.querySelectorAll('.field-error').forEach((el) => {
+        el.hidden = true;
+        el.textContent = '';
+      });
+    }
+
+    function setFieldError(name, msg) {
+      const el = form.querySelector(`[data-err-for="${name}"]`);
+      if (el) {
+        el.textContent = msg;
+        el.hidden = false;
+      }
+    }
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (sendButton.disabled) return;
+      if (isSubmitting || sendButton.disabled) return;
       errorBox.hidden = true;
+      clearFieldErrors();
 
-      for (const field of form.querySelectorAll('[required]')) {
-        field.value = field.value.trim();
+      const nameEl = form.elements.namedItem('name');
+      const bizEl = form.elements.namedItem('business');
+      const emailEl = form.elements.namedItem('email');
+      const probEl = form.elements.namedItem('problem');
+
+      const name = (nameEl.value = nameEl.value.trim());
+      const business = (bizEl.value = bizEl.value.trim());
+      const email = (emailEl.value = emailEl.value.trim());
+      const problem = (probEl.value = probEl.value.trim());
+      const solution = solutionSelect ? solutionSelect.value : '';
+
+      let firstInvalid = null;
+      if (!name) { setFieldError('name', 'Please enter your name.'); firstInvalid ||= nameEl; }
+      if (!business) { setFieldError('business', 'Please enter your business name.'); firstInvalid ||= bizEl; }
+      if (!email || !/^[^\s<>@,;:]+@[^\s<>@,;:]+\.[^\s<>@,;:]+$/.test(email)) {
+        setFieldError('email', 'Please enter a valid contact email address.');
+        firstInvalid ||= emailEl;
       }
-      if (!form.reportValidity()) return;
 
-      const fields = Object.fromEntries(new FormData(form));
-      const { name, business, email, solution, problem } = fields;
-      const body = JSON.stringify({ ...fields, timeZone: visitorTz });
+      const checkedServices = Array.from(form.querySelectorAll('input[name="requestedServices"]:checked')).map((i) => i.value);
+      let industry = '';
+      if (isAutomationSolution()) {
+        industry = (industryInput.value = industryInput.value.trim());
+        if (!industry) { setFieldError('industry', 'Please tell us your industry.'); firstInvalid ||= industryInput; }
+        if (!checkedServices.length) {
+          setFieldError('requestedServices', 'Select at least one automation service.');
+          firstInvalid ||= form.querySelector('input[name="requestedServices"]');
+        }
+      }
+      if (!problem) { setFieldError('problem', 'Please share a short note about what you want to automate.'); firstInvalid ||= probEl; }
+
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+
+      const rawData = new FormData(form);
+      const payloadObj = {
+        name,
+        business,
+        email,
+        solution,
+        problem,
+        website: String(rawData.get('website') || ''),
+        timeZone: visitorTz
+      };
+      if (isAutomationSolution()) {
+        payloadObj.industry = industry;
+        payloadObj.requestedServices = checkedServices.join(', ');
+        payloadObj.facebookPage = String(rawData.get('facebookPage') || '').trim();
+        payloadObj.instagramProfile = String(rawData.get('instagramProfile') || '').trim();
+        payloadObj.inquiryVolume = String(rawData.get('inquiryVolume') || '').trim();
+        payloadObj.currentTools = String(rawData.get('currentTools') || '').trim();
+        payloadObj.budgetRange = String(rawData.get('budgetRange') || '').trim();
+        payloadObj.additionalRequirements = String(rawData.get('additionalRequirements') || '').trim();
+      }
+
+      const body = JSON.stringify(payloadObj);
       if (body !== lastRequestBody) {
         submissionId = crypto.randomUUID();
         lastRequestBody = body;
       }
 
+      isSubmitting = true;
       sendButton.disabled = true;
       sendButton.textContent = 'Sending…';
       try {
@@ -403,7 +493,7 @@
           },
           body
         });
-        const result = await response.json();
+        const result = await response.json().catch(() => ({}));
         if (!response.ok || result.ok !== true) {
           errorMessage.textContent = result.error || 'We couldn’t send your inquiry. Please try again.';
           errorBox.hidden = false;
@@ -414,6 +504,7 @@
         errorBox.hidden = false;
         return;
       } finally {
+        isSubmitting = false;
         sendButton.disabled = false;
         sendButton.textContent = buttonLabel;
       }
@@ -421,10 +512,11 @@
       const rows = [
         ['Contact', `${name} · ${business}`],
         ['Email', email],
-        ['Interest', solution],
-        ['Time zone', visitorTz],
-        ['Notes', problem]
+        ['Interest', solution]
       ];
+      if (payloadObj.industry) rows.push(['Industry', payloadObj.industry]);
+      if (payloadObj.requestedServices) rows.push(['Services', payloadObj.requestedServices]);
+      rows.push(['Time zone', visitorTz], ['Notes', problem]);
 
       summaryEl.innerHTML = rows
         .map(([k, v]) => `<div><span style="color:var(--muted);">${escapeHtml(k)}</span><strong style="text-align:right;">${escapeHtml(v)}</strong></div>`)
@@ -438,6 +530,8 @@
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
         form.reset();
+        syncAutomationFields();
+        clearFieldErrors();
         lastRequestBody = undefined;
         errorBox.hidden = true;
         confirmation.classList.remove('is-visible');

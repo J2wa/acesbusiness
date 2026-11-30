@@ -204,7 +204,8 @@
           <!-- Sliding Pill Filter Bar -->
           <div class="sample-filters" id="sampleFilters" role="tablist" aria-label="Filter business solution samples">
             <span class="sample-filters__slider" id="filterSlider" aria-hidden="true"></span>
-            <button type="button" class="sf-btn is-active" data-sf="all" role="tab" aria-selected="true">All Solutions (5)</button>
+            <button type="button" class="sf-btn is-active" data-sf="all" role="tab" aria-selected="true">All Solutions (6)</button>
+            <button type="button" class="sf-btn" data-sf="automation" role="tab" aria-selected="false">Social &amp; Leads</button>
             <button type="button" class="sf-btn" data-sf="booking" role="tab" aria-selected="false">Booking Systems</button>
             <button type="button" class="sf-btn" data-sf="retail" role="tab" aria-selected="false">POS &amp; Payroll</button>
             <button type="button" class="sf-btn" data-sf="b2b" role="tab" aria-selected="false">Wholesale B2B</button>
@@ -212,6 +213,22 @@
         </div>
 
         <div class="samples-grid" id="samplesGrid">
+          <!-- Social Media & Lead Automation -->
+          <article class="sample-card" data-sf-cat="automation" data-tilt data-reveal data-delay="0">
+            <a href="/social-media-automation" class="sample-card__media">
+              <img src="assets/social-media-automation.webp" alt="Modern boutique business desk running social media inbox messages, leads, and bookings" loading="lazy">
+              <span class="sample-card__num">SOCIAL &amp; LEAD AUTOMATION</span>
+            </a>
+            <div class="sample-card__body">
+              <span class="sample-card__tag">Messenger · Instagram DM · CRM</span>
+              <h3>Social Media &amp; Lead Automation</h3>
+              <p>Turn Facebook Messenger, Instagram DMs, and comments into qualified leads, synced CRM records, and confirmed bookings—with clear handover to your sales team.</p>
+              <div class="sample-card__foot">
+                <a class="sample-card__cta" href="/social-media-automation">Explore Social Media Automation</a>
+              </div>
+            </div>
+          </article>
+
           <!-- Sports Booking System -->
           <article class="sample-card" data-sf-cat="booking" data-tilt data-reveal data-delay="0">
             <a href="/sports-booking" class="sample-card__media">
@@ -339,24 +356,28 @@
         </div>
 
         <div class="inquiry-card">
-          <form id="projectInquiryForm" action="/api/inquiry" method="post">
+          <form id="projectInquiryForm" action="/api/inquiry" method="post" novalidate>
             <div class="form-grid">
               <div class="form-field">
                 <label for="inqName">Your name *</label>
                 <input id="inqName" name="name" type="text" class="form-input" placeholder="e.g. Carla Mendoza" maxlength="120" required>
+                <span class="field-error" data-err-for="name" hidden></span>
               </div>
               <div class="form-field">
                 <label for="inqBusiness">Business name *</label>
                 <input id="inqBusiness" name="business" type="text" class="form-input" placeholder="Your company or shop" maxlength="160" required>
+                <span class="field-error" data-err-for="business" hidden></span>
               </div>
               <div class="form-field form-field--full">
                 <label for="inqEmail">Contact email *</label>
                 <input id="inqEmail" name="email" type="email" class="form-input" placeholder="you@gmail.com or you@company.com" maxlength="254" required>
+                <span class="field-error" data-err-for="email" hidden></span>
               </div>
               <div class="form-field form-field--full">
                 <label for="inqSolution">Which solution are you interested in?</label>
                 <select id="inqSolution" name="solution" class="form-select">
                   <option value="I need help deciding">I need help deciding</option>
+                  <option value="Social Media &amp; Lead Automation">Social Media &amp; Lead Automation</option>
                   <option value="Sports Booking System">Sports Booking System</option>
                   <option value="Salon Booking System">Salon Booking System</option>
                   <option value="Retail POS &amp; Inventory System">Retail POS &amp; Inventory System</option>
@@ -366,9 +387,67 @@
                   <option value="Custom AI-powered solution">Custom AI-powered solution</option>
                 </select>
               </div>
+
+              <!-- Progressive-disclosure Social Media & Lead Automation fields -->
+              <div class="auto-extra-fields" id="automationExtraFields" hidden>
+                <p class="auto-extra-fields__title">Social Media &amp; Lead Automation Details</p>
+                <div class="form-field">
+                  <label for="inqIndustry">Industry *</label>
+                  <input id="inqIndustry" name="industry" type="text" class="form-input" placeholder="e.g. Salon, Real Estate, Condo Cleaning, Clinic" maxlength="120">
+                  <span class="field-error" data-err-for="industry" hidden></span>
+                </div>
+                <div class="form-field">
+                  <label for="inqVolume">Monthly inquiry volume (optional)</label>
+                  <select id="inqVolume" name="inquiryVolume" class="form-select">
+                    <option value="">Select monthly volume</option>
+                    <option value="Under 100 / month">Under 100 / month</option>
+                    <option value="100 – 500 / month">100 – 500 / month</option>
+                    <option value="500 – 2,000 / month">500 – 2,000 / month</option>
+                    <option value="2,000+ / month">2,000+ / month</option>
+                  </select>
+                </div>
+                <div class="form-field form-field--full">
+                  <label>Requested automation services *</label>
+                  <div class="auto-checks">
+                    <label><input type="checkbox" name="requestedServices" value="Answer inquiries"> Answer inquiries (Messenger / IG / Comments)</label>
+                    <label><input type="checkbox" name="requestedServices" value="Qualify leads"> Qualify leads &amp; CRM sync</label>
+                    <label><input type="checkbox" name="requestedServices" value="Manage campaigns"> Manage campaigns &amp; calendar</label>
+                    <label><input type="checkbox" name="requestedServices" value="Follow up on sales"> Follow up on sales &amp; bookings</label>
+                  </div>
+                  <span class="field-error" data-err-for="requestedServices" hidden></span>
+                </div>
+                <div class="form-field">
+                  <label for="inqFb">Facebook Page (optional)</label>
+                  <input id="inqFb" name="facebookPage" type="text" class="form-input" placeholder="fb.com/yourpage or page name" maxlength="200">
+                </div>
+                <div class="form-field">
+                  <label for="inqIg">Instagram business profile (optional)</label>
+                  <input id="inqIg" name="instagramProfile" type="text" class="form-input" placeholder="@yourbusiness" maxlength="200">
+                </div>
+                <div class="form-field">
+                  <label for="inqTools">Current CRM or automation tools (optional)</label>
+                  <input id="inqTools" name="currentTools" type="text" class="form-input" placeholder="e.g. Google Sheets, HubSpot, ManyChat, None yet" maxlength="240">
+                </div>
+                <div class="form-field">
+                  <label for="inqBudget">Budget range (optional)</label>
+                  <select id="inqBudget" name="budgetRange" class="form-select">
+                    <option value="">Select budget range</option>
+                    <option value="Starter (₱25k–₱60k / $500–$1,200)">Starter (₱25k–₱60k / $500–$1,200)</option>
+                    <option value="Growth (₱60k–₱150k / $1,200–$3,000)">Growth (₱60k–₱150k / $1,200–$3,000)</option>
+                    <option value="Custom / Multi-channel ($3,000+)">Custom / Multi-channel ($3,000+)</option>
+                    <option value="Not sure yet">Not sure yet</option>
+                  </select>
+                </div>
+                <div class="form-field form-field--full">
+                  <label for="inqAdditional">Additional requirements (optional)</label>
+                  <input id="inqAdditional" name="additionalRequirements" type="text" class="form-input" placeholder="e.g. Taglish replies, booking rules, multi-branch handover" maxlength="1500">
+                </div>
+              </div>
+
               <div class="form-field form-field--full">
                 <label for="inqProblem">What would you like customers or staff to do more easily? *</label>
                 <textarea id="inqProblem" name="problem" class="form-textarea" placeholder="Share a quick note about your business and goal..." maxlength="4000" required></textarea>
+                <span class="field-error" data-err-for="problem" hidden></span>
               </div>
 
               <div class="form-foot">
@@ -427,6 +506,7 @@
           <div>
             <h3 class="footer-col-title">Business Solutions</h3>
             <ul class="footer-col-list footer-col-list--two">
+              <li><a href="/social-media-automation">Social Media &amp; Lead Automation</a></li>
               <li><a href="/sports-booking">Sports Booking System</a></li>
               <li><a href="/salon-booking">Salon Booking System</a></li>
               <li><a href="/retail-pos">Retail POS &amp; Inventory</a></li>
