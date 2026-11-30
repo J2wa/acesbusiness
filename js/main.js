@@ -392,9 +392,13 @@
     const urlSolution = (urlParams.get('solution') || '').toLowerCase();
     const urlBudget = (urlParams.get('budget') || '').toLowerCase();
     const budgetMap = {
-      starter: 'Starter (₱25k–₱60k / $500–$1,200)',
-      growth: 'Growth (₱60k–₱150k / $1,200–$3,000)',
-      custom: 'Custom / Multi-channel ($3,000+)',
+      starter: 'Starter (₱14k–₱25k / $245–$450)',
+      growth: 'Growth (₱35k–₱70k / $630–$1,250)',
+      custom: 'Custom / Multi-channel (₱70k+ / $1,250+)',
+      monthly: 'Monthly — Growth (₱9.9k–₱17.5k / $175–$300 per mo)',
+      'monthly-starter': 'Monthly — Starter (₱3.9k–₱6.9k / $69–$119 per mo)',
+      'monthly-growth': 'Monthly — Growth (₱9.9k–₱17.5k / $175–$300 per mo)',
+      'monthly-custom': 'Monthly — Multi-channel (₱19.9k+ / $350+ per mo)',
     };
     if (solutionSelect && (urlSolution === 'social-media-automation' || urlSolution === 'social' || budgetMap[urlBudget])) {
       solutionSelect.value = 'Social Media & Lead Automation';
