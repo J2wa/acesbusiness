@@ -387,12 +387,23 @@
       if (industryInput) industryInput.required = show;
     }
 
-    // Preselect from ?solution=social-media-automation
-    const urlSolution = (new URLSearchParams(window.location.search).get('solution') || '').toLowerCase();
-    if (solutionSelect && (urlSolution === 'social-media-automation' || urlSolution === 'social')) {
+    // Preselect from ?solution=social-media-automation and optional ?budget=starter|growth|custom
+    const urlParams = new URLSearchParams(window.location.search);
+    const urlSolution = (urlParams.get('solution') || '').toLowerCase();
+    const urlBudget = (urlParams.get('budget') || '').toLowerCase();
+    const budgetMap = {
+      starter: 'Starter (₱25k–₱60k / $500–$1,200)',
+      growth: 'Growth (₱60k–₱150k / $1,200–$3,000)',
+      custom: 'Custom / Multi-channel ($3,000+)',
+    };
+    if (solutionSelect && (urlSolution === 'social-media-automation' || urlSolution === 'social' || budgetMap[urlBudget])) {
       solutionSelect.value = 'Social Media & Lead Automation';
     }
     syncAutomationFields();
+    const budgetSelect = document.getElementById('inqBudget');
+    if (budgetSelect && budgetMap[urlBudget]) {
+      budgetSelect.value = budgetMap[urlBudget];
+    }
     if (solutionSelect) {
       solutionSelect.addEventListener('change', syncAutomationFields);
     }

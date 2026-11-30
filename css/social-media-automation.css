@@ -904,6 +904,383 @@
   color: var(--muted);
 }
 
+/* Hero Quick Jump Links */
+.sma-jump-nav {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.sma-jump-nav__label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.sma-jump-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+}
+
+.sma-jump-nav a:hover {
+  border-color: var(--aces-blue);
+  color: var(--aces-blue);
+  background: #F4F7FF;
+}
+
+/* ==========================================================================
+   Configurable Options Section (#options)
+   ========================================================================== */
+.sma-opt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.sma-opt-card {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sma-opt-card h3 {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 800;
+  margin: 0;
+  color: var(--ink);
+}
+
+.sma-opt-card > p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.sma-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sma-chip-list li {
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #F4F7FC;
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.sma-check-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.sma-check-list li {
+  position: relative;
+  padding-left: 20px;
+}
+
+.sma-check-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 800;
+  color: var(--aces-blue);
+}
+
+.sma-check-list strong {
+  color: var(--ink);
+}
+
+.sma-opt-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.sma-opt-foot a {
+  color: var(--aces-blue);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   Always-Visible Full Integrations Directory (#integrations-overview)
+   ========================================================================== */
+.sma-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  align-items: center;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  margin-bottom: 24px;
+}
+
+.sma-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.sma-int-showcase {
+  display: grid;
+  gap: 24px;
+}
+
+.sma-int-block {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px 22px;
+}
+
+.sma-int-block__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sma-int-block__head h3 {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  margin: 0;
+  color: var(--ink);
+}
+
+.sma-int-block__head span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.sma-int-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sma-int-showcase-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.sma-int-tile {
+  padding: 14px 15px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #FAFBFD;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sma-int-tile__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sma-int-tile__top strong {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.sma-int-tile p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.sma-int-prereq {
+  margin-top: auto;
+  padding-top: 7px;
+  border-top: 1px dashed #D8E1F0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.sma-int-prereq strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.sma-int-tile--link {
+  text-decoration: none;
+  background: #FFFFFF;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.sma-int-tile--link:hover {
+  border-color: var(--aces-blue);
+  box-shadow: 0 10px 24px -16px rgba(21, 72, 237, 0.35);
+  transform: translateY(-1px);
+}
+
+.sma-int-tile__cta {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--aces-blue);
+}
+
+/* ==========================================================================
+   Setup & Package Options (#packages)
+   ========================================================================== */
+.sma-pkg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.sma-pkg-card {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sma-pkg-card--featured {
+  border: 2px solid var(--aces-blue);
+  box-shadow: 0 20px 42px -26px rgba(21, 72, 237, 0.35);
+}
+
+.sma-pkg-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sma-pkg-tier {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--aces-blue);
+}
+
+.sma-pkg-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #E8EEFF;
+  color: var(--aces-blue);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.sma-pkg-card h3 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0;
+  color: var(--ink);
+}
+
+.sma-pkg-price {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink);
+  margin: 0;
+}
+
+.sma-pkg-price small {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.sma-pkg-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.sma-pkg-actions {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.sma-pkg-actions .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.sma-pkg-note {
+  margin: 18px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
 /* Bottom CTA Band */
 .sma-cta-band {
   display: flex;
@@ -940,8 +1317,12 @@
 @media (max-width: 980px) {
   .sma-hero__grid,
   .sma-workspace,
-  .sma-examples-grid {
+  .sma-examples-grid,
+  .sma-pkg-grid {
     grid-template-columns: 1fr;
+  }
+  .sma-int-showcase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .sma-activity-rail {
     border-left: 0;
@@ -954,9 +1335,12 @@
 
 @media (max-width: 720px) {
   .sma-tasks-grid,
+  .sma-opt-grid,
   .sma-inbox-grid,
   .sma-wf-controls,
-  .sma-int-grid {
+  .sma-int-grid,
+  .sma-int-showcase-grid,
+  .sma-int-showcase-grid--two {
     grid-template-columns: 1fr;
   }
   .sma-kpi-grid {
@@ -970,6 +1354,12 @@
   }
   .sma-demo-banner {
     padding: 12px 14px;
+  }
+  .sma-int-block {
+    padding: 16px;
+  }
+  .sma-pill {
+    white-space: normal;
   }
 }
 
