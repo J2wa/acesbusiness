@@ -19,7 +19,9 @@
     { "source": "/sample5.html", "destination": "/payroll-system", "permanent": true },
     { "source": "/sample5", "destination": "/payroll-system", "permanent": true },
     { "source": "/sample6.html", "destination": "/wholesale-b2b", "permanent": true },
-    { "source": "/sample6", "destination": "/wholesale-b2b", "permanent": true }
+    { "source": "/sample6", "destination": "/wholesale-b2b", "permanent": true },
+    { "source": "/aces-leads.html", "destination": "/lead-generation-system", "permanent": true },
+    { "source": "/aces-leads", "destination": "/lead-generation-system", "permanent": true }
   ],
   "headers": [
     {

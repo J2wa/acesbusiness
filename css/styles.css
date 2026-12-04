@@ -278,6 +278,7 @@ button, input, select, textarea {
   font-size: 14.5px;
   font-weight: 500;
   color: var(--ink-secondary);
+  white-space: nowrap;
   transition: color 0.16s ease;
 }
 
@@ -1118,6 +1119,91 @@ button, input, select, textarea {
 .sample-card--agents {
   border-color: #9BB7EE;
   background: linear-gradient(180deg, #FFFFFF 0%, #F2F6FE 100%);
+}
+
+.sample-card--pilot {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  border-color: #A8C2F4;
+  background: linear-gradient(135deg, #FFFFFF 0%, #F3F7FF 100%);
+}
+
+.sample-card--pilot .sample-card__media {
+  aspect-ratio: auto;
+  min-height: 100%;
+}
+
+.sample-card--pilot .sample-card__body {
+  padding: clamp(22px, 3vw, 30px);
+  gap: 12px;
+}
+
+.sample-card--pilot h3 {
+  font-size: clamp(21px, 2.2vw, 26px);
+  line-height: 1.18;
+}
+
+.sample-card--pilot p {
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.sample-card__num--pilot {
+  background: var(--aces-blue);
+}
+
+.sample-card__meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sample-card__live-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--success);
+  background: var(--success-bg);
+  border: 1px solid #B6E3D0;
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+.sample-card__foot--pilot {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.sample-card__foot--pilot .sample-card__cta {
+  width: auto;
+  flex: 1 1 220px;
+}
+
+.sample-card__cta--ghost {
+  background: #FFFFFF;
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.sample-card__cta--ghost:hover,
+.sample-card:hover .sample-card__cta--ghost {
+  background: #FFFFFF;
+  border-color: var(--aces-blue);
+  color: var(--aces-blue);
+  box-shadow: 0 6px 16px rgba(10, 53, 148, 0.12);
+}
+
+@media (max-width: 900px) {
+  .sample-card--pilot {
+    grid-template-columns: 1fr;
+  }
+
+  .sample-card--pilot .sample-card__media {
+    aspect-ratio: 16 / 10;
+  }
 }
 
 .sample-card__num--agents {

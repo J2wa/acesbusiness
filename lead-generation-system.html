@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ACES Leads — AI Lead Generation &amp; Pipeline System (Live Pilot) | ACES Business</title>
+  <meta name="description" content="Explore ACES Leads (leads.acesintelligence.xyz), a live production pilot and systems portfolio by ACES Business: 10 CRM modules, 15 Gemini AI sales tools, multi-channel AI Auto-Hunter, 5-tier free-first web &amp; social scraper, 1,000-row CSV batch intake, 7-stage pipeline, 4-touch sequences, and partner contract management.">
+  <link rel="canonical" href="https://business.acesintelligence.xyz/lead-generation-system">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ACES Business">
+  <meta property="og:url" content="https://business.acesintelligence.xyz/lead-generation-system">
+  <meta property="og:title" content="ACES Leads — AI Lead Generation &amp; Pipeline System (Live Pilot)">
+  <meta property="og:description" content="Full systems portfolio &amp; interactive walkthrough of leads.acesintelligence.xyz: AI Auto-Hunter, calibrated lead scoring, stateful Deal Coach, Deep Research dossiers, multi-channel outreach, and partner lifecycle tracking.">
+  <meta property="og:image" content="https://business.acesintelligence.xyz/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ACES Leads — AI Lead Generation &amp; Pipeline System (Live Pilot)">
+  <meta name="twitter:description" content="Full systems portfolio &amp; interactive walkthrough of leads.acesintelligence.xyz built with Next.js, Supabase, and Google Gemini AI.">
+  <meta name="twitter:image" content="https://business.acesintelligence.xyz/og-image.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ACES Leads — AI Lead Generation & Pipeline Platform","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://leads.acesintelligence.xyz","sameAs":"https://business.acesintelligence.xyz/lead-generation-system","description":"Live production B2B lead generation, sales intelligence, opportunity pipeline, multi-channel outreach, and partner lifecycle CRM powered by Next.js, Supabase PostgreSQL, and Google Gemini AI.","creator":{"@type":"Organization","name":"ACES Intelligence","alternateName":"ACES Business","url":"https://business.acesintelligence.xyz"}}</script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/lead-generation-system.css">
+  <link rel="stylesheet" href="css/ecosystem-frame.css">
+  <script src="assets/aces-logo.js" defer></script>
+  <script src="js/lead-generation-system.js" defer></script>
+</head>
+<body class="lg-body">
+
+  <!-- ACES Intelligence Ecosystem Bar -->
+  <div class="aces-eco-bar aces-eco-bar--sample" role="region" aria-label="ACES Intelligence Ecosystem switcher">
+    <div class="aces-eco-bar__inner">
+      <a class="aces-eco-bar__brand" href="https://acesintelligence.xyz" title="ACES Intelligence" aria-label="ACES Intelligence main website">ACES Intelligence</a>
+      <div class="aces-eco-bar__tabs">
+        <a class="aces-eco-tab is-current" href="/" aria-current="page"><span class="aces-eco-tab__dot" aria-hidden="true"></span>ACES Business</a>
+        <a class="aces-eco-tab" href="https://agents.acesintelligence.xyz" title="ACES Agents — Dedicated AI employees for daily operations">ACES Agents</a>
+        <a class="aces-eco-tab" href="https://careers.acesintelligence.xyz" title="ACES Careers — Open roles &amp; specialist careers">ACES Careers</a>
+        <a class="aces-eco-tab" href="https://news.acesintelligence.xyz" title="ACES News — Editorials, founder’s notes &amp; AI research">ACES News</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACES Demo Switcher Bar -->
+  <div class="aces-demo-bar">
+    <div class="aces-demo-bar__inner">
+      <a class="aces-demo-bar__brand" href="/">
+        <aces-logo size="30" theme="dark" wordmark="hide" animate="none" label="Aces Intelligence"></aces-logo>
+        <span>ACES BUSINESS</span>
+        <span class="aces-demo-bar__pill">Live Pilot</span>
+      </a>
+      <nav class="aces-demo-bar__nav" aria-label="Switch business solution demos">
+        <a class="aces-demo-bar__link" href="/">Home</a>
+        <a class="aces-demo-bar__link is-active" href="/lead-generation-system" aria-current="page">ACES Leads</a>
+        <a class="aces-demo-bar__link" href="/social-media-automation">Social</a>
+        <a class="aces-demo-bar__link" href="/sports-booking">Sports</a>
+        <a class="aces-demo-bar__link" href="/salon-booking">Salon</a>
+        <a class="aces-demo-bar__link" href="/retail-pos">POS</a>
+        <a class="aces-demo-bar__link" href="/payroll-system">Payroll</a>
+        <a class="aces-demo-bar__link" href="/wholesale-b2b">B2B</a>
+      </nav>
+      <details class="aces-demo-bar__mobile">
+        <summary>Switch System ▾</summary>
+        <div class="aces-demo-bar__dropdown">
+          <a href="/">Home</a>
+          <a class="is-active" href="/lead-generation-system">ACES Leads (Live Pilot)</a>
+          <a href="/social-media-automation">Social &amp; Lead Automation</a>
+          <a href="/sports-booking">Sports Booking System</a>
+          <a href="/salon-booking">Salon Booking System</a>
+          <a href="/retail-pos">Retail POS &amp; Inventory</a>
+          <a href="/payroll-system">Payroll System</a>
+          <a href="/wholesale-b2b">Wholesale &amp; B2B</a>
+          <a href="https://leads.acesintelligence.xyz" target="_blank" rel="noopener">Open Live Pilot ↗</a>
+          <a href="/?solution=lead-generation-system#contact">Commission similar system</a>
+        </div>
+      </details>
+      <a class="aces-demo-bar__cta" href="/?solution=lead-generation-system#contact">Build my system</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section class="lg-hero" aria-labelledby="lg-hero-title">
+      <div class="lg-wrap">
+        <div class="lg-hero__grid">
+          <div>
+            <span class="lg-eyebrow">Live Production Pilot · Systems Portfolio · leads.acesintelligence.xyz</span>
+            <h1 id="lg-hero-title">ACES Leads — AI Lead Generation, Sales Intelligence &amp; Pipeline OS.</h1>
+            <p class="lg-hero__lead">
+              Built and operated in production by ACES Intelligence to power real B2B prospecting, AI-calibrated qualification, multi-channel outreach, and client partner delivery. Every capability below is live code—and can be custom-deployed for your sales organization.
+            </p>
+
+            <div class="lg-hero__questions" aria-label="Three daily questions ACES Leads answers">
+              <div class="lg-q-item">
+                <span>QUESTION 01</span>
+                <strong>Which companies should we contact?</strong>
+              </div>
+              <div class="lg-q-item">
+                <span>QUESTION 02</span>
+                <strong>Who owns each opportunity?</strong>
+              </div>
+              <div class="lg-q-item">
+                <span>QUESTION 03</span>
+                <strong>What needs to happen next?</strong>
+              </div>
+            </div>
+
+            <div class="lg-hero__actions">
+              <a class="btn btn--primary btn--lg" href="#interactive-preview">Explore Interactive Preview</a>
+              <a class="btn btn--secondary btn--lg" href="/?solution=lead-generation-system#contact">Request a Custom Build</a>
+            </div>
+
+            <p class="lg-hero__note">
+              Live deployment: <a href="https://leads.acesintelligence.xyz" target="_blank" rel="noopener">leads.acesintelligence.xyz ↗</a> (private invite-only &amp; team-domain workspace; test the full workflow right below with sample data).
+            </p>
+
+            <nav class="lg-jump-nav" aria-label="Page sections">
+              <span class="lg-jump-nav__label">Jump to:</span>
+              <a href="#lifecycle">CRM Lifecycle</a>
+              <a href="#interactive-preview">Interactive Preview</a>
+              <a href="#modules">10 Modules</a>
+              <a href="#ai-suite">15 Gemini AI Tools</a>
+              <a href="#sourcing">Scrapers &amp; CSV</a>
+              <a href="#architecture">Security &amp; Stack</a>
+            </nav>
+          </div>
+
+          <div class="lg-hero__visual">
+            <div class="lg-hero__media">
+              <img src="assets/aces-leads-platform.webp" alt="ACES Leads B2B sales intelligence, Kanban deal pipeline, and analytics workspace">
+              <div class="lg-hero__media-bar">
+                <div>
+                  <span>LIVE PILOT · NEXT.JS · SUPABASE · GEMINI</span>
+                  <strong>leads.acesintelligence.xyz</strong>
+                </div>
+                <a class="lg-hero__media-link" href="https://leads.acesintelligence.xyz" target="_blank" rel="noopener">Visit Live Site ↗</a>
+              </div>
+            </div>
+
+            <div class="lg-stat-strip" aria-label="ACES Leads system scope">
+              <div class="lg-stat-box">
+                <strong>10</strong>
+                <span>Workspace Modules</span>
+              </div>
+              <div class="lg-stat-box">
+                <strong>15</strong>
+                <span>Gemini AI Endpoints</span>
+              </div>
+              <div class="lg-stat-box">
+                <strong>5-Tier</strong>
+                <span>Free-First Scraper</span>
+              </div>
+              <div class="lg-stat-box">
+                <strong>7-Stage</strong>
+                <span>Deal Pipeline</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- End-to-End CRM Lifecycle -->
+    <section class="lg-section lg-section--alt" id="lifecycle" aria-labelledby="lg-lifecycle-title">
+      <div class="lg-wrap">
+        <div class="lg-head">
+          <span class="lg-eyebrow">Automated End-to-End Revenue Lifecycle</span>
+          <h2 id="lg-lifecycle-title">From raw web or social signal to signed partner contracts—with zero spreadsheet chaos.</h2>
+          <p>Companies automatically progress across structured workflow buckets so reps never lose track of an opportunity, never double-pitch a teammate’s account, and always keep unworked intake clean.</p>
+        </div>
+
+        <div class="lg-lifecycle">
+          <article class="lg-stage-card">
+            <span class="lg-stage-card__step">01 · Discover</span>
+            <h3>Scrape, Auto-Hunt &amp; Batch CSV</h3>
+            <p>Ingest prospects via multi-channel AI Auto-Hunter, Web/IG/FB scraper, 1,000-row CSV batch import, or recurring signal alerts.</p>
+          </article>
+          <article class="lg-stage-card">
+            <span class="lg-stage-card__step">02 · Intake</span>
+            <h3>Company List (Unworked)</h3>
+            <p>Live domain &amp; contact email deduplication, verified source post evidence, priority tiers (P0/P1/P2), and funding context.</p>
+          </article>
+          <article class="lg-stage-card">
+            <span class="lg-stage-card__step">03 · Qualify</span>
+            <h3>Fit Check &amp; Lead Scorer</h3>
+            <p>Two-stage Go/Review/Skip gate plus 8-check calibrated probability scoring across service lines and outreach readiness.</p>
+          </article>
+          <article class="lg-stage-card">
+            <span class="lg-stage-card__step">04 · Pipeline</span>
+            <h3>7-Stage Kanban &amp; Table</h3>
+            <p>Enforced owner + dated next action across New, Qualified, Contacted, In discussion, Proposal/Pilot, Won, and Lost.</p>
+          </article>
+          <article class="lg-stage-card">
+            <span class="lg-stage-card__step">05 · Engage</span>
+            <h3>Outreach &amp; 4-Touch Sequences</h3>
+            <p>6 channels, 5 AI tones, rich HTML Gmail signature, sender-inbox tracking, reply classifier, and failed/archived outreach buckets.</p>
+          </article>
+          <article class="lg-stage-card">
+            <span class="lg-stage-card__step">06 · Deliver</span>
+            <h3>Active &amp; Past Partners</h3>
+            <p>One-click conversion from won deals to Partners—tracking MSAs/SOWs/NDAs, delivery jobs, agreed rates, and auto-archiving.</p>
+          </article>
+        </div>
+
+        <div class="lg-lifecycle-note">
+          <div class="lg-callout">
+            <strong>Automatic Company List Archiving:</strong> The moment a company receives a pipeline opportunity, outreach log, or partner record, ACES Leads automatically moves it out of the unworked Company List into <em>Archived · In Workflow</em>—so reps only triage fresh leads.
+          </div>
+          <div class="lg-callout">
+            <strong>Built-In Anti-Double-Pitch Coordination:</strong> Every Company Detail Drawer surfaces a prominent <em>Latest Interaction Coordination Banner</em> showing the account owner, last channel used, sender, pitch summary, and outcome before anyone sends a message.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Workspace Preview -->
+    <section class="lg-section" id="interactive-preview" aria-labelledby="lg-preview-title">
+      <div class="lg-wrap">
+        <div class="lg-head">
+          <span class="lg-eyebrow">Interactive Systems Walkthrough</span>
+          <h2 id="lg-preview-title">Test how ACES Leads works across all core workflows.</h2>
+          <p>Because <a href="https://leads.acesintelligence.xyz" target="_blank" rel="noopener" style="color:var(--aces-blue);font-weight:600;text-decoration:underline;">leads.acesintelligence.xyz</a> is protected by private team authentication, this simulated walkthrough lets you click through real screens, run an Auto-Hunt into the Kanban board, evaluate Go/Skip fit checks, and test the Gemini AI sales suite.</p>
+        </div>
+
+        <div class="lg-demo-shell">
+          <div class="lg-demo-topbar">
+            <div class="lg-demo-topbar__left">
+              <span class="lg-demo-badge">Simulated Walkthrough · Sample Data</span>
+              <span class="lg-demo-status" id="lgDemoStatus" aria-live="polite">Ready — click any module tab or action below to experience ACES Leads.</span>
+            </div>
+            <div class="lg-demo-topbar__actions">
+              <button type="button" class="lg-demo-btn lg-demo-btn--primary" id="lgQuickHuntBtn">Run AI Auto-Hunt Demo</button>
+              <button type="button" class="lg-demo-btn" id="lgResetDemoBtn">Reset Walkthrough</button>
+            </div>
+          </div>
+
+          <div class="lg-demo-tabs" role="tablist" aria-label="ACES Leads simulated workspace views">
+            <button type="button" class="lg-demo-tab" role="tab" id="lgtab-mywork" data-lg-tab="my-work" aria-controls="lgpanel-mywork" aria-selected="true">1. My Work &amp; Fit Check</button>
+            <button type="button" class="lg-demo-tab" role="tab" id="lgtab-hunter" data-lg-tab="hunter" aria-controls="lgpanel-hunter" aria-selected="false" tabindex="-1">2. AI Auto-Hunter &amp; Scraper</button>
+            <button type="button" class="lg-demo-tab" role="tab" id="lgtab-pipeline" data-lg-tab="pipeline" aria-controls="lgpanel-pipeline" aria-selected="false" tabindex="-1">3. 7-Stage Pipeline &amp; Drawer</button>
+            <button type="button" class="lg-demo-tab" role="tab" id="lgtab-ai" data-lg-tab="ai-suite" aria-controls="lgpanel-ai" aria-selected="false" tabindex="-1">4. Gemini AI Sales Suite</button>
+            <button type="button" class="lg-demo-tab" role="tab" id="lgtab-partners" data-lg-tab="partners" aria-controls="lgpanel-partners" aria-selected="false" tabindex="-1">5. Partners &amp; Management KPIs</button>
+          </div>
+
+          <div class="lg-demo-stage">
+            <!-- Panel 1: My Work & Fit Check -->
+            <section class="lg-panel" id="lgpanel-mywork" role="tabpanel" aria-labelledby="lgtab-mywork" data-lg-panel="my-work">
+              <div class="lg-split">
+                <div class="lg-card-box">
+                  <h3>Daily Execution Queue (My Work)</h3>
+                  <p class="lg-sub">Role-scoped queue grouping Overdue, Due Today, Missing Next Steps, New Assignments, Upcoming, and Snoozed opportunities—plus active 4-touch sequences.</p>
+                  <div class="lg-card-box lg-card-box--white" id="lgSeqCard" style="margin-bottom:12px;"></div>
+                  <div class="lg-queue-list" id="lgQueueList"></div>
+                </div>
+
+                <div class="lg-card-box">
+                  <h3>Two-Stage Pre-Flight Fit Check (Go / Review / Skip)</h3>
+                  <p class="lg-sub">Grounded Google Search research followed by a calibrated <code>gemini-decision-1</code> safety gate so reps never pitch low-fit companies or direct competitors.</p>
+                  <div id="lgFitBox"></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Panel 2: AI Auto-Hunter & Scraper -->
+            <section class="lg-panel" id="lgpanel-hunter" role="tabpanel" aria-labelledby="lgtab-hunter" data-lg-panel="hunter" hidden>
+              <div class="lg-card-box" style="margin-bottom:16px;">
+                <h3>Prompt-to-Pipeline AI Auto-Hunter</h3>
+                <p class="lg-sub">Launches parallel Google Search, Facebook, and Instagram grounded discovery with per-channel deadlines, cross-channel deduplication, and bounded live website email crawling.</p>
+                <div id="lgHunterControls"></div>
+              </div>
+              <div id="lgHunterResults"></div>
+            </section>
+
+            <!-- Panel 3: 7-Stage Pipeline & Company Drawer -->
+            <section class="lg-panel" id="lgpanel-pipeline" role="tabpanel" aria-labelledby="lgtab-pipeline" data-lg-panel="pipeline" hidden>
+              <p class="aces-scroll-hint">Swipe horizontally to inspect all active pipeline stages →</p>
+              <div class="lg-kanban-wrap">
+                <div class="lg-kanban" id="lgKanbanBoard"></div>
+              </div>
+              <div class="lg-drawer-preview" id="lgDrawerPreview"></div>
+            </section>
+
+            <!-- Panel 4: Gemini AI Sales Suite -->
+            <section class="lg-panel" id="lgpanel-ai" role="tabpanel" aria-labelledby="lgtab-ai" data-lg-panel="ai-suite" hidden>
+              <div class="lg-ai-switcher" role="group" aria-label="Select Gemini AI tool to preview">
+                <button type="button" class="lg-ai-pill-btn is-active" data-ai-tool="scorer">Calibrated Lead Scorer</button>
+                <button type="button" class="lg-ai-pill-btn" data-ai-tool="outreach">Outreach Composer (5 Tones)</button>
+                <button type="button" class="lg-ai-pill-btn" data-ai-tool="sequence">4-Touch Sequence</button>
+                <button type="button" class="lg-ai-pill-btn" data-ai-tool="reply">Reply Classifier</button>
+                <button type="button" class="lg-ai-pill-btn" data-ai-tool="coach">Deal Coach &amp; Deep Research</button>
+                <button type="button" class="lg-ai-pill-btn" data-ai-tool="contacts">Contact Email &amp; Form Finder</button>
+              </div>
+              <div class="lg-ai-output" id="lgAiSuiteOutput"></div>
+            </section>
+
+            <!-- Panel 5: Partners & Management KPIs -->
+            <section class="lg-panel" id="lgpanel-partners" role="tabpanel" aria-labelledby="lgtab-partners" data-lg-panel="partners" hidden>
+              <div class="lg-kpi-row">
+                <div class="lg-kpi-card">
+                  <span>Prospects Added (30d)</span>
+                  <strong>148</strong>
+                </div>
+                <div class="lg-kpi-card">
+                  <span>Companies Contacted</span>
+                  <strong>96</strong>
+                </div>
+                <div class="lg-kpi-card">
+                  <span>Reply Rate / Meetings</span>
+                  <strong>28% · 19</strong>
+                </div>
+                <div class="lg-kpi-card">
+                  <span>Active Pilots &amp; Wins</span>
+                  <strong>$182,500</strong>
+                </div>
+              </div>
+
+              <div class="lg-split">
+                <div class="lg-card-box">
+                  <h3>Partners &amp; Contracts Tracker</h3>
+                  <p class="lg-sub">Tracks active clients &amp; delivery partners converted from won opportunities, including MSAs/SOWs, jobs per service line, billing cycles, and automatic completion prompts.</p>
+                  <div id="lgPartnersList"></div>
+                </div>
+
+                <div class="lg-card-box">
+                  <h3>Pipeline Hygiene Watchlist &amp; Stale Deal Rescue</h3>
+                  <p class="lg-sub">Automatically detects unassigned accounts, missing dated next steps, and deals sitting past the configurable stale threshold (default 10 days).</p>
+                  <div id="lgRescueBox"></div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- All 10 Workspace Modules -->
+    <section class="lg-section lg-section--alt" id="modules" aria-labelledby="lg-modules-title">
+      <div class="lg-wrap">
+        <div class="lg-head">
+          <span class="lg-eyebrow">Complete Platform Inventory · 10 Core Workspace Modules</span>
+          <h2 id="lg-modules-title">Every screen and operational capability inside ACES Leads.</h2>
+          <p>Designed around a persistent sidebar grouped into <strong>Daily Execution</strong> and <strong>Intelligence &amp; Ops</strong>, complete with a responsive mobile bottom navigation bar and global <code>⌘K / Ctrl+K</code> Command Palette.</p>
+        </div>
+
+        <div class="lg-modules-grid">
+          <article class="lg-module-card">
+            <div class="lg-module-card__top">
+              <span class="lg-module-num">Module 01 · Daily Execution</span>
+              <span class="lg-pill lg-pill--blue">My Work</span>
+            </div>
+            <h3>Daily Follow-Up Queue &amp; Sequences</h3>
+            <p>Prioritizes every active opportunity requiring rep attention today, with zero manual sorting.</p>
+            <ul class="lg-feature-list">
+              <li>6 live queues: Overdue, Due Today, Missing Next Action, New Assignments, Upcoming, and Paused/Snoozed</li>
+              <li>Role-scoped switcher: Admins &amp; Managers can inspect their own queue, any teammate’s queue, or the All-Team Active Queue</li>
+              <li>Active 4-touch sequence panel with 1-click Gmail compose (rich HTML logo signature) and Mark Sent auto-advancing CRM follow-up dates</li>
+              <li>Inline clickable email &amp; contact-form chips, inline Fit Check expansion, inline next-step editing, and Pause/Snooze until a chosen date</li>
+            </ul>
+          </article>
+
+          <article class="lg-module-card">
+            <div class="lg-module-card__top">
+              <span class="lg-module-num">Module 02 · Daily Execution</span>
+              <span class="lg-pill lg-pill--blue">Opportunity Pipeline</span>
+            </div>
+            <h3>7-Stage Kanban Board &amp; Table Pipeline</h3>
+            <p>Supports multiple opportunities per company while enforcing accountability on every active deal.</p>
+            <ul class="lg-feature-list">
+              <li>7 stages: New → Qualified → Contacted → In discussion → Proposal or pilot → Won / Lost, toggleable between Kanban Board and Table</li>
+              <li>Enforces Account Owner, concrete Next Action, and dated Next Action on all active stages; refreshes <code>stage_entered_at</code> on moves</li>
+              <li>Inline Source Evidence Box on cards/rows, 1-click Approve → Qualified, and 1-click Convert to Partner (sets Won + creates Partner record)</li>
+              <li>Bulk Pipeline Bar (Admin/Manager) for batch owner reassignment and batch deletion, plus multi-facet filters (Search, Owner, Service Line)</li>
+            </ul>
+          </article>
+
+          <article class="lg-module-card">
+            <div class="lg-module-card__top">
+              <span class="lg-module-num">Module 03 · Daily Execution</span>
+              <span class="lg-pill lg-pill--blue">Companies &amp; Intake</span>
+            </div>
+            <h3>Companies Directory, Scraper &amp; CSV Intake</h3>
+            <p>Central intake hub uniting manual prospecting, web/social scraping, CSV batch imports, and Auto-Hunt leads.</p>
+            <ul class="lg-feature-list">
+              <li>3 workflow scopes: Company List (unworked), Archived · In Workflow (in Pipeline/Outreach/Partners), and All</li>
+              <li>Filters by Search, Priority (P0/P1/P2), Outreach Wave, ACES Service Fit, Owner, and Lead Source</li>
+              <li>Slide-over Company Detail Drawer with Anti-Double-Pitch coordination banner, editable qualification, contacts, opportunities, timeline, and 5-tab AI Tools Dock</li>
+              <li>Bulk actions: Batch Assign (optionally cascading to linked opportunities), Batch Calibrated Lead Score (up to 20 companies), Batch Delete, and 18-column Master CSV Export</li>
+            </ul>
+          </article>
+
+          <article class="lg-module-card">
+            <div class="lg-module-card__top">
+              <span class="lg-module-num">Module 04 · Daily Execution</span>
+              <span class="lg-pill lg-pill--blue">Contacts Directory</span>
+            </div>
+            <h3>Unified People &amp; Reach Channels Directory</h3>
+            <p>Combines CRM contacts and partner contacts (deduped automatically) into one searchable outreach directory.</p>
+            <ul class="lg-feature-list">
+              <li>KPI strip tracking Total Contacts, With Email, With Phone/WhatsApp, and With LinkedIn</li>
+              <li>Filters by Company, Reach Channel (Has/Missing Email, Phone/WhatsApp, LinkedIn), and Workflow Stage</li>
+              <li>1-click Gmail compose, copy email/phone, <code>tel:</code> dial, <code>wa.me</code> WhatsApp chat, LinkedIn, and Contact Form links</li>
+              <li>Promote partner contacts into CRM Contacts, draft contact-targeted outreach directly, and export full Contacts CSV</li>
+            </ul>
+          </article>
+
+          <article class="lg-module-card">
+            <div class="lg-module-card__top">
+              <span class="lg-module-num">Module 05 · Daily Execution</span>
+              <span class="lg-pill lg-pill--blue">Outreach History</span>
+            </div>
+            <h3>Shared Multi-Channel Outreach &amp; Composer</h3>
+            <p>Full cross-team visibility across Email, LinkedIn, WhatsApp, Call, Vendor Applications, and Meetings.</p>
+            <ul class="lg-feature-list">
+              <li>4 outcome tabs: Active Outreach, Failed / Archived (no-response or archived), Became Partner, and All</li>
+              <li>Log External Outreach sent outside the platform (Personal Gmail, LinkedIn App, Contact Forms, Warm Intros) with auto-creation of Company &amp; Contact</li>
+              <li>Tracks exact <code>sent_from_email</code> inbox per send, recipient email, reply status (6 states), agreed outcomes, and bulk assignee reassignment</li>
+              <li>Global Outreach Composer with 5 AI tones, Gemini Draft Rephraser, customizable branded ACES logo HTML footer, and Gmail Compose deep-link</li>
+            </ul>
+          </article>
+
+          <article class="lg-module-card">
+            <div class="lg-module-card__top">
+              <span class="lg-module-num">Module 06 · Daily Execution</span>
+              <span class="lg-pill lg-pill--ok">Partners &amp; Contracts</span>
+            </div>
+            <h3>Client Delivery, Contracts &amp; Jobs Tracker</h3>
+            <p>Bridges sales into ongoing partner delivery without needing a separate tool once deals are won.</p>
+            <ul class="lg-feature-list">
+              <li>Active Partners vs. Past Partners / Archive tabs with KPI cards for Active Partners, Active/Pending Contracts, Active Jobs, and Archived Partners</li>
+              <li>Tracks MSAs, SOWs, and NDAs (draft, pending signature, active, completed, expired) with dates and document links</li>
+              <li>Tracks individual Jobs / Projects by service line (scoping, in progress, ongoing, delivered, paused), agreed rates, and billing cycles</li>
+              <li>Inline dated next-action bar with overdue warnings plus automatic completion prompt when all contracts &amp; jobs finish</li>
+            </ul>
+          </article>
+
+          <article class="lg-module-card">
+            <div class="lg-module-card__top">
+              <span class="lg-module-num">Module 07 · Intelligence &amp; Ops</span>
+              <span class="lg-pill lg-pill--blue">AI Lead Hunter &amp; Discovery</span>
+            </div>
+            <h3>Prompt-to-Pipeline Auto-Hunter &amp; Alerts</h3>
+            <p>Turns a plain-English buyer description into verified, crawled, deduplicated prospects across Google, Facebook, and Instagram.</p>
+            <ul class="lg-feature-list">
+              <li>Selectable channels (Google Search, Facebook, Instagram), target service line, region, lead count (4–12), and review-first or auto-add-to-pipeline mode</li>
+              <li>Deep-crawls discovered websites for live emails, phones, LinkedIn links, and publication dates while surfacing per-channel timing metrics</li>
+              <li>Recurring Discovery Alerts saved by signal keywords &amp; service line with 1-click Gemini discovery scans and manual signal queuing</li>
+              <li>Pending / Qualified / Dismissed review queue converting approved signals straight into Companies and Qualified Opportunities</li>
+            </ul>
+          </article>
+
+          <article class="lg-module-card">
+            <div class="lg-module-card__top">
+              <span class="lg-module-num">Module 08 · Intelligence &amp; Ops</span>
+              <span class="lg-pill lg-pill--blue">Management Dashboard</span>
+            </div>
+            <h3>Funnel Analytics &amp; Pipeline Hygiene Watchlist</h3>
+            <p>Executive visibility across conversion rates, team activity, service-line revenue, and neglected deals.</p>
+            <ul class="lg-feature-list">
+              <li>6 funnel KPIs: Prospects Added, Unique Companies Contacted, Replies &amp; Reply Rate %, Meetings, Pilots/Proposals USD, and Signed Wins USD</li>
+              <li>Filterable by Date Window (7d / 30d / 90d / All time), Owner, ACES Service Line, and Lead Source</li>
+              <li>Service-line pipeline bar chart, Team Ownership &amp; Activity table, and Performance by Lead Source breakdown</li>
+              <li>Pipeline Hygiene Watchlist flagging unassigned companies, missing next steps, and stale stages—with 1-click AI Rescue Bump drafting</li>
+            </ul>
+          </article>
+
+          <article class="lg-module-card">
+            <div class="lg-module-card__top">
+              <span class="lg-module-num">Module 09 · Intelligence &amp; Ops</span>
+              <span class="lg-pill lg-pill--blue">Templates &amp; Insights</span>
+            </div>
+            <h3>Pitch Library &amp; Conversion ROI Reporting</h3>
+            <p>Standardizes winning team messaging and proves which templates and lead sources actually convert.</p>
+            <ul class="lg-feature-list">
+              <li>Full CRUD template library organized by service line (all 4 lines + General) and outreach channel</li>
+              <li>One-click merge variables: <code>{{company_name}}</code>, <code>{{contact_name}}</code>, <code>{{buying_signal}}</code>, and <code>{{sender_name}}</code></li>
+              <li>Pitch Template Conversion Report tracking sends, replies, reply rate %, pilots generated, and won USD per template</li>
+              <li>Source-to-Reply &amp; Win Report ranking every acquisition channel (Web Scraper, Auto-Hunt, CSV, LinkedIn, Referrals, RFPs) by real ROI</li>
+            </ul>
+          </article>
+
+          <article class="lg-module-card">
+            <div class="lg-module-card__top">
+              <span class="lg-module-num">Module 10 · Intelligence &amp; Ops</span>
+              <span class="lg-pill lg-pill--blue">Team &amp; Settings</span>
+            </div>
+            <h3>Shared API Keys, Team RBAC &amp; Audit Logs</h3>
+            <p>Central admin control plane keeping secrets server-side while empowering the entire team.</p>
+            <ul class="lg-feature-list">
+              <li>Backend health strip (Supabase vs. Local Preview Storage, Google OAuth status, allowed domain, Gemini readiness)</li>
+              <li>Live Gemini model auto-sync on API key paste, model switcher, stale-stage day threshold (2–60d), and live Test Connection buttons for Gemini, Meta Graph, Apify, and Firecrawl</li>
+              <li>Private Team Roster with Admin/Manager/Member role toggles, account activation/deactivation, and external email invitations</li>
+              <li>Recent CSV Imports audit history recording filenames, created/duplicate counts, and timestamps</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- All 15 Gemini AI Capabilities -->
+    <section class="lg-section lg-section--dark" id="ai-suite" aria-labelledby="lg-ai-title">
+      <div class="lg-wrap">
+        <div class="lg-head">
+          <span class="lg-eyebrow">Built-In Google Gemini AI Suite · 15 Production AI Endpoints</span>
+          <h2 id="lg-ai-title">Not a single generic chatbot—15 specialized AI revenue tools wired directly into CRM state.</h2>
+          <p>Powered by <code>@google/genai</code> using the Gemini 4 Interactions API, Decisions API (<code>gemini-decision-1</code>), live Google Search grounding, and async Background Deep Research (<code>deep-research-preview-04-2026</code>).</p>
+        </div>
+
+        <div class="lg-ai-groups">
+          <article class="lg-ai-card">
+            <span class="lg-ai-card__tag">01 · Qualification · Decisions API</span>
+            <h3>Calibrated Lead Scorer (8 Parallel Checks)</h3>
+            <p>Runs 8 probabilistic evaluations in one call: P0/P1/P2 priority, Fit Tier, 5-level 0–100 Outreach Readiness rubric, Immediate Outreach score, and all 4 service-line fits—with multimodal RFP PDF &amp; screenshot upload support.</p>
+            <div class="lg-ai-card__meta">gemini-decision-1 · /api/ai/score-lead</div>
+          </article>
+
+          <article class="lg-ai-card">
+            <span class="lg-ai-card__tag">02 · Bulk Triage · Decisions API</span>
+            <h3>Batch Calibrated Lead Scorer</h3>
+            <p>Scores up to 20 companies in parallel (4-worker pool), sorts prospects by Outreach Readiness, and lets reps bulk-apply recommended Priority, Fit Tier, and Service Fit in one click.</p>
+            <div class="lg-ai-card__meta">gemini-decision-1 · /api/ai/score-lead/batch</div>
+          </article>
+
+          <article class="lg-ai-card">
+            <span class="lg-ai-card__tag">03 · Pre-Sales Gate · 2-Stage AI</span>
+            <h3>Go / Review / Skip Fit Check</h3>
+            <p>Researches a company live with Google Search, then passes findings to <code>gemini-decision-1</code> with a strict code-level safety gate (&lt;48% forces Skip) to prevent reps from pitching bad-fit companies or competitors.</p>
+            <div class="lg-ai-card__meta">Gemini 4 + Search → Decision 1 · /api/ai/fit-check</div>
+          </article>
+
+          <article class="lg-ai-card">
+            <span class="lg-ai-card__tag">04 · Prospecting · Multi-Channel</span>
+            <h3>Prompt-to-Pipeline AI Auto-Hunter</h3>
+            <p>Fans out across Google Search, Facebook, and Instagram in parallel with cancellable deadlines, structured JSON rescue, cross-channel deduplication, live website email crawling, and one-click CRM saving.</p>
+            <div class="lg-ai-card__meta">Gemini 4 + Search + Flash-Lite · /api/ai/auto-hunt</div>
+          </article>
+
+          <article class="lg-ai-card">
+            <span class="lg-ai-card__tag">05 · Enrichment · Web &amp; Social</span>
+            <h3>AI Website &amp; Social Profile Scraper</h3>
+            <p>Enriches crawled web pages, Instagram profiles, Facebook pages, or pasted bios into structured CRM records, target decision-maker requirements, duplicate alerts, and a ready-to-send outreach draft.</p>
+            <div class="lg-ai-card__meta">5-Tier Waterfall + Gemini 4 · /api/ai/scrape</div>
+          </article>
+
+          <article class="lg-ai-card">
+            <span class="lg-ai-card__tag">06 · Contact Discovery · Grounded</span>
+            <h3>AI Contact Email &amp; Form Finder</h3>
+            <p>Searches public emails (tagged verified, general inbox, or likely pattern with source URLs), official contact/demo forms, LinkedIn/WhatsApp/vendor portals, and recommends the fastest outreach route.</p>
+            <div class="lg-ai-card__meta">Gemini 4 + Google Search · /api/ai/find-contacts</div>
+          </article>
+
+          <article class="lg-ai-card">
+            <span class="lg-ai-card__tag">07 · Strategy · Streaming SSE</span>
+            <h3>Stateful AI Deal Coach &amp; Objection Handler</h3>
+            <p>Real-time Server-Sent Events (SSE) multi-turn coach grounded in the full CRM account dossier plus live Google Search—retaining thread memory via <code>previous_interaction_id</code> for pricing, SLA, and objection counters.</p>
+            <div class="lg-ai-card__meta">Gemini 4 Streaming + Search · /api/ai/deal-coach</div>
+          </article>
+
+          <article class="lg-ai-card">
+            <span class="lg-ai-card__tag">08 · Executive Intel · Async Agent</span>
+            <h3>Deep Research Account Dossier</h3>
+            <p>Launches an autonomous background research agent that compiles a 5-section executive dossier (Buying Signals, Funding/News, Leadership, AI/Data Stack &amp; Hiring, Recommended Pilot) and saves it straight to CRM notes.</p>
+            <div class="lg-ai-card__meta">deep-research-preview-04-2026 · /api/ai/deep-research</div>
+          </article>
+
+          <article class="lg-ai-card">
+            <span class="lg-ai-card__tag">09 · Outreach · 5 Tones</span>
+            <h3>AI Pitch Generator (Team-Addressed)</h3>
+            <p>Drafts personalized pitches across 6 channels and 5 tones (Founder Pitch, Concise, Executive, Technical, Warm), automatically enforcing team greetings, crisp paragraph breaks, and branded email footers.</p>
+            <div class="lg-ai-card__meta">Gemini 4 JSON Schema · /api/ai/generate-email</div>
+          </article>
+
+          <article class="lg-ai-card">
+            <span class="lg-ai-card__tag">10 · Editing · Tone Polish</span>
+            <h3>AI Draft Rephraser</h3>
+            <p>Polishes and restructures a rep’s rough draft into any chosen tone while preserving every factual detail, link, and offer—ready to copy as Rich HTML with logo or launch directly into Gmail.</p>
+            <div class="lg-ai-card__meta">Gemini 4 JSON Schema · /api/ai/rephrase-email</div>
+          </article>
+
+          <article class="lg-ai-card">
+            <span class="lg-ai-card__tag">11 · Cadence · Multi-Touch</span>
+            <h3>4-Touch Follow-Up Sequence Generator</h3>
+            <p>Generates a coordinated Day 1 (Initial Pitch), Day 3 (Soft Bump), Day 7 (Pilot Value-Add), and Day 14 (Polite Breakup) email cadence synced to My Work with 1-click Gmail send and auto-advancing CRM dates.</p>
+            <div class="lg-ai-card__meta">Gemini 4 + Sequence Store · /api/ai/sequence</div>
+          </article>
+
+          <article class="lg-ai-card">
+            <span class="lg-ai-card__tag">12 · Inbox Triage · 2-Stage AI</span>
+            <h3>Inbound Reply Classifier &amp; Stage Mover</h3>
+            <p>Uses <code>gemini-decision-1</code> to classify reply intent, recommended pipeline stage, and urgency with calibrated confidence, then drafts a tailored 60–120 word Gmail reply and follow-up date.</p>
+            <div class="lg-ai-card__meta">Decision 1 + Gemini 4 · /api/ai/classify-reply</div>
+          </article>
+
+          <article class="lg-ai-card">
+            <span class="lg-ai-card__tag">13 · Pipeline Hygiene</span>
+            <h3>Stale Deal Rescue Bump</h3>
+            <p>Inspects how many days an opportunity has stalled plus its full outreach history and drafts a fresh, low-friction 55–95 word re-engagement bump with a recommended next action date.</p>
+            <div class="lg-ai-card__meta">Gemini 4 JSON Schema · /api/ai/stale-rescue</div>
+          </article>
+
+          <article class="lg-ai-card">
+            <span class="lg-ai-card__tag">14 · Always-On Signals</span>
+            <h3>Recurring Discovery Alert Scans</h3>
+            <p>Runs saved keyword &amp; service-line radar alerts with Google Search grounding, automatically excluding existing CRM &amp; review-queue domains so every scan surfaces net-new prospects.</p>
+            <div class="lg-ai-card__meta">Gemini 4 + Search · /api/discovery</div>
+          </article>
+
+          <article class="lg-ai-card">
+            <span class="lg-ai-card__tag">15 · Zero-Lock-In AI Config</span>
+            <h3>Live Gemini Model Auto-Sync</h3>
+            <p>Dynamically queries available models directly from the configured API key (auto-normalizing legacy models to Gemini 4 family) and lets admins switch models or test connectivity without redeploying.</p>
+            <div class="lg-ai-card__meta">v1beta/models · /api/ai/models</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Multi-Channel Sourcing, 5-Tier Scraper & Master CSV -->
+    <section class="lg-section" id="sourcing" aria-labelledby="lg-sourcing-title">
+      <div class="lg-wrap">
+        <div class="lg-head">
+          <span class="lg-eyebrow">Sourcing, Scraping &amp; Data Integrity</span>
+          <h2 id="lg-sourcing-title">Free-first 5-tier social &amp; web scraping plus 1,000-row Master CSV batch intake.</h2>
+          <p>Built to minimize API costs while maximizing verified contact capture, duplicate prevention, and auditable source post evidence.</p>
+        </div>
+
+        <div class="lg-sourcing-grid">
+          <div class="lg-card-box">
+            <span class="lg-eyebrow" style="margin-bottom:6px;">Cost-Optimized Extraction Waterfall</span>
+            <h3>5-Tier Free-First Social &amp; Website Scraper</h3>
+            <p class="lg-sub">Accepts company websites, Instagram URLs/handles, Facebook pages, or raw pasted Bio/RFP text—falling back gracefully from free sources to paid tiers only when needed.</p>
+
+            <div class="lg-waterfall">
+              <div class="lg-tier-row">
+                <span class="lg-tier-num">TIER 1</span>
+                <div>
+                  <strong>Zero-Key Bio / About / RFP Paste</strong>
+                  <small>Instant extraction of emails, phones, WhatsApp links, LinkedIn URLs, and websites from pasted text.</small>
+                </div>
+                <span class="lg-pill lg-pill--ok">Always Free</span>
+              </div>
+              <div class="lg-tier-row">
+                <span class="lg-tier-num">TIER 2</span>
+                <div>
+                  <strong>Official Meta Graph API v21.0</strong>
+                  <small>Instagram Business Discovery (bio, website, followers, 5 recent posts) &amp; Facebook Page lookups.</small>
+                </div>
+                <span class="lg-pill lg-pill--ok">100% Free</span>
+              </div>
+              <div class="lg-tier-row">
+                <span class="lg-tier-num">TIER 3</span>
+                <div>
+                  <strong>Gemini Google Search Grounding</strong>
+                  <small>Researches public IG/FB profiles and external websites whenever bio or site data is missing.</small>
+                </div>
+                <span class="lg-pill lg-pill--blue">Gemini Key</span>
+              </div>
+              <div class="lg-tier-row">
+                <span class="lg-tier-num">TIER 4</span>
+                <div>
+                  <strong>Apify Social Scrapers</strong>
+                  <small>Runs <code>instagram-profile-scraper</code> &amp; <code>facebook-pages-scraper</code> for deep public profile data.</small>
+                </div>
+                <span class="lg-pill lg-pill--muted">$5/mo Free Tier</span>
+              </div>
+              <div class="lg-tier-row">
+                <span class="lg-tier-num">TIER 5</span>
+                <div>
+                  <strong>Firecrawl Markdown + Direct HTML Crawl</strong>
+                  <small>SSRF-hardened Cheerio crawler auto-follows <code>/contact</code>, <code>/about</code>, <code>/careers</code>, &amp; <code>/partners</code>, with Firecrawl fallback for JS-heavy sites.</small>
+                </div>
+                <span class="lg-pill lg-pill--muted">500 Free Credits</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg-card-box">
+            <span class="lg-eyebrow" style="margin-bottom:6px;">Batch Import &amp; Provenance</span>
+            <h3>1,000-Row ACES Master CSV Engine &amp; Source Evidence</h3>
+            <p class="lg-sub">Drag-and-drop CSV importer that auto-detects the 12-column ACES Master Pipeline format (plus custom column mapping for any third-party export).</p>
+
+            <div class="lg-csv-cols" aria-label="Auto-detected ACES Master CSV columns">
+              <code>ID</code><code>Company</code><code>Vertical</code><code>Priority</code>
+              <code>HQ</code><code>Recent_Funding</code><code>Funding_Date</code>
+              <code>Key_Contacts_Or_Titles</code><code>Website</code>
+              <code>Annotation_Need</code><code>Recommended_Pilot_Offer</code><code>Wave</code>
+            </div>
+
+            <ul class="lg-feature-list">
+              <li><strong>Smart Contact Splitting:</strong> Automatically parses semicolon-separated contacts like <code>"Paweł Budzianowski (CEO); Head of ML Data"</code> into structured Contact records.</li>
+              <li><strong>Automated Inference &amp; Staggering:</strong> Infers ACES Service Fit &amp; Lead Source, maps <code>P0/P1/P2</code> to Fit Tiers, and staggers Opportunity due dates by Wave (Week 1 → Today, Week 2 → +6d, Week 3 → +13d).</li>
+              <li><strong>Skip / Merge Deduplication &amp; Round-Robin:</strong> Normalized domain &amp; email dedup guards (with HTTP 409 protection), skip or merge duplicates, round-robin owner assignment across active reps, and 18-column CSV export.</li>
+              <li><strong>Auditable Source Evidence Box:</strong> Stores and displays exact <code>source_url</code>, platform badge (LinkedIn Job, FB Post, IG Profile, Article), post title, excerpt, and relative posted date on every lead card.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture, RBAC Security & Integrations -->
+    <section class="lg-section lg-section--alt" id="architecture" aria-labelledby="lg-arch-title">
+      <div class="lg-wrap">
+        <div class="lg-head">
+          <span class="lg-eyebrow">Production Architecture, Security &amp; Integrations</span>
+          <h2 id="lg-arch-title">Engineered for private team governance, fast daily execution, and full client ownership.</h2>
+          <p>Everything is built on modern, maintainable web standards with zero third-party CRM seat taxes—ready to be white-labeled and adapted to your business.</p>
+        </div>
+
+        <div class="lg-arch-grid">
+          <article class="lg-arch-card">
+            <span class="lg-module-num">01 · Security &amp; Governance</span>
+            <h3>Private Auth, RLS &amp; 3-Tier RBAC</h3>
+            <p>Protected access designed for internal revenue teams and invited collaborators.</p>
+            <ul class="lg-feature-list">
+              <li>Domain auto-provisioning (e.g., <code>@yourcompany.com</code>) plus explicit Admin email invites for external collaborators</li>
+              <li>Google Sign-In via Supabase OAuth + password login; HMAC-SHA256 signed <code>httpOnly</code> 14-day session cookies verified on every request</li>
+              <li>Row-Level Security (RLS) across all PostgreSQL tables; shared API keys stay server-side and are masked in UI previews</li>
+              <li>Strict RBAC across <strong>Admin</strong> (keys, team, roles), <strong>Manager</strong> (team queues, bulk assign/delete, round-robin), and <strong>Team Member</strong> (own/unowned edits &amp; AI tools)</li>
+            </ul>
+          </article>
+
+          <article class="lg-arch-card">
+            <span class="lg-module-num">02 · Operator Speed</span>
+            <h3>Command Palette, Bulk Ops &amp; Mobile UX</h3>
+            <p>Built for reps working dozens of accounts daily on desktop or mobile.</p>
+            <ul class="lg-feature-list">
+              <li>Global <code>⌘K / Ctrl+K</code> Command Palette searching Tools, Companies, Contacts, and Opportunities with keyboard navigation and dynamic per-company AI actions</li>
+              <li>Batch Assign, Batch Delete, and Batch AI Scoring across Companies, Pipeline Opportunities, and Outreach Logs</li>
+              <li>Responsive mobile bottom navigation bar (My Work, Pipeline, Leads, Outreach, Partners, More)</li>
+              <li>Automatic Local Preview Storage fallback (<code>.data/acesleads-db.json</code>) for instant local demos without cloud credentials</li>
+            </ul>
+          </article>
+
+          <article class="lg-arch-card">
+            <span class="lg-module-num">03 · Tech Stack &amp; Ecosystem</span>
+            <h3>Modern Stack &amp; Direct Integrations</h3>
+            <p>Clean, extensible TypeScript codebase deployed on Vercel + Supabase.</p>
+            <ul class="lg-feature-list">
+              <li><strong>Core:</strong> Next.js 16 (App Router + TypeScript), React 19, Vanilla CSS, Supabase PostgreSQL + Auth, Vercel Fluid Compute (300s long-running AI routes)</li>
+              <li><strong>AI:</strong> Google <code>@google/genai</code> SDK (Gemini 4 Interactions, <code>gemini-decision-1</code> Decisions API, Deep Research Agent, Search Grounding)</li>
+              <li><strong>Outreach &amp; Comms:</strong> Gmail Compose deep-link + Rich HTML Logo Clipboard API, WhatsApp (<code>wa.me</code>), Phone (<code>tel:</code>), Contact Form auto-copy</li>
+              <li><strong>Scraping:</strong> SSRF-safe Cheerio HTML crawler, Meta Graph API v21, Apify v2, and Firecrawl v1</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Post-Showcase Conversion Band -->
+    <section class="lg-section">
+      <div class="lg-wrap">
+        <div class="lg-cta-band">
+          <div>
+            <h2>Want a custom AI lead generation &amp; CRM system like ACES Leads?</h2>
+            <p>We can tailor this entire architecture around your industry, service lines, scraping sources, AI model provider, and sales team—with full code and data ownership.</p>
+          </div>
+          <div class="lg-cta-band__actions">
+            <a class="btn btn--light btn--lg" href="/?solution=lead-generation-system#contact">Request a Custom Lead System</a>
+            <a class="btn btn--dark-outline btn--lg" href="https://leads.acesintelligence.xyz" target="_blank" rel="noopener">Visit Live Pilot (leads.acesintelligence.xyz) ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand-lockup brand-lockup--dark" href="/" aria-label="ACES INTELLIGENCE FOR BUSINESS">
+            <span class="brand-lockup__logo">
+              <aces-logo size="46" theme="dark" wordmark="show" animate="none" label="Aces Intelligence"></aces-logo>
+            </span>
+            <span class="brand-lockup__text">
+              <span class="brand-lockup__primary">ACES</span>
+              <span class="brand-lockup__secondary">INTELLIGENCE</span>
+            </span>
+            <span class="brand-lockup__divider" aria-hidden="true"></span>
+            <span class="brand-lockup__unit">BUSINESS</span>
+          </a>
+          <p>AI-powered operational software &amp; automation · Part of the ACES Intelligence product suite.</p>
+          <p style="margin-top:10px; font-size:13px; color:#9FB4D8;">
+            Partnerships: <a href="mailto:partners@acesintelligence.xyz" style="color:#DCE8FF; text-decoration:underline; text-underline-offset:3px;">partners@acesintelligence.xyz</a>
+            &nbsp;·&nbsp;
+            General: <a href="mailto:hello@acesintelligence.xyz" style="color:#DCE8FF; text-decoration:underline; text-underline-offset:3px;">hello@acesintelligence.xyz</a>
+          </p>
+        </div>
+
+        <div class="footer-cols">
+          <div>
+            <h3 class="footer-col-title">Business Solutions</h3>
+            <ul class="footer-col-list footer-col-list--two">
+              <li><a href="/lead-generation-system">ACES Leads — Lead Gen Pilot</a></li>
+              <li><a href="/social-media-automation">Social Media &amp; Lead Automation</a></li>
+              <li><a href="/sports-booking">Sports Booking System</a></li>
+              <li><a href="/salon-booking">Salon Booking System</a></li>
+              <li><a href="/retail-pos">Retail POS &amp; Inventory</a></li>
+              <li><a href="/payroll-system">Payroll System</a></li>
+              <li><a href="/wholesale-b2b">Wholesale &amp; B2B Website</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="footer-col-title">ACES Ecosystem</h3>
+            <ul class="footer-col-list">
+              <li><a href="https://acesintelligence.xyz">ACES Intelligence</a></li>
+              <li><a href="https://acesintelligence.xyz/ecosystem">ACES Ecosystem</a></li>
+              <li><a href="/">ACES Business</a></li>
+              <li><a href="https://leads.acesintelligence.xyz" target="_blank" rel="noopener">ACES Leads (Pilot)</a></li>
+              <li><a href="https://agents.acesintelligence.xyz">ACES Agents</a></li>
+              <li><a href="https://careers.acesintelligence.xyz">ACES Careers</a></li>
+              <li><a href="https://news.acesintelligence.xyz">ACES News</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 ACES Intelligence. All rights reserved.</span>
+        <span>Philippines · Working globally</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

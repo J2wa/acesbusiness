@@ -76,6 +76,17 @@
   /* ---------- 4. Interactive Hero Workflow Motion Switcher ---------- */
   const WORKFLOWS = [
     {
+      s1Label: 'Multi-Channel Discovery',
+      s1Text: 'AI Auto-Hunter, 5-tier scraper & 1,000-row CSV',
+      s2Label: 'ACES Leads · 15 Gemini Tools',
+      s2Text: 'Go/Skip Fit Check, Decision-1 scoring & Deal Coach',
+      s3Label: 'Outcome',
+      s3Text: '7-stage Kanban, 4-touch sequences & Partner contracts',
+      href: '/lead-generation-system',
+      cta: 'Explore ACES Leads Pilot',
+      external: false
+    },
+    {
       s1Label: 'Player Action',
       s1Text: 'Books Court 2 (6 PM) + 4 paddles',
       s2Label: 'Aces Intelligence',
@@ -400,7 +411,9 @@
       'monthly-growth': 'Monthly — Growth (₱9.9k–₱17.5k / $175–$300 per mo)',
       'monthly-custom': 'Monthly — Multi-channel (₱19.9k+ / $350+ per mo)',
     };
-    if (solutionSelect && (urlSolution === 'social-media-automation' || urlSolution === 'social' || budgetMap[urlBudget])) {
+    if (solutionSelect && (urlSolution === 'lead-generation-system' || urlSolution === 'aces-leads' || urlSolution === 'leads')) {
+      solutionSelect.value = 'Lead Generation & CRM System (ACES Leads Pilot)';
+    } else if (solutionSelect && (urlSolution === 'social-media-automation' || urlSolution === 'social' || budgetMap[urlBudget])) {
       solutionSelect.value = 'Social Media & Lead Automation';
     }
     syncAutomationFields();
