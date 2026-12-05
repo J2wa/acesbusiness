@@ -137,6 +137,50 @@ export async function handleBusinessInquiry(request, { env = process.env, send =
       console.error('Resend did not return an inquiry email ID.');
       return errorResponse(unavailable, 502);
     }
+
+    const leadsUrl = env.ACES_LEADS_WEBHOOK_URL?.trim();
+    const leadsSecret = env.ACES_INBOUND_LEAD_SECRET?.trim();
+    if (leadsUrl && leadsSecret) {
+      try {
+        const crmRes = await send(leadsUrl, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${leadsSecret}`,
+            'Content-Type': 'application/json',
+            'Idempotency-Key': `business-inquiry/${submissionId}`
+          },
+          signal: AbortSignal.timeout(6000),
+          body: JSON.stringify({
+            submissionId,
+            sourceSite: 'business.acesintelligence.xyz',
+            sourcePage: solution?.toLowerCase().includes('social') ? '/social-media-automation' : '/',
+            name,
+            email,
+            companyName: business,
+            industry,
+            region: timeZone,
+            serviceFocus: solution || requestedServices || 'Business Systems',
+            serviceLine: 'business_systems',
+            budgetRange,
+            facebookUrl: facebookPage,
+            instagramUrl: instagramProfile,
+            message: [problem, additionalRequirements].filter(Boolean).join('\n\n'),
+            metadata: {
+              requestedServices,
+              inquiryVolume,
+              currentTools,
+              timeZone
+            }
+          })
+        });
+        if (!crmRes.ok) {
+          console.warn('ACES Leads sync rejected business inquiry.', { status: crmRes.status });
+        }
+      } catch {
+        console.warn('ACES Leads sync failed for business inquiry.');
+      }
+    }
+
     return Response.json({ ok: true });
   } catch {
     console.error('Inquiry email request failed.');
