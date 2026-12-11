@@ -337,6 +337,31 @@ label.option {border-radius:9px}label.option:hover {border-color:var(--sky-edge)
 @media(min-width:761px){.outline{position:sticky;top:16px}}
 @media(max-width:560px){.food-chain ol{grid-template-columns:1fr;gap:9px}.food-chain li{display:grid;grid-template-columns:1.1fr 1.3fr .7fr;align-items:baseline;gap:6px}.food-chain li:not(:last-child)::after{content:none}.food-chain span{margin:0;text-align:right}}
 
+/* Movement follows navigation, feedback and the learner's actual progress. */
+.nav {position:sticky;top:0;z-index:3;background:var(--page)}
+.rail {position:relative}.rail a[aria-selected=true] {border-color:var(--clear)}
+.route-indicator {position:absolute;bottom:0;left:0;height:3px;border-radius:3px;background:var(--brand);pointer-events:none}
+:focus-visible {scroll-margin-block:70px}
+#lesson-content h2,.quiz-result h3 {scroll-margin-block-start:74px}
+.quiz-meter,.quiz-track {display:flex;align-items:center}.quiz-meter {gap:12px;margin:12px 0}.quiz-track {gap:4px}.quiz-track i {width:28px;height:5px;border-radius:4px;background:var(--track)}.quiz-track .filled {background:var(--brand)}.quiz-count,.follow-reason {font-size:12px;color:var(--muted)}
+.result-summary {border-radius:12px;padding:16px 18px}.result-summary .eyebrow {color:inherit}.result-summary h3 {margin:5px 0}.result-link {display:inline-block;margin-top:8px;font-weight:700}.roster-count {margin:-5px 0 9px}.follow-reason {display:block;font-size:11px;margin-top:4px}
+.energy-lab {background:var(--plate);color:var(--plate-ink);margin:18px 0;padding:18px;border-radius:12px}.energy-lab figcaption {font-size:18px;font-weight:700}.energy-lab .fine {color:inherit}
+.energy-levels {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-block:14px}.energy-levels button {text-align:left;display:grid;gap:3px;font-size:13px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;cursor:pointer}
+.energy-levels button[aria-pressed=true] {border-color:var(--plate-ink);box-shadow:inset 0 -3px var(--plate-ink)}.energy-levels small {color:var(--muted);font-size:10px}.energy-levels span {font-size:11px;font-family:var(--mono)}
+.energy-note {border-top:1px solid var(--plate-ink);padding-top:10px;font-size:13px;min-height:3.5em}
+@media(min-width:761px){.outline{top:62px}}
+@media(max-width:560px){.energy-levels{grid-template-columns:repeat(2,minmax(0,1fr))}.energy-levels button{min-height:52px}}
+@keyframes workspace-enter {from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes gained {from{transform:scaleX(var(--starting-scale))}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:no-preference) {
+  .route-indicator {transition:transform 230ms cubic-bezier(.22,1,.36,1),width 180ms ease}
+  main[data-effect=route]>:first-child,main[data-effect=lesson] #lesson-content,main[data-effect=result] .result-summary,main[data-effect=class] .metrics,main[data-effect=filter] .roster tbody {animation:workspace-enter 220ms ease-out}
+  .progress-gain {transform-origin:left;animation:gained 620ms cubic-bezier(.22,1,.36,1)}
+  .btn,.energy-levels button,.option,.quiz-track i {transition:transform 140ms ease,background-color 140ms ease,border-color 140ms ease,box-shadow 140ms ease}
+  .btn:active,.energy-levels button:active {transform:scale(.98)}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.btn:hover,.energy-levels button:hover {transform:translateY(-1px)}}
+
 </style>
 </head>
 <body>
@@ -348,6 +373,7 @@ label.option {border-radius:9px}label.option:hover {border-color:var(--sky-edge)
 </div></header>
 <div class="wrap school-bar"><div><p class="eyebrow">LMS pilot · schools and colleges</p><p class="school-name">Hiraya Academy <em>and College</em></p></div><p class="school-location">Metro Manila<span>Fictional school, names and figures</span></p></div>
 <nav class="nav" aria-label="LMS pilot views"><div class="wrap rail" role="tablist" aria-label="School workspace">
+<span class="route-indicator" aria-hidden="true"></span>
 <a role="tab" href="#student" id="tab-student" aria-controls="main">Student</a>
 <a role="tab" href="#course" id="tab-course" aria-controls="main">Course player</a>
 <a role="tab" href="#teacher" id="tab-teacher" aria-controls="main">Teacher dashboard</a>
@@ -682,10 +708,14 @@ let followOnly = false;
 let lesson = score(progress.answers)>=2 ? 4 : 3;
 let reviewing = Boolean(progress.answers);
 let graphObserver;
+let draftAnswers = [null,null,null];
+let energyLevel = 0;
+
 const passed = () => score(progress.answers)>=2;
 const science = () => 3 + Number(passed()) + Number(progress.submitted);
 const counts = () => [science(),4,0,1];
 const completed = () => total(counts());
+let lastStudentTotal = completed();
 function quizAverage() {
   // Ana starts with four quizzes averaging 80%. Count the passing attempt once.
   return passed() ? Math.round((4*80 + score(progress.answers)*100/3)/5) : 80;
@@ -788,17 +818,33 @@ function outline() {
 function quiz() {
   if((reviewing || passed()) && progress.answers) {
     const result=score(progress.answers);
-    return `<section class="stack"><p class="eyebrow">Knowledge check · result</p><h3>${passed()?'Passed':'Try again'} · ${result} of 3 correct</h3>
+    return `<section class="stack quiz-result"><div class="result-summary ${passed()?'success':'warning'}"><p class="eyebrow">Knowledge check · result</p><h3>${passed()?'Passed':'Try again'} · ${result} of 3 correct</h3>
+    <p>${passed()?'Energy transfer is complete. Ana has finished '+completed()+' of 16 lessons.':'Two correct answers complete this lesson. Review your answers below.'}</p>
+    ${passed()?'<a class="result-link" href="#student">View my progress →</a>':''}</div>
     ${questions.map((q,i)=>{const answer=progress.answers[i],correct=answer===q.correct;
       return `<div class="feedback ${correct?'success':'error'}"><strong>${i+1}. ${correct?'Correct':'Incorrect'} · ${q.q}</strong><p>Your answer: ${q.choices[answer]}.${correct?'':' Correct answer: '+q.choices[q.correct]+'.'}</p><p>${q.why}</p></div>`;}).join('')}
     ${passed()?'<button class="btn" data-lesson="4">Next lesson →</button>':'<button class="btn" data-retry>Try again</button>'}</section>`;
   }
-  return `<form id="quiz"><p class="eyebrow">Knowledge check</p><h3>Energy transfer quiz</h3><p class="sub">Answer all three questions. Two correct answers complete this lesson.</p>
-  ${questions.map((q,i)=>`<fieldset><legend>${i+1}. ${q.q}</legend>${q.choices.map((c,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}" required>${c}</label>`).join('')}</fieldset>`).join('')}<button class="btn" type="submit">Submit answers</button></form>`;
+  return `<form id="quiz"><p class="eyebrow">Knowledge check</p><h3>Energy transfer quiz</h3><div class="quiz-meter"><span class="quiz-track" aria-hidden="true"><i></i><i></i><i></i></span><span class="quiz-count" role="status"></span></div><p class="sub">Answer all three questions. Two correct answers complete this lesson.</p>
+  ${questions.map((q,i)=>`<fieldset><legend>${i+1}. ${q.q}</legend>${q.choices.map((c,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}" ${draftAnswers[i]===j?'checked':''} required>${c}</label>`).join('')}</fieldset>`).join('')}<button class="btn" type="submit">Submit answers</button></form>`;
 }
+const chainLevels = [
+  ['Grass','Producer','1,000','Grass captures sunlight. In this example, 1,000 kJ are stored at the producer level.'],
+  ['Grasshopper','Primary consumer','100','The grasshopper eats grass. About 100 kJ of the original 1,000 kJ are available at this level.'],
+  ['Frog','Secondary consumer','10','The frog eats the grasshopper. About 10 kJ of the 100 kJ at the previous level are available here.'],
+  ['Snake','Tertiary consumer','1','The snake eats the frog. About 1 kJ of the 10 kJ at the previous level is available here.']
+];
 function foodChain(showEnergy) {
-  const organisms=[['Grass','Producer','1,000'],['Grasshopper','Primary consumer','100'],['Frog','Secondary consumer','10'],['Snake','Tertiary consumer','1']];
-  return `<figure class="food-chain"><figcaption>${showEnergy?'Energy available at each level':'Garden food chain'}</figcaption><ol>${organisms.map(([name,role,kj])=>`<li><strong>${name}</strong><small>${role}</small>${showEnergy?`<span>${kj} kJ</span>`:''}</li>`).join('')}</ol>${showEnergy?'<p>Illustrative amounts using the 10% estimate.</p>':''}</figure>`;
+  if(!showEnergy) return '<figure class="food-chain"><figcaption>Garden food chain</figcaption><ol>'+chainLevels.map(([name,role])=>`<li><strong>${name}</strong><small>${role}</small></li>`).join('')+'</ol></figure>';
+  return `<figure class="energy-lab"><figcaption>Trace the energy transfer</figcaption><p class="fine">Choose a feeding level to follow the energy through this example.</p>
+    <div class="energy-levels" role="group" aria-label="Feeding levels">${chainLevels.map(([name,role,kj],i)=>`<button data-energy="${i}" aria-pressed="${energyLevel===i}"><small>${role}</small><strong>${name}</strong><span>${kj} kJ</span></button>`).join('')}</div>
+    <p class="energy-note" role="status">${chainLevels[energyLevel][3]}</p></figure>`;
+}
+function refreshQuizMeter() {
+  const form=main.querySelector('#quiz');
+  if(!form) return;
+  form.querySelectorAll('.quiz-track i').forEach((segment,i)=>segment.classList.toggle('filled',draftAnswers[i]!==null));
+  form.querySelector('.quiz-count').textContent=draftAnswers.filter(value=>value!==null).length+' of 3 answered';
 }
 function player() {
   const item=lessons[lesson];
@@ -830,8 +876,8 @@ function teacher() {
     <div class="bars">${section.courses.map((c,i)=>{const n=total(students.map(s=>s.byCourse[i])),max=limits[i]*students.length;
        return `<div><div class="progress-text"><span class="chartname">${c}</span><span>${n} / ${max}</span></div>${bar(n,max,c+' class completions')}</div>`;}).join('')}</div></section>
     <section class="section"><div class="section-title spread"><div><h2>Class roster</h2><p class="sub">Follow up after 5 or more days of inactivity, or below 30% lesson completion.</p></div><button class="btn alt follow-toggle" data-follow aria-pressed="${followOnly}">Follow-up only</button></div>
-    <div class="scroll-table" role="region" aria-label="Student progress table, scroll horizontally on small screens" tabindex="0"><table class="roster"><thead><tr>${['Name','Section','Progress','Quiz average','Last active','Status'].map(v=>`<th scope="col">${v}</th>`).join('')}</tr></thead><tbody>
-    ${roster.map(s=>`<tr><td>${s.name}</td><td>${section.name}</td><td><div class="progress-text"><span>${s.done} of 16</span><strong>${percent(s.done,16)}%</strong></div>${bar(s.done,16,s.name+' progress')}</td><td>${s.average}%</td><td>${s.days===0?'Today':s.days===1?'Yesterday':s.days+' days ago'}</td><td>${s.follow?pill('Needs follow-up','warning'):s.done===16?pill('Completed','success'):pill('On track','info')}</td></tr>`).join('')}</tbody></table></div></section>`;
+    <p class="roster-count fine" role="status">${followOnly?roster.length+' students need follow-up':'Showing all '+roster.length+' students'}</p><div class="scroll-table" role="region" aria-label="Student progress table, scroll horizontally on small screens" tabindex="0"><table class="roster"><thead><tr>${['Name','Section','Progress','Quiz average','Last active','Status'].map(v=>`<th scope="col">${v}</th>`).join('')}</tr></thead><tbody>
+    ${roster.map(s=>`<tr><td>${s.name}</td><td>${section.name}</td><td><div class="progress-text"><span>${s.done} of 16</span><strong>${percent(s.done,16)}%</strong></div>${bar(s.done,16,s.name+' progress')}</td><td>${s.average}%</td><td>${s.days===0?'Today':s.days===1?'Yesterday':s.days+' days ago'}</td><td>${s.follow?pill('Needs follow-up','warning'):s.done===16?pill('Completed','success'):pill('On track','info')}${s.follow?`<small class="follow-reason">${[s.days>=5?s.days+' days inactive':'',s.done/16<.30?'Below 30% complete':''].filter(Boolean).join(' · ')}</small>`:''}</td></tr>`).join('')}</tbody></table></div></section>`;
 }
 function metric([n,label]) {return `<div class="metric"><strong class="kpi-value">${n}</strong><span>${label}</span></div>`;}
 function list(title,items) {return `<section class="panel"><h2>${title}</h2><ul class="plain">${items.map(t=>`<li>${t}</li>`).join('')}</ul></section>`;}
@@ -862,7 +908,14 @@ function currentView() {
   const name=location.hash.slice(1);
   return Object.hasOwn(views,name)?name:'student';
 }
-function render() {
+function alignIndicator() {
+  const tab=nav.querySelector('[aria-selected=true]');
+  if(!tab) return;
+  const indicator=nav.querySelector('.route-indicator');
+  indicator.style.width=tab.offsetWidth+'px';
+  indicator.style.transform='translateX('+tab.offsetLeft+'px)';
+}
+function render(effect='') {
   graphObserver?.disconnect();
   const view=currentView();
   nav.querySelectorAll('[role=tab]').forEach(tab=>{
@@ -872,6 +925,15 @@ function render() {
   });
   main.setAttribute('aria-labelledby','tab-'+view);
   main.innerHTML=views[view]();
+  main.dataset.effect=effect;
+  alignIndicator();
+  refreshQuizMeter();
+  if(view==='student' && completed()!==lastStudentTotal) {
+    const fill=main.querySelector('.progress-card .progress i');
+    fill.style.setProperty('--starting-scale',lastStudentTotal/completed());
+    fill.classList.add('progress-gain');
+    lastStudentTotal=completed();
+  }
   campus();
   botanicalPlate();
 }
@@ -882,7 +944,7 @@ function lessonFocus() {
     title.scrollIntoView({block:'start'});
 }
 function routeChange() {
-  render();
+  render('route');
   if(!nav.contains(document.activeElement)) main.focus({preventScroll:true});
   window.scrollTo(0,0);
 }
@@ -897,22 +959,36 @@ document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();
 main.addEventListener('click',e=>{
   const target=e.target.closest('button,a');
   if(!target) return;
+  if(target.hasAttribute('data-energy')) {
+    energyLevel=Number(target.dataset.energy);
+    const lab=target.closest('.energy-lab');
+    lab.querySelectorAll('button').forEach((button,i)=>button.setAttribute('aria-pressed',String(i===energyLevel)));
+    const note=lab.querySelector('.energy-note');
+    note.textContent=chainLevels[energyLevel][3];
+    return;
+  }
   if(target.hasAttribute('data-resume')) {lesson=passed()?4:3;return;}
   if(target.hasAttribute('data-follow')) {
-    followOnly=!followOnly;render();main.querySelector('[data-follow]').focus({preventScroll:true});return;
+    followOnly=!followOnly;render('filter');main.querySelector('[data-follow]').focus({preventScroll:true});return;
   }
   if(target.hasAttribute('data-class')) {
     followOnly=false;
-    activeClass=Number(target.dataset.class);render();main.querySelector('[data-class][aria-pressed=true]').focus({preventScroll:true});return;
+    activeClass=Number(target.dataset.class);render('class');main.querySelector('[data-class][aria-pressed=true]').focus({preventScroll:true});return;
   }
-  if(target.hasAttribute('data-lesson')) {lesson=Number(target.dataset.lesson);render();lessonFocus();return;}
+  if(target.hasAttribute('data-lesson')) {lesson=Number(target.dataset.lesson);render('lesson');lessonFocus();return;}
   if(target.hasAttribute('data-retry')) {
-    reviewing=false;render();main.querySelector('input').focus();return;
+    reviewing=false;draftAnswers=[null,null,null];render('lesson');main.querySelector('input').focus();return;
   }
   if(target.hasAttribute('data-submit-task') && passed()) {
     progress.submitted=true;save();render();lessonFocus();
     document.querySelector('#announcement').textContent='Report submitted. Science 9 is complete.';
   }
+});
+main.addEventListener('change',e=>{
+  if(!e.target.matches('#quiz input[type=radio]')) return;
+  const question=Number(e.target.name.slice(1));
+  draftAnswers[question]=Number(e.target.value);
+  refreshQuizMeter();
 });
 main.addEventListener('submit',e=>{
   if(e.target.id!=='quiz') return;
@@ -921,7 +997,7 @@ main.addEventListener('submit',e=>{
   const data=new FormData(e.target);
   const answers=questions.map((q,i)=>data.get('q'+i));
   if(answers.some(a=>a===null)) return;
-  progress.answers=answers.map(Number);reviewing=true;save();render();
+  progress.answers=answers.map(Number);reviewing=true;save();render('result');
   const result=main.querySelector('#lesson-content h3');result.tabIndex=-1;result.focus();
   document.querySelector('#announcement').textContent=passed()?'Lesson complete. Student and teacher progress updated.':'Review the answers, then try again.';
 });
@@ -930,6 +1006,8 @@ window.addEventListener('storage',e=>{
   progress=loadProgress();reviewing=Boolean(progress.answers);render();
 });
 window.addEventListener('hashchange',routeChange);
+window.addEventListener('resize',alignIndicator);
+if(document.fonts) document.fonts.ready.then(alignIndicator);
 window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{graphObserver?.disconnect();campus();botanicalPlate();});
 if(!Object.hasOwn(views,location.hash.slice(1))) history.replaceState(null,'','#student');
 render();
