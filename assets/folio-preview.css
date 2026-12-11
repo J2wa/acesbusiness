@@ -1,0 +1,29 @@
+.sample-card__media.folio-preview {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 28% 20%, #edddb9, #baa075);
+}
+.folio-cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 34%;
+  height: 79%;
+  padding: 4% 3% 4% 4%;
+  color: #f7eac5;
+  background: linear-gradient(90deg, #17382d, #32594b 6%, #244d40 9%);
+  border-radius: 2px 4px 3px 2px;
+  box-shadow: 2px 2px #e2d8be, 4px 4px #ad9a70, 6px 6px #e8dec5, 12px 14px 16px #42321c55;
+  transform: rotate(9deg);
+}
+.folio-cover span {
+  font: 600 .55rem/1.4 Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  border-bottom: 1px solid currentColor;
+}
+.folio-cover strong {
+  font: italic clamp(1.3rem, 2.3vw, 2.6rem)/.93 Georgia, serif;
+  letter-spacing: -.05em;
+}
+.folio-cover i { font: italic .65rem Georgia, serif; }
