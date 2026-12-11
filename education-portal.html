@@ -960,7 +960,7 @@ function admin() {
       [group.filter(s=>s.days<5).length,'Active learners','Active in the past 5 days'],
       [percent(done,group.length*16)+'%','Assigned lessons complete',done+' of '+group.length*16+' student lessons'],
       [group.filter(s=>s.follow).length,'Need follow-up','Inactive 5+ days or below 30%'],
-      [attempted.length?checked+' / '+attempted.length:'—','Energy transfer passes',attempted.length?(attempted.length-checked)+' attempts to review':'No attempts in this scope']
+      [attempted.length?checked+' / '+attempted.length:'—','Energy transfer passes',attempted.length?(attempted.length-checked)+' to review':'No attempts in this scope']
     ].map(([n,l,d])=>`<div class="metric"><strong class="kpi-value">${n}</strong><span>${l}</span><small>${d}</small></div>`).join('')}</div>
     <section class="section"><div class="section-title spread"><div><h2>Learner status</h2><p class="sub">Select a learner to inspect subject progress and the Science 9 check.</p></div><label class="ops-scope">Show ${select('attention',[['all','All learners'],['follow','Needs follow-up'],['review','Assessment review']])}</label></div>
     <p class="fine roster-count" role="status">${visible.length} of ${group.length} learners</p>
