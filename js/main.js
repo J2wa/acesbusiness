@@ -151,6 +151,17 @@
       href: 'https://agents.acesintelligence.xyz',
       cta: 'Explore Hire Your AI Employees',
       external: true
+    },
+    {
+      s1Label: 'Instructor',
+      s1Text: 'Publish a course with a lesson and knowledge check',
+      s2Label: 'Learner',
+      s2Text: 'Enroll, study the lesson and submit answers',
+      s3Label: 'Course report',
+      s3Text: 'Review completion and quiz results',
+      href: '/education-portal',
+      cta: 'Try the Education Portal',
+      external: false
     }
   ];
 
@@ -413,6 +424,8 @@
     };
     if (solutionSelect && (urlSolution === 'lead-generation-system' || urlSolution === 'aces-leads' || urlSolution === 'leads')) {
       solutionSelect.value = 'Lead Generation & CRM System (ACES Leads Pilot)';
+    } else if (solutionSelect && urlSolution === 'education-portal') {
+      solutionSelect.value = 'Education Portal & LMS';
     } else if (solutionSelect && (urlSolution === 'social-media-automation' || urlSolution === 'social' || budgetMap[urlBudget])) {
       solutionSelect.value = 'Social Media & Lead Automation';
     }
