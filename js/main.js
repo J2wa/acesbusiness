@@ -153,12 +153,12 @@
       external: true
     },
     {
-      s1Label: 'Instructor',
-      s1Text: 'Publish a course with a lesson and knowledge check',
-      s2Label: 'Learner',
-      s2Text: 'Enroll, study the lesson and submit answers',
-      s3Label: 'Course report',
-      s3Text: 'Review completion and quiz results',
+      s1Label: 'Student workspace',
+      s1Text: 'Resume Science 9 in Grade 9 Narra',
+      s2Label: 'Energy transfer quiz',
+      s2Text: 'Answer two of three questions correctly to pass',
+      s3Label: 'Teacher dashboard',
+      s3Text: 'See updated progress and who needs follow-up',
       href: '/education-portal',
       cta: 'Try the Education Portal',
       external: false
