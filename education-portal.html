@@ -354,13 +354,65 @@ label.option {border-radius:9px}label.option:hover {border-color:var(--sky-edge)
 @keyframes workspace-enter {from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:none}}
 @keyframes gained {from{transform:scaleX(var(--starting-scale))}to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:no-preference) {
-  .route-indicator {transition:transform 230ms cubic-bezier(.22,1,.36,1),width 180ms ease}
-  main[data-effect=route]>:first-child,main[data-effect=lesson] #lesson-content,main[data-effect=result] .result-summary,main[data-effect=class] .metrics,main[data-effect=filter] .roster tbody {animation:workspace-enter 220ms ease-out}
-  .progress-gain {transform-origin:left;animation:gained 620ms cubic-bezier(.22,1,.36,1)}
-  .btn,.energy-levels button,.option,.quiz-track i {transition:transform 140ms ease,background-color 140ms ease,border-color 140ms ease,box-shadow 140ms ease}
+  .route-indicator {transition:transform var(--motion-enter) var(--ease-enter),width var(--motion-enter) var(--ease-enter)}
+  main[data-effect=route]>:first-child,main[data-effect=lesson] #lesson-content,main[data-effect=result] .result-summary,main[data-effect=class] .metrics,main[data-effect=filter] .roster tbody {animation:workspace-enter var(--motion-enter) var(--ease-enter)}
+  .progress-gain {transform-origin:left;animation:gained var(--motion-progress) var(--ease-enter)}
+  .btn,.energy-levels button,.option,.quiz-track i {transition:transform var(--motion-press) var(--ease-micro),background-color var(--motion-press) var(--ease-micro),border-color var(--motion-press) var(--ease-micro),box-shadow var(--motion-press) var(--ease-micro)}
   .btn:active,.energy-levels button:active {transform:scale(.98)}
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.btn:hover,.energy-levels button:hover {transform:translateY(-1px)}}
+
+/* Workspace structure and the client-side learner inspector. */
+:root {
+  --motion-press:120ms; --motion-exit:150ms; --motion-enter:220ms;
+  --motion-expand:260ms; --motion-progress:480ms; --motion-stagger:32ms;
+  --ease-enter:cubic-bezier(.22,1,.36,1); --ease-exit:cubic-bezier(.4,0,1,1);
+  --ease-micro:cubic-bezier(.2,.7,.3,1); --scrim:rgba(10,20,48,.44);
+}
+[hidden] {display:none!important}
+.workspace-choice {display:flex;align-items:center;gap:18px}
+.role-switch {display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px}
+.role-switch a {padding:7px 11px;border-radius:999px;font-size:12px;text-decoration:none;font-weight:700;color:var(--muted);white-space:nowrap}
+.role-switch a[aria-current] {background:var(--primary);color:var(--on-primary)}
+.summary {grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr)}
+.syllabus {margin-top:16px;padding:0;overflow:hidden}
+.syllabus-toggle {width:100%;background:var(--surface);color:var(--ink);border:0;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;text-align:left}
+.syllabus-toggle strong,.syllabus-toggle small {display:block}.syllabus-toggle small {color:var(--muted);margin-top:2px}
+.syllabus-toggle:focus-visible {outline-offset:-4px}.chevron {font-size:22px;color:var(--brand)}
+.syllabus-toggle[aria-expanded=true] .chevron {transform:rotate(180deg)}
+.syllabus-grid {display:grid;grid-template-rows:1fr}.syllabus-grid[inert] {grid-template-rows:0fr;visibility:hidden}
+.syllabus-grid>div {min-height:0;overflow:hidden}.syllabus-grid ol {margin:0;padding:0 20px 14px;list-style:none;counter-reset:syllabus}
+.syllabus-grid li {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;border-top:1px solid var(--line);padding:8px 0;counter-increment:syllabus}
+.syllabus-grid li:before {content:counter(syllabus,decimal-leading-zero);font:11px var(--mono);color:var(--muted)}
+.syllabus-grid a,.inspect {font-weight:700;color:var(--brand);text-underline-offset:3px}
+.ops-scope {display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}.ops-scope select {padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.ops-metrics {margin-top:14px}.ops-metrics small,.detail-stats span {display:block;color:var(--muted);font-size:12px;margin-top:5px}
+.inspect {background:none;border:0;padding:4px 0;cursor:pointer;font-size:inherit;text-decoration:underline;text-align:left}
+#learner-detail {position:fixed;inset:0 0 0 auto;width:min(460px,100%);height:100%;max-width:100%;max-height:100%;margin:0;padding:20px 24px;border:0;border-left:1px solid var(--line);color:var(--ink);background:var(--surface);overflow:auto}
+#learner-detail::backdrop {background:var(--scrim)}body:has(#learner-detail[open]) {overflow:hidden}
+.drawer-controls {display:flex;justify-content:flex-end}.drawer-body h2 {margin:8px 0}.drawer-body h3 {margin:24px 0 12px}.detail-stats {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.detail-stats>div {border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--page)}.detail-stats strong {font-size:23px}
+@keyframes drawer-in {from{transform:translateX(28px);opacity:0}to{transform:none;opacity:1}}
+@keyframes drawer-out {to{transform:translateX(28px);opacity:0}}
+@keyframes backdrop-in {from{opacity:0}to{opacity:1}}
+@keyframes mark-complete {from{transform:scale(.78);opacity:.5}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:no-preference) {
+  #learner-detail[open] {animation:drawer-in var(--motion-enter) var(--ease-enter)}
+  #learner-detail[open]::backdrop {animation:backdrop-in var(--motion-enter) var(--ease-enter)}
+  #learner-detail.leaving {animation:drawer-out var(--motion-exit) var(--ease-exit) forwards}
+  #learner-detail.leaving::backdrop {animation:backdrop-in var(--motion-exit) var(--ease-exit) reverse forwards}
+  .syllabus-grid {transition:grid-template-rows var(--motion-expand) var(--ease-enter),visibility 0s}
+  .syllabus-grid[inert] {transition-delay:0s,var(--motion-expand)}
+  .chevron,.resume {transition:transform var(--motion-press) var(--ease-micro)}
+  main[data-effect=result] [aria-current=step] .marker.done,
+  main[data-effect=submitted] .pill.success {animation:mark-complete var(--motion-enter) var(--ease-enter)}
+  main[data-effect=route] .ops-metrics .metric {animation:workspace-enter var(--motion-enter) var(--ease-enter) backwards}
+  main[data-effect=route] .ops-metrics .metric:nth-child(2) {animation-delay:var(--motion-stagger)}
+  main[data-effect=route] .ops-metrics .metric:nth-child(3) {animation-delay:calc(2 * var(--motion-stagger))}
+  main[data-effect=route] .ops-metrics .metric:nth-child(4) {animation-delay:calc(3 * var(--motion-stagger))}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.resume:hover{transform:translateY(-2px)}}
+@media(max-width:760px){.workspace-choice{align-items:flex-end;flex-direction:column;gap:6px}.ops-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.summary{grid-template-columns:1fr}.workspace-choice{align-items:flex-start;gap:8px}.school-bar{gap:6px}.syllabus-grid ol{padding-inline:12px}.syllabus-grid li{font-size:13px}}
 
 </style>
 </head>
@@ -371,15 +423,17 @@ label.option {border-radius:9px}label.option:hover {border-color:var(--sky-edge)
 <a class="lockup" href="https://business.acesintelligence.xyz/" aria-label="ACES Intelligence for Business home"><aces-logo size="50" theme="auto" wordmark="show" track="off" animate="none" aria-hidden="true"></aces-logo><span class="lockup-name">ACES<small>INTELLIGENCE</small></span><span class="lockup-unit">Business</span></a>
 <nav class="portfolio-links" aria-label="Business portfolio"><a class="portfolio-back" href="https://business.acesintelligence.xyz/#samples">All solutions</a><a class="btn" href="https://business.acesintelligence.xyz/?solution=education-portal#contact">Discuss my project</a></nav>
 </div></header>
-<div class="wrap school-bar"><div><p class="eyebrow">LMS pilot · schools and colleges</p><p class="school-name">Hiraya Academy <em>and College</em></p></div><p class="school-location">Metro Manila<span>Fictional school, names and figures</span></p></div>
+<div class="wrap school-bar"><div><p class="eyebrow">LMS pilot · schools and colleges</p><p class="school-name">Hiraya Academy <em>and College</em></p></div><div class="workspace-choice"><p class="school-location">Metro Manila<span>Fictional school, names and figures</span></p><nav class="role-switch" aria-label="Preview workspace"><a data-role="student" href="#student">Student view</a><a data-role="admin" href="#admin">Admin view</a></nav></div></div>
 <nav class="nav" aria-label="LMS pilot views"><div class="wrap rail" role="tablist" aria-label="School workspace">
 <span class="route-indicator" aria-hidden="true"></span>
-<a role="tab" href="#student" id="tab-student" aria-controls="main">Student</a>
+<a role="tab" href="#student" id="tab-student" aria-controls="main">My learning</a>
 <a role="tab" href="#course" id="tab-course" aria-controls="main">Course player</a>
+<a role="tab" href="#admin" id="tab-admin" aria-controls="main">Pilot overview</a>
 <a role="tab" href="#teacher" id="tab-teacher" aria-controls="main">Teacher dashboard</a>
 <a role="tab" href="#pilot" id="tab-pilot" aria-controls="main">Pilot plan</a>
 </div></nav>
 <main class="wrap" id="main" role="tabpanel" tabindex="-1"><noscript>Enable JavaScript to try the student, course, teacher and pilot views.</noscript></main>
+<dialog id="learner-detail" aria-labelledby="detail-heading"><div class="drawer-controls"><button class="btn alt" data-close>Close</button></div><div class="drawer-body"></div></dialog>
 <p id="announcement" class="sr" role="status"></p>
 <p class="wrap" id="storage-note" hidden>Progress will last for this visit. Browser storage is unavailable.</p>
 <footer><div class="wrap foot"><span>This school, its people and all pilot figures are fictional.</span><a href="https://business.acesintelligence.xyz/?solution=education-portal#contact">Discuss a school pilot <span aria-hidden="true">↗</span></a></div></footer>
@@ -703,6 +757,7 @@ function score(answers) {
   return answers ? answers.filter((v,i)=>v===questions[i].correct).length : 0;
 }
 let progress = loadProgress();
+let syllabusOpen = false;
 let activeClass = 0;
 let followOnly = false;
 let lesson = score(progress.answers)>=2 ? 4 : 3;
@@ -738,8 +793,8 @@ function student() {
     <div><div class="progress-text"><span>${counts()[i]} of ${limits[i]} lessons</span></div>${bar(counts()[i],limits[i],name+' lessons')}</div>
     ${pill(labels[i],types[i])}${i===0?'<a class="btn alt" href="#course" data-resume>Open</a>':'<span class="fullbuild">Full build</span>'}</div>`).join('');
   return `<section class="hero"><div class="hero-copy"><p class="eyebrow">Student workspace · Junior high</p><h1>Magandang araw, <em>Ana</em></h1><p>Grade 9 Narra <span aria-hidden="true">·</span> Ms. Lara Villanueva</p></div><div class="campus" aria-hidden="true"><canvas></canvas></div></section>
-  <div class="summary"><section class="panel progress-card stack"><h2 class="eyebrow">Overall progress</h2><div class="spread"><p class="big">${done}<span class="unit"> of 16 lessons</span></p><strong class="pct gauge" style="--angle:${done/16*360}deg"><span>${percent(done,16)}%</span></strong></div>${bar(done,16,'Overall lesson completion')}<p class="fine">Across your four subjects</p></section>
-  <section class="panel resume"><div class="resume-content"><p class="eyebrow">${progress.submitted?'Completed course':'Continue where you left off'}</p><h2>${lessons[next].title}</h2><p class="sub">Science 9 · Unit 2 · Lesson ${next+1} of 5</p><div class="actions"><a class="btn" href="#course" data-resume>${progress.submitted?'Review Science 9':'Continue lesson'} <span aria-hidden="true">→</span></a></div></div><div class="specimen" aria-hidden="true"><canvas></canvas></div></section></div>
+  <div class="summary"><section class="panel resume"><div class="resume-content"><p class="eyebrow">${progress.submitted?'Completed course':'Continue where you left off'}</p><h2>${lessons[next].title}</h2><p class="sub">Science 9 · Unit 2 · Lesson ${next+1} of 5</p><div class="actions"><a class="btn" href="#course" data-resume>${progress.submitted?'Review Science 9':'Continue lesson'} <span aria-hidden="true">→</span></a></div></div><div class="specimen" aria-hidden="true"><canvas></canvas></div></section><section class="panel progress-card stack"><h2 class="eyebrow">Overall progress</h2><div class="spread"><p class="big">${done}<span class="unit"> of 16 lessons</span></p><strong class="pct gauge" style="--angle:${done/16*360}deg"><span>${percent(done,16)}%</span></strong></div>${bar(done,16,'Overall lesson completion')}<p class="fine">Across your four subjects</p></section></div>
+  <section class="syllabus panel"><button class="syllabus-toggle" aria-controls="student-syllabus" aria-expanded="${syllabusOpen}"><span><strong>Science 9 syllabus</strong><small>Unit 2 · Energy in ecosystems</small></span><span class="chevron" aria-hidden="true">⌄</span></button><div class="syllabus-grid" id="student-syllabus" ${syllabusOpen?'':'inert'}><div><ol>${lessons.map((item,i)=>`<li><a href="#course" data-jump="${i}">${item.title}</a><span class="fine">${i<science()?'Completed':i===next?'Current':'Upcoming'}</span></li>`).join('')}</ol></div></div></section>
   <section class="section"><div class="section-title spread"><h2>Your subjects</h2><span class="fine">Grade 9 Narra</span></div><div class="ledger">${rows}</div></section>`;
 }
 // A campus elevation drawn for the fictional school. The canvas is decorative.
@@ -858,12 +913,87 @@ function player() {
     ${lesson===2 || lesson===3 ? foodChain(lesson===3) : ''}
     <p class="copy">${item.activity}</p><hr class="rule">${action}</article></div>`;
 }
+const adminFilters = {section:'all', attention:'all'};
+const drawer = document.querySelector('#learner-detail');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const allLearners = () => sections.flatMap((_,index)=>classLearners(index));
+let inspectedId = null;
+
+// The Science 9 check belongs only to the junior-high section. These demo
+// attempts are separate from the learners’ averages across earlier quizzes.
+const sampleScores = [null,3,null,1,2,null];
+function classLearners(sectionIndex) {
+  return sections[sectionIndex].students.map(([name,baseline,average,days],index)=>{
+    const ana=sectionIndex===0 && index===0;
+    const byCourse=ana?counts():baseline;
+    const done=total(byCourse);
+    const reasons=[];
+    if(days>=5) reasons.push(days+' days inactive');
+    if(done/16<.30) reasons.push('Below 30% complete');
+    let attempt=null;
+    if(sectionIndex===0) attempt=ana?(progress.answers?score(progress.answers):null):sampleScores[index];
+    return {id:sectionIndex+'-'+index,sectionIndex,name,byCourse,done,days,
+      average:ana?quizAverage():average,attempt,reasons,follow:reasons.length>0};
+  });
+}
+function assessmentLabel(s) {
+  if(s.sectionIndex!==0) return 'Outside this course';
+  if(s.attempt===null) return 'Not attempted';
+  return (s.attempt>=2?'Passed':'Review')+' · '+s.attempt+'/3';
+}
+function admin() {
+  const all=allLearners();
+  const group=all.filter(s=>adminFilters.section==='all'||s.sectionIndex===Number(adminFilters.section));
+  const visible=group.filter(s=>adminFilters.attention==='all' ||
+    (adminFilters.attention==='follow'?s.follow:s.attempt!==null && s.attempt<2));
+  const attempted=group.filter(s=>s.attempt!==null);
+  const checked=attempted.filter(s=>s.attempt>=2).length;
+  const done=total(group.map(s=>s.done));
+  const scope=adminFilters.section==='all'?'Both sections':sections[Number(adminFilters.section)].name;
+  function select(name,options) {
+    return '<select id="ops-'+name+'" data-ops="'+name+'">'+options.map(([v,s])=>
+      '<option value="'+v+'" '+(adminFilters[name]===v?'selected':'')+'>'+s+'</option>').join('')+'</select>';
+  }
+  return heading('Admin view · '+scope,'Pilot overview','<p class="sub">Monitor lesson completion, assessment results and learners who need a check-in.</p>')+
+    `<div class="ops-scope"><label for="ops-section">Reporting scope</label>${select('section',[['all','Both sections'],...sections.map((s,i)=>[String(i),s.name])])}</div>
+    <div class="metrics ops-metrics">${[
+      [group.filter(s=>s.days<5).length,'Active learners','Active in the past 5 days'],
+      [percent(done,group.length*16)+'%','Assigned lessons complete',done+' of '+group.length*16+' student lessons'],
+      [group.filter(s=>s.follow).length,'Need follow-up','Inactive 5+ days or below 30%'],
+      [attempted.length?checked+' / '+attempted.length:'—','Energy transfer passes',attempted.length?(attempted.length-checked)+' to review':'No attempts in this scope']
+    ].map(([n,l,d])=>`<div class="metric"><strong class="kpi-value">${n}</strong><span>${l}</span><small>${d}</small></div>`).join('')}</div>
+    <section class="section"><div class="section-title spread"><div><h2>Learner status</h2><p class="sub">Select a learner to inspect subject progress and the Science 9 check.</p></div><label class="ops-scope">Show ${select('attention',[['all','All learners'],['follow','Needs follow-up'],['review','Assessment review']])}</label></div>
+    <p class="fine roster-count" role="status">${visible.length} of ${group.length} learners</p>
+    <div class="scroll-table" tabindex="0" role="region" aria-label="Pilot learner status"><table class="roster"><thead><tr>${['Learner','Section','Lessons','Energy transfer','Status'].map(t=>'<th scope="col">'+t+'</th>').join('')}</tr></thead><tbody>${visible.map(s=>`<tr><td><button class="inspect" data-inspect="${s.id}" aria-haspopup="dialog">${s.name}</button></td><td>${sections[s.sectionIndex].name}</td><td>${s.done} of 16 · ${percent(s.done,16)}%${bar(s.done,16,s.name+' progress')}</td><td>${assessmentLabel(s)}</td><td>${s.follow?pill('Needs follow-up','warning'):s.done===16?pill('Completed','success'):pill('On track','info')}</td></tr>`).join('')}</tbody></table></div>
+    ${visible.length?'':'<p class="panel">No learners match this filter in the selected section.</p>'}</section>`;
+}
+function paintDetail(id) {
+  const s=allLearners().find(row=>row.id===id);
+  if(!s) return;
+  const section=sections[s.sectionIndex];
+  drawer.querySelector('.drawer-body').innerHTML=`<p class="eyebrow">${section.name} · Learner record</p><h2 id="detail-heading">${s.name}</h2>
+    <p class="sub">${section.teacher}</p><div class="detail-stats"><div><strong>${s.done}/16</strong><span>Lessons complete</span></div><div><strong>${s.average}%</strong><span>Quiz average</span></div></div>
+    <h3>Subject progress</h3><div class="stack">${section.courses.map((course,i)=>`<div><div class="progress-text"><strong>${course}</strong><span>${s.byCourse[i]} of ${limits[i]}</span></div>${bar(s.byCourse[i],limits[i],course)}</div>`).join('')}</div>
+    <h3>Energy transfer</h3><p>${assessmentLabel(s)}</p><h3>Follow-up</h3><p>${s.reasons.join(' · ') || 'On track'} · Last active ${s.days===0?'today':s.days===1?'yesterday':s.days+' days ago'}.</p>`;
+}
+function openDetail(id) {
+  inspectedId=id;paintDetail(id);drawer.showModal();
+  drawer.querySelector('[data-close]').focus();
+}
+function closeDetail(immediate=false) {
+  if(!drawer.open) return;
+  if(immediate || reduceMotion.matches) {drawer.close();return;}
+  drawer.classList.add('leaving');
+}
+drawer.addEventListener('animationend',e=>{if(e.target===drawer && drawer.classList.contains('leaving')) drawer.close();});
+reduceMotion.addEventListener('change',()=>{if(drawer.open && drawer.classList.contains('leaving')) drawer.close();});
+drawer.addEventListener('close',()=>{drawer.classList.remove('leaving');main.querySelector('[data-inspect="'+inspectedId+'"]')?.focus({preventScroll:true});inspectedId=null;});
+drawer.addEventListener('cancel',e=>{e.preventDefault();closeDetail();});
+drawer.querySelector('[data-close]').addEventListener('click',()=>closeDetail());
+drawer.addEventListener('click',e=>{if(e.target===drawer){const r=drawer.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDetail();}});
 function teacher() {
   const section=sections[activeClass];
-  const students=section.students.map(([name,lessons,average,days],i)=>{
-    const ana=activeClass===0 && i===0, byCourse=ana?counts():lessons, done=total(byCourse);
-    return {name,byCourse,done,average:ana?quizAverage():average,days,follow:days>=5 || done/16<0.30};
-  });
+  const students=classLearners(activeClass);
   const done=total(students.map(s=>s.done));
   const roster=followOnly ? students.filter(s=>s.follow) : students;
   return `<div class="page-title spread">${heading(section.level+' · '+section.teacher,'Teacher dashboard','<p class="sub">Class progress and follow-up for '+section.name+'</p>')}
@@ -877,7 +1007,7 @@ function teacher() {
        return `<div><div class="progress-text"><span class="chartname">${c}</span><span>${n} / ${max}</span></div>${bar(n,max,c+' class completions')}</div>`;}).join('')}</div></section>
     <section class="section"><div class="section-title spread"><div><h2>Class roster</h2><p class="sub">Follow up after 5 or more days of inactivity, or below 30% lesson completion.</p></div><button class="btn alt follow-toggle" data-follow aria-pressed="${followOnly}">Follow-up only</button></div>
     <p class="roster-count fine" role="status">${followOnly?roster.length+' students need follow-up':'Showing all '+roster.length+' students'}</p><div class="scroll-table" role="region" aria-label="Student progress table, scroll horizontally on small screens" tabindex="0"><table class="roster"><thead><tr>${['Name','Section','Progress','Quiz average','Last active','Status'].map(v=>`<th scope="col">${v}</th>`).join('')}</tr></thead><tbody>
-    ${roster.map(s=>`<tr><td>${s.name}</td><td>${section.name}</td><td><div class="progress-text"><span>${s.done} of 16</span><strong>${percent(s.done,16)}%</strong></div>${bar(s.done,16,s.name+' progress')}</td><td>${s.average}%</td><td>${s.days===0?'Today':s.days===1?'Yesterday':s.days+' days ago'}</td><td>${s.follow?pill('Needs follow-up','warning'):s.done===16?pill('Completed','success'):pill('On track','info')}${s.follow?`<small class="follow-reason">${[s.days>=5?s.days+' days inactive':'',s.done/16<.30?'Below 30% complete':''].filter(Boolean).join(' · ')}</small>`:''}</td></tr>`).join('')}</tbody></table></div></section>`;
+    ${roster.map(s=>`<tr><td>${s.name}</td><td>${section.name}</td><td><div class="progress-text"><span>${s.done} of 16</span><strong>${percent(s.done,16)}%</strong></div>${bar(s.done,16,s.name+' progress')}</td><td>${s.average}%</td><td>${s.days===0?'Today':s.days===1?'Yesterday':s.days+' days ago'}</td><td>${s.follow?pill('Needs follow-up','warning'):s.done===16?pill('Completed','success'):pill('On track','info')}${s.follow?`<small class="follow-reason">${s.reasons.join(' · ')}</small>`:''}</td></tr>`).join('')}</tbody></table></div></section>`;
 }
 function metric([n,label]) {return `<div class="metric"><strong class="kpi-value">${n}</strong><span>${label}</span></div>`;}
 function list(title,items) {return `<section class="panel"><h2>${title}</h2><ul class="plain">${items.map(t=>`<li>${t}</li>`).join('')}</ul></section>`;}
@@ -903,7 +1033,7 @@ function plan() {
     ${list('What the school provides',['Syllabi and lesson materials.','Class lists with sections.','One pilot coordinator for junior high and one for college.','About 30 minutes a week from each teacher.','Parent consent for students under 18, handled by the school under the Data Privacy Act.'])}</div>
     <section class="panel section"><h2>Optional add-ons</h2><ul class="plain"><li>Weekly progress digest for parents</li><li>Chatbot for student and parent questions</li><li>Booking for consultations and enrollment visits</li><li>Class schedule link</li></ul></section>`;
 }
-const views={student,course:player,teacher,pilot:plan};
+const views={student,course:player,admin,teacher,pilot:plan};
 function currentView() {
   const name=location.hash.slice(1);
   return Object.hasOwn(views,name)?name:'student';
@@ -918,7 +1048,13 @@ function alignIndicator() {
 function render(effect='') {
   graphObserver?.disconnect();
   const view=currentView();
+  const isStudent=['student','course'].includes(view);
+  document.querySelectorAll('[data-role]').forEach(link=>{
+    if(link.dataset.role===(isStudent?'student':'admin')) link.setAttribute('aria-current','true');
+    else link.removeAttribute('aria-current');
+  });
   nav.querySelectorAll('[role=tab]').forEach(tab=>{
+    tab.hidden=['#student','#course'].includes(tab.hash)!==isStudent;
     const on=tab.hash==='#'+view;
     tab.setAttribute('aria-selected',String(on));
     tab.tabIndex=on?0:-1;
@@ -944,14 +1080,15 @@ function lessonFocus() {
     title.scrollIntoView({block:'start'});
 }
 function routeChange() {
+  closeDetail(true);
   render('route');
   if(!nav.contains(document.activeElement)) main.focus({preventScroll:true});
   window.scrollTo(0,0);
 }
 nav.addEventListener('keydown',e=>{
-  const tabs=[...nav.querySelectorAll('a')],i=tabs.indexOf(e.target);
+  const tabs=[...nav.querySelectorAll('a:not([hidden])')],i=tabs.indexOf(e.target);
   if(i<0) return;
-  const dest={ArrowRight:(i+1)%4,ArrowLeft:(i+3)%4,Home:0,End:3}[e.key];
+  const dest={ArrowRight:(i+1)%tabs.length,ArrowLeft:(i+tabs.length-1)%tabs.length,Home:0,End:tabs.length-1}[e.key];
   if(dest===undefined) return;
   e.preventDefault();tabs[dest].focus();tabs[dest].click();
 });
@@ -959,6 +1096,14 @@ document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();
 main.addEventListener('click',e=>{
   const target=e.target.closest('button,a');
   if(!target) return;
+  if(target.matches('.syllabus-toggle')) {
+    syllabusOpen=!syllabusOpen;
+    target.setAttribute('aria-expanded',String(syllabusOpen));
+    document.querySelector('#student-syllabus').inert=!syllabusOpen;
+    return;
+  }
+  if(target.hasAttribute('data-jump')) {lesson=Number(target.dataset.jump);return;}
+  if(target.hasAttribute('data-inspect')) {openDetail(target.dataset.inspect);return;}
   if(target.hasAttribute('data-energy')) {
     energyLevel=Number(target.dataset.energy);
     const lab=target.closest('.energy-lab');
@@ -980,11 +1125,16 @@ main.addEventListener('click',e=>{
     reviewing=false;draftAnswers=[null,null,null];render('lesson');main.querySelector('input').focus();return;
   }
   if(target.hasAttribute('data-submit-task') && passed()) {
-    progress.submitted=true;save();render();lessonFocus();
+    progress.submitted=true;save();render('submitted');lessonFocus();
     document.querySelector('#announcement').textContent='Report submitted. Science 9 is complete.';
   }
 });
 main.addEventListener('change',e=>{
+  if(e.target.matches('[data-ops]')) {
+    const field=e.target.dataset.ops;
+    adminFilters[field]=e.target.value;render('filter');
+    document.getElementById('ops-'+field).focus({preventScroll:true});return;
+  }
   if(!e.target.matches('#quiz input[type=radio]')) return;
   const question=Number(e.target.name.slice(1));
   draftAnswers[question]=Number(e.target.value);
@@ -1004,6 +1154,7 @@ main.addEventListener('submit',e=>{
 window.addEventListener('storage',e=>{
   if(e.key!==storageKey && e.key!==null) return;
   progress=loadProgress();reviewing=Boolean(progress.answers);render();
+  if(drawer.open && inspectedId) paintDetail(inspectedId);
 });
 window.addEventListener('hashchange',routeChange);
 window.addEventListener('resize',alignIndicator);
