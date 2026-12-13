@@ -318,21 +318,48 @@
   const revealEls = document.querySelectorAll('[data-reveal]');
   if (revealEls.length && !prefersReducedMotion && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('js-motion');
+    const revealVisible = () => {
+      const vh = window.innerHeight || 900;
+      revealEls.forEach((el) => {
+        if (el.classList.contains('is-revealed')) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh + 120) {
+          const delay = el.getAttribute('data-delay') || '0';
+          el.style.transitionDelay = `${Math.min(Number(delay) || 0, 140)}ms`;
+          el.classList.add('is-revealed');
+        }
+      });
+    };
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             const el = entry.target;
             const delay = el.getAttribute('data-delay') || '0';
-            el.style.transitionDelay = `${delay}ms`;
+            el.style.transitionDelay = `${Math.min(Number(delay) || 0, 140)}ms`;
             el.classList.add('is-revealed');
             io.unobserve(el);
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.01, rootMargin: '0px 0px 140px 0px' }
     );
     revealEls.forEach((el) => io.observe(el));
+    revealVisible();
+    let scrollRevealTick = false;
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!scrollRevealTick) {
+          scrollRevealTick = true;
+          requestAnimationFrame(() => {
+            scrollRevealTick = false;
+            revealVisible();
+          });
+        }
+      },
+      { passive: true }
+    );
   } else {
     revealEls.forEach((el) => el.classList.add('is-revealed'));
   }
@@ -409,7 +436,7 @@
       if (industryInput) industryInput.required = show;
     }
 
-    // Preselect from ?solution=social-media-automation and optional ?budget=starter|growth|custom
+    // Preselect from ?solution=<slug> and optional ?budget=starter|growth|custom
     const urlParams = new URLSearchParams(window.location.search);
     const urlSolution = (urlParams.get('solution') || '').toLowerCase();
     const urlBudget = (urlParams.get('budget') || '').toLowerCase();
@@ -422,12 +449,35 @@
       'monthly-growth': 'Monthly — Growth (₱9.9k–₱17.5k / $175–$300 per mo)',
       'monthly-custom': 'Monthly — Multi-channel (₱19.9k+ / $350+ per mo)',
     };
-    if (solutionSelect && (urlSolution === 'lead-generation-system' || urlSolution === 'aces-leads' || urlSolution === 'leads')) {
-      solutionSelect.value = 'Lead Generation & CRM System (ACES Leads Pilot)';
-    } else if (solutionSelect && urlSolution === 'education-portal') {
-      solutionSelect.value = 'Education Portal & LMS';
-    } else if (solutionSelect && (urlSolution === 'social-media-automation' || urlSolution === 'social' || budgetMap[urlBudget])) {
-      solutionSelect.value = 'Social Media & Lead Automation';
+    const solutionMap = {
+      'lead-generation-system': 'Lead Generation & CRM System (ACES Leads Pilot)',
+      'aces-leads': 'Lead Generation & CRM System (ACES Leads Pilot)',
+      leads: 'Lead Generation & CRM System (ACES Leads Pilot)',
+      'education-portal': 'Education Portal & LMS',
+      lms: 'Education Portal & LMS',
+      education: 'Education Portal & LMS',
+      'social-media-automation': 'Social Media & Lead Automation',
+      social: 'Social Media & Lead Automation',
+      'sports-booking': 'Sports Booking System',
+      sports: 'Sports Booking System',
+      'salon-booking': 'Salon Booking System',
+      salon: 'Salon Booking System',
+      'retail-pos': 'Retail POS & Inventory System',
+      pos: 'Retail POS & Inventory System',
+      'payroll-system': 'Payroll System',
+      payroll: 'Payroll System',
+      'wholesale-b2b': 'Wholesale & B2B Website',
+      wholesale: 'Wholesale & B2B Website',
+      b2b: 'Wholesale & B2B Website',
+      'ai-operations': 'Hire AI Employees (Aces Agents)',
+      'ai-employees': 'Hire AI Employees (Aces Agents)',
+    };
+    if (solutionSelect) {
+      if (solutionMap[urlSolution]) {
+        solutionSelect.value = solutionMap[urlSolution];
+      } else if (budgetMap[urlBudget]) {
+        solutionSelect.value = 'Social Media & Lead Automation';
+      }
     }
     syncAutomationFields();
     const budgetSelect = document.getElementById('inqBudget');

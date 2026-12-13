@@ -17,8 +17,9 @@
   --pr-green-soft: #E6F6F0;
   --pr-amber: #B45309;
   --pr-amber-soft: #FEF3E2;
-  --pr-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --pr-body-font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --pr-sans: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --pr-body-font: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --pr-serif: 'Instrument Serif', Georgia, serif;
   --pr-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 
@@ -141,17 +142,54 @@ body.pr-body {
 }
 
 .pr-hero__img {
-  border-radius: 16px;
+  position: relative;
+  border-radius: 18px;
   overflow: hidden;
   border: 1px solid var(--pr-line);
-  box-shadow: 0 16px 36px rgba(20, 36, 61, 0.1);
-  aspect-ratio: 16 / 9;
+  box-shadow: 0 22px 46px -16px rgba(20, 36, 61, 0.2);
+  aspect-ratio: 16 / 10;
 }
 
 .pr-hero__img img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.pr-hero__float {
+  position: absolute;
+  inset: auto 12px 12px 12px;
+  background: rgba(20, 36, 61, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  padding: 11px 14px;
+  color: #FFFFFF;
+}
+
+.pr-hero__float span {
+  display: block;
+  font-family: var(--pr-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8FC0FF;
+}
+
+.pr-hero__float strong {
+  display: block;
+  font-family: var(--pr-sans);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.pr-hero .serif-em {
+  font-family: var(--pr-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--pr-indigo);
 }
 
 /* Buttons */
@@ -394,9 +432,23 @@ body.pr-body {
   border-top: 4px solid var(--pr-navy);
   border-radius: 16px;
   padding: 20px;
-  box-shadow: 0 10px 26px rgba(20, 36, 61, 0.06);
+  box-shadow: 0 14px 32px rgba(20, 36, 61, 0.08);
   position: sticky;
-  top: 72px;
+  top: 76px;
+}
+
+.payslip__corp-strip {
+  font-family: var(--pr-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pr-indigo);
+  background: var(--pr-indigo-soft);
+  padding: 5px 10px;
+  border-radius: 7px;
+  margin-bottom: 12px;
+  text-align: center;
 }
 
 .payslip__head {
@@ -404,7 +456,7 @@ body.pr-body {
   justify-content: space-between;
   align-items: flex-start;
   padding-bottom: 12px;
-  border-bottom: 1px solid var(--pr-line);
+  border-bottom: 1px dashed var(--pr-line);
   margin-bottom: 14px;
 }
 
@@ -418,6 +470,7 @@ body.pr-body {
 
 .payslip__meta {
   background: var(--pr-bg);
+  border: 1px solid var(--pr-line);
   border-radius: 10px;
   padding: 11px 13px;
   font-size: 12.5px;
@@ -440,6 +493,8 @@ body.pr-body {
   display: grid;
   gap: 6px;
   font-size: 13px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--pr-line);
 }
 
 .payslip__row {
@@ -517,25 +572,17 @@ body.pr-body {
 
   .pr-nav__links {
     width: 100%;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    gap: 8px;
-    padding-bottom: 2px;
-  }
-
-  .pr-nav__links::-webkit-scrollbar {
-    display: none;
+    flex-wrap: wrap;
+    gap: 6px;
   }
 
   .pr-nav__links a {
     flex-shrink: 0;
     background: var(--pr-bg);
     border: 1px solid var(--pr-line);
-    padding: 6px 12px;
+    padding: 6px 11px;
     border-radius: 999px;
-    font-size: 12.5px;
+    font-size: 12px;
   }
 
   .pr-hero {

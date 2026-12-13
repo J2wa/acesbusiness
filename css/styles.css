@@ -1269,8 +1269,8 @@ button, input, select, textarea {
 /* Scroll-Triggered Staggered Reveal System */
 .js-motion [data-reveal] {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.62s var(--ease), transform 0.62s var(--ease);
+  transform: translateY(12px);
+  transition: opacity 0.42s var(--ease), transform 0.42s var(--ease);
 }
 
 .js-motion [data-reveal].is-revealed {
@@ -1547,66 +1547,109 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
-   Shared ACES Demo Top Bar (used on sample1.html - sample6.html)
+   Shared ACES Demo Top Bar (used across pilot pages)
    ========================================================================== */
+
+section[id],
+[id].pb-section,
+[id].s1-section,
+[id].s2-section,
+[id].s3-section,
+[id].pr-section,
+[id].ai-section,
+[id].sma-section,
+[id].lg-section {
+  scroll-margin-top: 84px;
+}
 
 .aces-demo-bar {
   position: sticky;
   top: 0;
   z-index: 60;
-  background: #091326;
+  background: rgba(9, 19, 38, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: #E2EBFA;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   font-family: var(--font-body);
 }
 
 .aces-demo-bar__inner {
-  max-width: var(--max-w);
+  max-width: var(--aces-frame-width, var(--max-w));
+  width: 100%;
   margin: 0 auto;
-  padding: 8px clamp(20px, 4vw, 40px);
+  min-height: 56px;
+  padding: 8px var(--aces-gutter, clamp(20px, 4vw, 40px));
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
 }
 
 .aces-demo-bar__brand {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   font-family: var(--font-display);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 800;
+  letter-spacing: -0.01em;
   color: #FFFFFF;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.aces-demo-bar__brand aces-logo {
+  width: 30px !important;
+  --aces-size: 30px;
+  flex-shrink: 0;
 }
 
 .aces-demo-bar__pill {
   font-family: var(--font-mono);
   font-size: 10px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  padding: 3px 7px;
-  border-radius: 5px;
-  background: rgba(47, 123, 255, 0.24);
-  color: #9CC2FF;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(47, 123, 255, 0.22);
+  border: 1px solid rgba(125, 176, 255, 0.34);
+  color: #B4D2FF;
+  white-space: nowrap;
 }
 
 .aces-demo-bar__nav {
   display: flex;
   align-items: center;
-  gap: 4px;
-  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.aces-demo-bar__nav::-webkit-scrollbar {
+  display: none;
 }
 
 .aces-demo-bar__link {
-  padding: 5px 10px;
-  border-radius: 7px;
-  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+  min-height: 34px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 12.5px;
   font-weight: 600;
-  color: #B4C5E4;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  color: #BFD0EE;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .aces-demo-bar__link:hover {
@@ -1615,29 +1658,38 @@ button, input, select, textarea {
 }
 
 .aces-demo-bar__link.is-active {
-  background: #2F7BFF;
+  background: #1548ed;
   color: #FFFFFF;
+  box-shadow: 0 2px 10px rgba(21, 72, 237, 0.4);
 }
 
 .aces-demo-bar__cta {
-  padding: 6px 12px;
-  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+  min-height: 36px;
+  padding: 7px 15px;
+  border-radius: 999px;
   background: #FFFFFF;
   color: #091326;
   font-family: var(--font-display);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
+  transition: background-color 0.16s ease, transform 0.16s var(--ease);
 }
 
 .aces-demo-bar__cta:hover {
   background: #DCE8FF;
+  transform: translateY(-1px);
 }
 
 /* ==========================================================================
    Responsive & Mobile Browsing Optimization
    ========================================================================== */
 
-@media (max-width: 1020px) {
+@media (max-width: 1080px) {
   .agents-hero-card {
     grid-template-columns: 1fr;
   }
@@ -1650,40 +1702,19 @@ button, input, select, textarea {
     grid-template-columns: 1fr;
   }
 
-  /* Compact two-row demo bar with smooth horizontal scroll pill strip */
-  .aces-demo-bar__inner {
-    gap: 8px;
-    padding: 8px 14px;
+  .aces-demo-bar__nav,
+  .aces-demo-bar__cta {
+    display: none !important;
+  }
+
+  .aces-demo-bar__mobile {
+    display: block !important;
+    margin-left: auto;
+    order: 3;
   }
 
   .aces-demo-bar__brand {
     order: 1;
-  }
-
-  .aces-demo-bar__cta {
-    order: 2;
-  }
-
-  .aces-demo-bar__nav {
-    order: 3;
-    width: 100%;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    gap: 6px;
-    padding: 2px 0 2px;
-  }
-
-  .aces-demo-bar__nav::-webkit-scrollbar {
-    display: none;
-  }
-
-  .aces-demo-bar__link {
-    flex-shrink: 0;
-    padding: 7px 12px;
-    font-size: 12.5px;
-    background: rgba(255, 255, 255, 0.06);
   }
 }
 
@@ -1966,26 +1997,11 @@ button, input, select, textarea {
 }
 
 
-/* Keep the ACES bar above the individual business demos on the public-site scale. */
-.aces-demo-bar__inner {
-  max-width: var(--aces-frame-width);
-  min-height: var(--aces-header-height);
-  padding-inline: var(--aces-gutter);
-}
-.aces-demo-bar__brand aces-logo { width: var(--aces-header-logo); }
-.aces-demo-bar__brand { font-size: var(--aces-brand-type); }
-.aces-demo-bar__link, .aces-demo-bar__cta {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--aces-control-height);
-  font: 600 var(--aces-nav-type)/1.4 var(--aces-ui-font);
-}
-.aces-demo-bar__cta { padding-inline: 18px; border-radius: 999px; }
-
-/* Mobile Switch Demo dropdown & horizontal table swipe hints */
+/* Mobile Switch Pilot dropdown & horizontal table swipe hints */
 .aces-demo-bar__mobile {
   display: none;
   position: relative;
+  flex-shrink: 0;
 }
 .aces-demo-bar__mobile summary {
   list-style: none;
@@ -1993,11 +2009,12 @@ button, input, select, textarea {
   align-items: center;
   gap: 6px;
   min-height: 36px;
-  padding: 6px 12px;
+  padding: 6px 13px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   color: #FFFFFF;
+  font-family: var(--font-display);
   font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
@@ -2008,9 +2025,9 @@ button, input, select, textarea {
   position: absolute;
   right: 0;
   top: calc(100% + 6px);
-  min-width: 224px;
+  min-width: 236px;
   padding: 8px;
-  border-radius: 12px;
+  border-radius: 14px;
   background: #0D1B35;
   border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow: 0 18px 38px rgba(5, 10, 22, 0.45);
@@ -2028,8 +2045,12 @@ button, input, select, textarea {
   font-weight: 600;
   color: #DCE8FF;
 }
+.aces-demo-bar__dropdown a:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+}
 .aces-demo-bar__dropdown a.is-active {
-  background: #2F7BFF;
+  background: #1548ed;
   color: #FFFFFF;
 }
 
@@ -2068,14 +2089,24 @@ button, input, select, textarea {
 @media (max-width: 767px) {
   .aces-demo-bar__inner {
     flex-wrap: nowrap;
+    justify-content: space-between;
     gap: 8px;
-    padding: 6px 12px;
+    min-height: 52px;
+    padding: 6px 16px;
   }
-  .aces-demo-bar__brand span:not(.aces-demo-bar__pill) { font-size: 12px; }
+  .aces-demo-bar__brand {
+    order: 1;
+    margin-right: auto;
+  }
+  .aces-demo-bar__brand span:not(.aces-demo-bar__pill) { font-size: 12.5px; }
   .aces-demo-bar__pill,
   .aces-demo-bar__nav,
   .aces-demo-bar__cta { display: none !important; }
-  .aces-demo-bar__mobile { display: block; margin-left: auto; }
+  .aces-demo-bar__mobile {
+    display: block !important;
+    order: 2;
+    margin-left: auto;
+  }
 }
 
 /* Progressive-disclosure automation inquiry fields & inline field errors */
@@ -2128,3 +2159,154 @@ button, input, select, textarea {
   .auto-extra-fields,
   .auto-checks { grid-template-columns: 1fr; }
 }
+
+/* ==========================================================================
+   Hero Trust Proof Strip & Featured Education Pilot Card
+   ========================================================================== */
+
+.hero-trust-strip {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 22px;
+  color: var(--ink-secondary);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.hero-trust-strip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-trust-strip span + span::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--line-strong);
+  margin-right: 12px;
+}
+
+.sample-card--pilot-edu {
+  border-color: #B3C9F6;
+  background: linear-gradient(135deg, #FFFFFF 0%, #F4F7FF 62%, #EEF5F2 100%);
+}
+
+.sample-card--pilot-edu .sample-card__media {
+  background: linear-gradient(155deg, #EAF0FB 0%, #DAE5F8 100%);
+  padding: 50px 18px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sample-card--pilot-edu .sample-card__media img {
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+  border: 1px solid rgba(10, 20, 48, 0.1);
+  box-shadow: 0 18px 40px -14px rgba(10, 20, 48, 0.22);
+  background: #FFFFFF;
+}
+
+.sample-card--pilot-edu:hover .sample-card__media img {
+  transform: translateY(-2px) scale(1.015);
+}
+
+@media (max-width: 640px) {
+  .sample-card--pilot-edu .sample-card__media {
+    aspect-ratio: auto;
+    padding: 46px 12px 14px;
+  }
+}
+
+/* ==========================================================================
+   Shared Pilot Conversion Band (used across all pilot pages above footer)
+   ========================================================================== */
+
+.pilot-cta-section {
+  padding: clamp(44px, 5.5vw, 72px) 0;
+  background: var(--bg);
+}
+
+.pilot-cta-band {
+  background: linear-gradient(135deg, #091326 0%, #0E2349 58%, #1548ed 100%);
+  color: #FFFFFF;
+  border-radius: 24px;
+  padding: clamp(28px, 4.2vw, 48px);
+  border: 1px solid rgba(125, 176, 255, 0.24);
+  box-shadow: 0 24px 56px -18px rgba(9, 19, 38, 0.28);
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) auto;
+  align-items: center;
+  gap: 24px 36px;
+}
+
+.pilot-cta-band__eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8FC0FF;
+  margin-bottom: 10px;
+}
+
+.pilot-cta-band h2 {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+  margin: 0 0 10px;
+}
+
+.pilot-cta-band p {
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: #C7D7F2;
+  margin: 0;
+  max-width: 60ch;
+}
+
+.pilot-cta-band__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+@media (max-width: 900px) {
+  .pilot-cta-band {
+    grid-template-columns: 1fr;
+  }
+
+  .pilot-cta-band__actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-trust-strip {
+    gap: 6px 14px;
+    font-size: 12px;
+  }
+  .hero-trust-strip span + span::before {
+    display: none;
+  }
+  .pilot-cta-band__actions {
+    flex-direction: column;
+  }
+  .pilot-cta-band__actions .btn {
+    width: 100%;
+  }
+}
+

@@ -296,7 +296,7 @@
         <tr class="${isTraced ? 'is-traced' : ''}">
           <td><strong>${p.sku}</strong><br><span style="font-size:12px; color:var(--s3-body);">${escapeHtml(p.name)}</span></td>
           <td class="mono">${p.opening}</td>
-          <td class="mono">${soldToday > 0 ? `-${soldToday}` : '0'}</td>
+          <td class="mono">${soldToday > 0 ? `${soldToday}` : '0'}</td>
           <td class="mono"><strong>${p.stock}</strong> ${dropBadge}</td>
           <td>
             ${statusBadge}

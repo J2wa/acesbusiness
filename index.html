@@ -144,6 +144,13 @@
             </div>
           </div>
         </div>
+
+        <div class="hero-trust-strip" data-reveal data-delay="280" aria-label="Delivery standards">
+          <span>Fixed-Scope Pricing</span>
+          <span>100% Code &amp; Data Ownership</span>
+          <span>Live Interactive Pilots</span>
+          <span>PH &amp; Global Delivery (UTC+8)</span>
+        </div>
       </div>
     </section>
 
@@ -186,7 +193,7 @@
 
           <div class="agents-hero-card__visual">
             <div class="agents-hero-card__media">
-              <img src="assets/ai-company-ops.webp" alt="Executive operations command for AI employees" loading="lazy">
+              <img src="assets/ai-company-ops.webp" alt="Executive operations command for AI employees" >
               <div class="agents-hero-card__float">
                 <span class="agents-hero-card__float-tag">6 DEDICATED AGENT WEBSITES</span>
                 <strong>Interactive AI Employee Demos</strong>
@@ -212,9 +219,10 @@
           <div class="sample-filters" id="sampleFilters" role="tablist" aria-label="Filter business solution samples">
             <span class="sample-filters__slider" id="filterSlider" aria-hidden="true"></span>
             <button type="button" class="sf-btn is-active" data-sf="all" role="tab" aria-selected="true">All Solutions (8)</button>
-            <button type="button" class="sf-btn" data-sf="pilot" role="tab" aria-selected="false">Live Pilots</button>
+            <button type="button" class="sf-btn" data-sf="pilot" role="tab" aria-selected="false">Live Pilots (2)</button>
+            <button type="button" class="sf-btn" data-sf="education" role="tab" aria-selected="false">Education</button>
             <button type="button" class="sf-btn" data-sf="automation" role="tab" aria-selected="false">Social &amp; Leads</button>
-            <button type="button" class="sf-btn" data-sf="booking" role="tab" aria-selected="false">Booking Systems</button>
+            <button type="button" class="sf-btn" data-sf="booking" role="tab" aria-selected="false">Booking</button>
             <button type="button" class="sf-btn" data-sf="retail" role="tab" aria-selected="false">POS &amp; Payroll</button>
             <button type="button" class="sf-btn" data-sf="b2b" role="tab" aria-selected="false">Wholesale B2B</button>
           </div>
@@ -224,7 +232,7 @@
           <!-- Featured Live Pilot / Systems Portfolio: ACES Leads -->
           <article class="sample-card sample-card--pilot" data-sf-cat="pilot automation" data-tilt data-reveal data-delay="0">
             <a href="/lead-generation-system" class="sample-card__media">
-              <img src="assets/aces-leads-platform.webp" alt="ACES Leads B2B lead generation, Kanban pipeline, and AI sales intelligence workspace" loading="lazy">
+              <img src="assets/aces-leads-platform.webp" alt="ACES Leads B2B lead generation, Kanban pipeline, and AI sales intelligence workspace">
               <span class="sample-card__num sample-card__num--pilot">LIVE PILOT · SYSTEMS PORTFOLIO</span>
             </a>
             <div class="sample-card__body">
@@ -249,17 +257,29 @@
             </div>
           </article>
 
-          <article class="sample-card" data-sf-cat="pilot education" data-tilt data-reveal>
+          <!-- Featured Live Pilot: Hiraya Academy & College LMS -->
+          <article class="sample-card sample-card--pilot sample-card--pilot-edu" data-sf-cat="pilot education" data-tilt data-reveal data-delay="0">
             <a href="/education-portal" class="sample-card__media" aria-label="Explore the Hiraya Academy and College school LMS">
-              <img src="/assets/hiraya-student-preview.webp" alt="Hiraya student dashboard with Ana’s lesson progress and Science 9 course" loading="lazy" width="1080" height="550">
-              <span class="sample-card__num">EDUCATION PORTAL · LIVE PILOT</span>
+              <img src="assets/hiraya-student-preview.webp" alt="Hiraya Academy and College LMS student dashboard with Ana’s Science 9 progress">
+              <span class="sample-card__num sample-card__num--pilot">EDUCATION PORTAL · LIVE PILOT</span>
             </a>
             <div class="sample-card__body">
-              <span class="sample-card__tag">Private Schools &amp; Colleges</span>
-              <h3>Hiraya Academy and College LMS</h3>
-              <p>Take Ana’s Science 9 quiz in Student view, then inspect her results in Admin view. Explore class progress and the six-week pilot plan for two fictional sections in Metro Manila.</p>
-              <div class="sample-card__foot">
-                <a class="sample-card__cta" href="/education-portal">Try the LMS pilot</a>
+              <div class="sample-card__meta-row">
+                <span class="sample-card__tag">Private Schools &amp; Colleges · Metro Manila Pilot</span>
+                <span class="sample-card__live-pill">Interactive LMS Pilot</span>
+              </div>
+              <h3>Hiraya Academy and College — Branded School &amp; College LMS</h3>
+              <p>Experience both sides of a school LMS rollout: complete Ana Reyes’s Science 9 Energy Transfer interactive lab and quiz in Student view, then switch to Admin &amp; Teacher dashboards to inspect live progress sync, open learner records, log check-in notes, and review the 6-week pilot rollout plan.</p>
+              <div class="sample-card__providers" aria-label="Key Hiraya LMS capabilities">
+                <span>Student &amp; Admin Workspaces</span>
+                <span>Interactive Energy Lab</span>
+                <span>Auto-Graded Quizzes</span>
+                <span>Teacher Roster &amp; Drawer</span>
+                <span>6-Week School Pilot Plan</span>
+              </div>
+              <div class="sample-card__foot sample-card__foot--pilot">
+                <a class="sample-card__cta" href="/education-portal">Try Hiraya LMS Pilot</a>
+                <a class="sample-card__cta sample-card__cta--ghost" href="/?solution=education-portal#contact">Request School Pilot</a>
               </div>
             </div>
           </article>
@@ -267,7 +287,7 @@
           <!-- Social Media & Lead Automation -->
           <article class="sample-card" data-sf-cat="automation" data-tilt data-reveal data-delay="0">
             <a href="/social-media-automation" class="sample-card__media">
-              <img src="assets/social-media-automation.webp" alt="Modern boutique business desk running social media inbox messages, leads, and bookings" loading="lazy">
+              <img src="assets/social-media-automation.webp" alt="Modern boutique business desk running social media inbox messages, leads, and bookings" >
               <span class="sample-card__num">SOCIAL &amp; LEAD AUTOMATION</span>
             </a>
             <div class="sample-card__body">
@@ -283,7 +303,7 @@
           <!-- Sports Booking System -->
           <article class="sample-card" data-sf-cat="booking" data-tilt data-reveal data-delay="0">
             <a href="/sports-booking" class="sample-card__media">
-              <img src="assets/pickleball-court.webp" alt="Modern indoor pickleball and sports club with navy and green courts" loading="lazy">
+              <img src="assets/pickleball-court.webp" alt="Modern indoor pickleball and sports club with navy and green courts" >
               <span class="sample-card__num">SPORTS BOOKING SYSTEM</span>
             </a>
             <div class="sample-card__body">
@@ -299,7 +319,7 @@
           <!-- Salon Booking System -->
           <article class="sample-card" data-sf-cat="booking" data-tilt data-reveal data-delay="70">
             <a href="/salon-booking" class="sample-card__media">
-              <img src="assets/salon-studio.webp" alt="Atelier Maris sunlit salon studio interior" loading="lazy">
+              <img src="assets/salon-studio.webp" alt="Atelier Maris sunlit salon studio interior" >
               <span class="sample-card__num">SALON BOOKING SYSTEM</span>
             </a>
             <div class="sample-card__body">
@@ -315,7 +335,7 @@
           <!-- Retail POS & Inventory System -->
           <article class="sample-card" data-sf-cat="retail" data-tilt data-reveal data-delay="140">
             <a href="/retail-pos" class="sample-card__media">
-              <img src="assets/retail-coffee-goods.webp" alt="Neighborhood specialty coffee shop and retail pantry shelves" loading="lazy">
+              <img src="assets/retail-coffee-goods.webp" alt="Neighborhood specialty coffee shop and retail pantry shelves" >
               <span class="sample-card__num">RETAIL POS &amp; INVENTORY</span>
             </a>
             <div class="sample-card__body">
@@ -331,7 +351,7 @@
           <!-- Payroll System -->
           <article class="sample-card" data-sf-cat="retail" data-tilt data-reveal data-delay="0">
             <a href="/payroll-system" class="sample-card__media">
-              <img src="assets/payroll-office.webp" alt="Clean HR and payroll workspace desk" loading="lazy">
+              <img src="assets/payroll-office.webp" alt="Clean HR and payroll workspace desk" >
               <span class="sample-card__num">PAYROLL SYSTEM</span>
             </a>
             <div class="sample-card__body">
@@ -347,7 +367,7 @@
           <!-- Wholesale & B2B Website -->
           <article class="sample-card" data-sf-cat="b2b" data-tilt data-reveal data-delay="70">
             <a href="/wholesale-b2b" class="sample-card__media">
-              <img src="assets/wholesale-packaging.webp" alt="Insulated cold-chain crates and brushed stainless thermal carafes for export" loading="lazy">
+              <img src="assets/wholesale-packaging.webp" alt="Insulated cold-chain crates and brushed stainless thermal carafes for export" >
               <span class="sample-card__num">WHOLESALE &amp; B2B WEBSITE</span>
             </a>
             <div class="sample-card__body">
