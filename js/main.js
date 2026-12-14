@@ -458,6 +458,7 @@
       education: 'Education Portal & LMS',
       'social-media-automation': 'Social Media & Lead Automation',
       social: 'Social Media & Lead Automation',
+      'virtual-tours': 'ACES Spaces — Virtual Property Tours',
       'sports-booking': 'Sports Booking System',
       sports: 'Sports Booking System',
       'salon-booking': 'Salon Booking System',
