@@ -439,6 +439,13 @@
     // Preselect from ?solution=<slug> and optional ?budget=starter|growth|custom
     const urlParams = new URLSearchParams(window.location.search);
     const urlSolution = (urlParams.get('solution') || '').toLowerCase();
+    const listing = urlParams.get('listing');
+    const propertyNotes = form.elements.namedItem('problem');
+    if (urlSolution === 'virtual-tours' && listing && propertyNotes && !propertyNotes.value) {
+      propertyNotes.value = listing.slice(0, propertyNotes.maxLength);
+      urlParams.delete('listing');
+      history.replaceState(history.state, '', location.pathname + '?' + urlParams.toString() + location.hash);
+    }
     const urlBudget = (urlParams.get('budget') || '').toLowerCase();
     const budgetMap = {
       starter: 'Starter (₱14k–₱25k / $245–$450)',
