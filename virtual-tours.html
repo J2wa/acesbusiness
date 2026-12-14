@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>ACES Spaces | Guided Video Tours with Airi | ACES Business</title>
+  <title>ACES Spaces | 3D &amp; 360° Property Tours | ACES Business</title>
   <meta name="description" content="Try three interactive virtual property tours for resorts, vacation rentals and real estate. Request a tour for your own property from ACES Intelligence.">
   <meta property="og:image" content="https://spaces.acesintelligence.xyz/media/cover.webp">
   <link rel="canonical" href="https://business.acesintelligence.xyz/virtual-tours">
@@ -30,28 +30,15 @@
     <a class="request" href="/?solution=virtual-tours#contact">Request a property tour</a>
   </header>
   <main>
-    <iframe id="spaces-tour" data-src="https://spaces.acesintelligence.xyz/embed/mirage-lagoon" title="ACES Spaces interactive sample property tours" allow="autoplay; fullscreen; clipboard-write" allowfullscreen></iframe>
+    <iframe src="https://spaces.acesintelligence.xyz/embed/amihan-cove" title="ACES Spaces interactive sample property tours" allow="clipboard-write" allowfullscreen></iframe>
     <section>
       <div>
-        <h1>Explore a property with Airi</h1>
-        <p>Use the arrow keys or swipe on Airi’s guide to move between rooms. Turn on Voice for narration. Each demo uses a credited YouTube video. Prices and availability may change. No bookings or sales are offered here.</p>
+        <h1>Walk through a property in 3D</h1>
+        <p>Drag to look around and tap the floor to walk. Try the floor plan or use Listings to create and share a preview. These fictional 3D models and AI-generated panoramas are separate illustrations. No reservations or sales are offered.</p>
       </div>
       <a class="request" href="https://spaces.acesintelligence.xyz/?create=1" target="_blank" rel="noopener">Create a listing ↗</a>
       <a href="https://spaces.acesintelligence.xyz/" target="_blank" rel="noopener">Open ACES Spaces ↗</a>
     </section>
   </main>
-  <script>
-    // Use the matching Spaces preview only when reviewing this feature branch.
-    const tour = document.getElementById('spaces-tour')
-    const live = 'https://spaces.acesintelligence.xyz'
-    const preview = 'https://acesspaces-git-feature-airi-video-tours-aces-intelligence.vercel.app'
-    const reviewing = location.hostname.endsWith('.vercel.app') && new URLSearchParams(location.search).get('preview') === 'airi'
-    tour.src = reviewing ? tour.dataset.src.replace(live, preview) : tour.dataset.src
-    if (reviewing) {
-      for (const link of document.querySelectorAll('main a')) {
-        if (link.origin === live) link.href = link.href.replace(live, preview)
-      }
-    }
-  </script>
 </body>
 </html>
