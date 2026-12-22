@@ -423,7 +423,6 @@
     const solutionSelect = document.getElementById('inqSolution');
     const extraFieldsBox = document.getElementById('automationExtraFields');
     const industryInput = document.getElementById('inqIndustry');
-    let lastRequestBody;
     let submissionId;
     let isSubmitting = false;
 
@@ -548,6 +547,11 @@
       }
       if (!problem) { setFieldError('problem', 'Please share a short note about what you want to automate.'); firstInvalid ||= probEl; }
 
+      const consent = form.elements.namedItem('consent');
+      if (!consent.checked) {
+        setFieldError('consent', 'Please agree before sending your inquiry.');
+        firstInvalid ||= consent;
+      }
       if (firstInvalid) {
         firstInvalid.focus();
         return;
@@ -555,6 +559,7 @@
 
       const rawData = new FormData(form);
       const payloadObj = {
+        consent: consent.checked,
         name,
         business,
         email,
@@ -575,9 +580,8 @@
       }
 
       const body = JSON.stringify(payloadObj);
-      if (body !== lastRequestBody) {
+      if (!submissionId) {
         submissionId = crypto.randomUUID();
-        lastRequestBody = body;
       }
 
       isSubmitting = true;
@@ -593,7 +597,7 @@
           body
         });
         const result = await response.json().catch(() => ({}));
-        if (!response.ok || result.ok !== true) {
+        if (!response.ok || result.ok !== true || result.submissionId !== submissionId || !result.opportunityId) {
           errorMessage.textContent = result.error || 'We couldn’t send your inquiry. Please try again.';
           errorBox.hidden = false;
           return;
@@ -631,7 +635,7 @@
         form.reset();
         syncAutomationFields();
         clearFieldErrors();
-        lastRequestBody = undefined;
+        submissionId = undefined;
         errorBox.hidden = true;
         confirmation.classList.remove('is-visible');
         form.style.display = '';

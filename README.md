@@ -18,8 +18,8 @@
 python3 -m http.server 8080
 ```
 
-## Inquiry Email
+## Inquiry delivery
 
-The landing page sends inquiries through the Vercel function at `/api/inquiry`. Resend delivers them to `partners@acesintelligence.xyz` and sets the visitor's email as Reply-To.
+Only a consented form submission calls `/api/inquiry`. Configure server-side `ACES_LEADS_WEBHOOK_URL` and `ACES_INBOUND_LEAD_SECRET` to match ACES Leads. Leads owns the CRM write and Resend notification. A missing or mismatched receipt returns HTTP 503. Retry on the same page to keep the original submission ID.
 
-For Vercel Production, connect a Resend resource to supply `RESEND_API_KEY` and `RESEND_EMAIL_DOMAIN`. The function also supports the `connect_` prefix for these variables. If configuring Resend manually, set `RESEND_API_KEY` and `RESEND_FROM_EMAIL` (an address on a verified Resend domain). Redeploy after changing these settings. Use `vercel dev` to run the function locally. The static preview only serves the pages.
+Run `node --test tests/*.test.mjs` to check consent and the receipt contract.
